@@ -1,0 +1,43 @@
+# Abhängigkeiten und Bau
+node_modules/
+dist/
+.deploy/
+.vercel/
+server/target/
+
+# Geheimnisse: nie ins Repo. Vorlage: server/.env.beispiel
+.env
+.env.*
+!.env.beispiel
+server/.env
+
+# Laufende Daten des Backends (Datenbank, hochgeladene Bilder). Der Server legt sie beim Start neu an und füllt den Laden mit Startdaten.
+server/daten/
+
+# Arbeitsmaterial, das nur auf Kjells Rechner liegt (zu groß oder fremde Bilder)
+loop/
+work/
+raw/
+bar/
+vorschau/
+sicherung/
+alt/
+
+# Kjells private Notizen und Einmal-Skripte (schreiben in seinen Notizordner)
+kunde-*.md
+tools/notiz*.py
+tools/vault*.py
+tools/tagfix.py
+tools/schleife*.py
+tools/umbau*.py
+tools/fix[0-9]*.py
+tools/mix[0-9]*.py
+
+# Stand der abgelehnten Fassung „Sendung“ (Impeccable-Zwischendateien)
+.impeccable/design.json
+.impeccable/hook.cache.json
+.impeccable/review/
+
+# System
+.DS_Store
+*.log

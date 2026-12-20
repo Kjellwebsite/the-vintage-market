@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <!-- baustein:kopfzeilen -->
+    <title>The Vintage Market – geprüfte Designer-Stücke, jeden Freitag neu</title>
+    <meta name="description" content="Geprüfte Designer-Stücke aus zweiter Hand: Prada, Stone Island, C.P. Company, Louis Vuitton. Jedes Teil gibt es einmal, jeden Freitag um 18 Uhr kommt ein neuer Drop." />
+    <meta property="og:title" content="The Vintage Market" />
+    <meta property="og:description" content="Geprüfte Designer-Stücke aus zweiter Hand. Jedes Teil gibt es einmal, jeden Freitag um 18 Uhr kommt ein neuer Drop." />
+    <meta property="og:image" content="/logo/tvm-teilen.jpg" />
+    <meta property="og:type" content="website" />
+    <link rel="preload" as="image" href="/img/klar/titel-beton-m.webp" media="(max-width: 760px)" fetchpriority="high" />
+    <link rel="preload" as="image" href="/img/klar/titel-beton.webp" media="(min-width: 761px)" fetchpriority="high" />
+        <link rel="stylesheet" href="/src/style.css" />
+    <link rel="stylesheet" href="/src/seiten.css" />
+    <link rel="stylesheet" href="/src/auslage.css" />
+    <link rel="stylesheet" href="/src/katalog.css" />
+    <link rel="stylesheet" href="/src/edel-start.css" />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <!-- baustein:zeichen -->
+    <a class="sprung" href="#drop">Zum Drop springen</a>
+
+    <div class="ld-band" role="note"><p><span>Jeden Freitag 18 Uhr ein neuer Drop</span><span>Jedes Teil nur einmal</span><span>Geprüfte Originale</span></p></div>
+
+    <!-- baustein:kopf -->
+
+    <main>
+      <!-- 19.12. abends: Fassung „Laden“ (Kjell: „eher so wie noneofus und reviere club“). Ein echter Drop-Shop:
+           Bild mit fettem Titel, Zusagen, Kategorien, Raster, Countdown mit Anmeldung, Prüfung, Text über uns.
+           Vorige Fassung „Sendung“: alt/vor-laden-1912/ -->
+      <section class="ld-held" id="titel">
+        <picture>
+          <source media="(max-width: 760px)" srcset="/img/klar/titel-beton-m.webp" width="720" height="1080" />
+          <img src="/img/klar/titel-beton.webp" width="1024" height="1536" alt="Betonrampe mit Graffiti im Laubschatten" fetchpriority="high" decoding="async" />
+        </picture>
+        <div class="ld-held-text">
+          <p class="ld-klein ld-held-ueber" data-dropzeit-zeile>Jeden Freitag um 18 Uhr</p>
+          <h1><span class="sr">The Vintage Market: </span>Drop <span data-dropnr></span> <span class="ld-held-da" data-dropda>ist da</span></h1>
+          <p class="ld-held-zeile" data-heldzeile>Geprüfte Designer-Stücke. Jedes Teil gibt es nur einmal.</p>
+          <div class="ld-knoepfe">
+            <a class="ld-knopf ld-hell" href="#drop">Zum Drop<svg aria-hidden="true" viewBox="0 0 16 16"><path d="M2 8h11M8 3l5 5-5 5" /></svg></a>
+            <a class="ld-knopf ld-rahmen" href="#alarm">Drop-Alarm<svg aria-hidden="true" viewBox="0 0 16 16"><path d="M2 8h11M8 3l5 5-5 5" /></svg></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Zusagen: Streifen unter dem Bild -->
+      <section class="zusagen" aria-label="Unsere Zusagen">
+        <p><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" /></svg>Original oder Geld zurück</p>
+        <p><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M2 6h10v8H2zM12 9h3.5l2.5 3v2h-6" /><circle cx="5.5" cy="15" r="1.6" /><circle cx="14.5" cy="15" r="1.6" /></svg>Versand in 48 Stunden</p>
+        <p><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M4 8a6 6 0 1 1 1.5 6M4 3.5V8h4.5" /></svg>14 Tage Rückgabe</p>
+        <p><svg aria-hidden="true" viewBox="0 0 20 20"><circle cx="10" cy="11" r="6.5" /><path d="M10 7.5V11l2.5 1.5M8 2.5h4" /></svg><span data-naechster>Nächster Drop in</span> <b data-zs-uhr></b></p>
+      </section>
+
+      <!-- Auslage (Umbau 10.12.): ruht seit 15.12. -->
+      <section class="vitrine" id="auslage" aria-label="Der Drop, Teil für Teil" hidden>
+        <div class="al-kopf" id="al-kopf"></div>
+        <div class="al-zug" id="al-zug"></div>
+        <div class="al-fuss" aria-hidden="true">
+          <span class="al-zaehler" id="al-nr">01 / 07</span>
+          <span class="al-lauf" id="al-lauf"><i></i></span>
+          <span class="al-tipp"></span>
+        </div>
+      </section>
+
+      <!-- Kategorien wie bei noneofus: große Fotos auf Beton, fette Schrift darauf -->
+      <section class="kats" id="kategorien" aria-labelledby="kats-titel">
+        <h2 class="sr" id="kats-titel">Nach Kategorie</h2>
+        <div class="kats-reihe" id="kats"></div>
+      </section>
+
+      <!-- Katalog wie bei Reviere: helle Kacheln, Abzeichen, Name und Preis -->
+      <section class="katalog" id="drop">
+        <div class="kt-kopf">
+          <h2 class="kt-titel">Im Laden</h2>
+          <p class="kt-stand" id="drop-stand" aria-live="polite"></p>
+        </div>
+        <p class="hinweisband vorab" id="vorab" hidden></p>
+        <div class="kt-filter">
+          <div class="kt-chips" id="kat-wahl" role="group" aria-label="Kategorie"></div>
+          <div class="kt-zeile">
+            <div class="kt-chips kt-groessen" id="groessen" role="group" aria-label="Größe"></div>
+            <button class="kt-mm" id="mm-auf" aria-expanded="false" aria-controls="meinmass">Mein Maß</button>
+          </div>
+        </div>
+        <form class="pf meinmass" id="meinmass" aria-label="Mein Maß: mit deinem Lieblingsteil vergleichen" hidden></form>
+        <div class="kt-raster" id="raster"></div>
+      </section>
+
+      <!-- Drop-Alarm wie bei noneofus: große Uhr in schwarzen Kästen, daneben die Anmeldung -->
+      <section class="ld-alarm" id="alarm">
+        <div class="ld-uhrkasten">
+          <h2 id="alarm-h">Der nächste Drop startet in</h2>
+          <p class="ld-wann" id="alarm-wann"></p>
+          <div class="ld-uhr" id="uhr" role="timer">
+            <div><b>00</b><span>Tage</span></div>
+            <div><b>00</b><span>Std</span></div>
+            <div><b>00</b><span>Min</span></div>
+            <div><b>00</b><span>Sek</span></div>
+          </div>
+          <p class="et-code" data-code="TVM-NEXT" hidden></p>
+          <p class="sd-vorschau-satz" id="alarm-vorschau" hidden></p>
+        </div>
+        <div class="ld-anmelden">
+          <h3>Verpass keinen Drop</h3>
+          <p>Jedes Teil gibt es nur einmal. Wer zuerst da ist, bekommt es.</p>
+          <form class="ld-empf" id="alarm-form" novalidate>
+            <label class="sr" for="mail">Deine Mailadresse</label>
+            <input id="mail" type="email" inputmode="email" autocomplete="email" placeholder="deine@mail.de" required />
+            <button class="ld-knopf ld-voll" type="submit">Erinnere mich<svg aria-hidden="true" viewBox="0 0 16 16"><path d="M2 8h11M8 3l5 5-5 5" /></svg></button>
+          </form>
+          <p class="sd-hinweis alarm-hinweis" id="alarm-hinweis" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <!-- Geprüft wie die Geschichte bei Reviere: Teil auf heller Fläche, Nahaufnahme darüber, Text daneben -->
+      <section class="ld-pruef" id="geprueft">
+        <div class="ld-pruef-bild" id="buehne">
+          <div class="sd-pruef-teil" id="pruef-teil">
+            <img src="/img/k/pirelli.webp" width="704" height="1000" alt="Prada Luna Rossa Pirelli Jacke mit vier markierten Prüfstellen" loading="lazy" decoding="async" />
+          </div>
+        </div>
+        <div class="ld-pruef-text">
+          <h2>Geprüft. Gemessen. Original.</h2>
+          <p>Bevor ein Teil in den Drop kommt, liegt es bei uns auf dem Tisch. Vier Stellen sehen wir uns an jedem Stück an.</p>
+          <ol class="ld-pruef-liste" id="pruef-liste"></ol>
+          <dl class="ld-fakten">
+            <div><dt>Echtheit</dt><dd>Original oder Geld zurück</dd></div>
+            <div><dt>Versand</dt><dd>in 48 Stunden</dd></div>
+            <div><dt>Rückgabe</dt><dd>14 Tage</dd></div>
+          </dl>
+        </div>
+        <svg class="sd-linien" id="sd-linien" aria-hidden="true"></svg>
+      </section>
+
+      <!-- Im Detail: Fotoreihe wie bei Reviere -->
+      <section class="ld-nah" aria-labelledby="nah-h">
+        <div class="ld-nah-kopf">
+          <h2 id="nah-h">Im Detail</h2>
+          <p>Jedes Foto zeigt das echte Teil aus dem Laden.</p>
+        </div>
+        <div class="ld-nah-reihe">
+          <a href="/teil/keepall"><img src="/img/klar/detail-keepall.webp" srcset="/img/klar/detail-keepall-s.webp 520w, /img/klar/detail-keepall.webp 900w" sizes="(max-width: 760px) 70vw, 25vw" width="900" height="900" alt="Louis Vuitton: Monogram und Leder" loading="lazy" decoding="async" /><span><b>Louis Vuitton</b>Monogram und Leder</span></a>
+          <a href="/teil/cp-strick"><img src="/img/klar/detail-cp-strick.webp" srcset="/img/klar/detail-cp-strick-s.webp 520w, /img/klar/detail-cp-strick.webp 900w" sizes="(max-width: 760px) 70vw, 25vw" width="900" height="900" alt="C.P. Company: Linse am Ärmel" loading="lazy" decoding="async" /><span><b>C.P. Company</b>Linse am Ärmel</span></a>
+          <a href="/teil/prada-weiss"><img src="/img/klar/detail-prada-weiss.webp" srcset="/img/klar/detail-prada-weiss-s.webp 520w, /img/klar/detail-prada-weiss.webp 900w" sizes="(max-width: 760px) 70vw, 25vw" width="900" height="900" alt="Prada: Dreieck am Ärmel" loading="lazy" decoding="async" /><span><b>Prada</b>Dreieck am Ärmel</span></a>
+          <a href="/teil/stone-polo"><img src="/img/klar/detail-stone-polo.webp" srcset="/img/klar/detail-stone-polo-s.webp 520w, /img/klar/detail-stone-polo.webp 900w" sizes="(max-width: 760px) 70vw, 25vw" width="900" height="900" alt="Stone Island: Abzeichen auf der Brust" loading="lazy" decoding="async" /><span><b>Stone Island</b>Abzeichen auf der Brust</span></a>
+        </div>
+      </section>
+
+      <!-- Über uns wie bei noneofus: kurzer Text in der Mitte -->
+      <section class="ld-ueber" aria-labelledby="ueber-h">
+        <h2 id="ueber-h">The Vintage Market</h2>
+        <p>Wir verkaufen geprüfte Designer-Stücke aus zweiter Hand: <b>Prada, Stone Island, C.P. Company, Louis Vuitton</b> und mehr.</p>
+        <p>Jeden Freitag um 18 Uhr kommt ein neuer Drop. Jedes Teil gibt es genau einmal. Ist es weg, ist es weg.</p>
+        <p>Jedes Stück wird vor dem Drop geprüft und gemessen. Ist etwas nicht original, bekommst du dein Geld zurück.</p>
+      </section>
+
+      <section class="ld-fragen" id="fragen">
+        <div class="ld-fragen-kopf">
+          <h2>Fragen</h2>
+          <p>Echtheit, Größe, Versand, Rückgabe und die Ränge Bronze, Silber und Gold.</p>
+        </div>
+        <div class="fragen-liste" id="fragen-liste"></div>
+      </section>
+    </main>
+
+    <!-- baustein:fuss -->
+
+    <nav class="unterleiste" id="unterleiste" aria-label="Schnellzugriff">
+      <a href="#drop"><span data-dropname>Drop</span><b><span data-rest>0</span> Teile</b></a>
+      <a href="#alarm"><span data-naechster>Nächster Drop in</span><b id="leiste-uhr"></b></a>
+      <button id="leiste-tasche-auf"><span>Tasche</span><b id="leiste-tasche">Leer</b></button>
+    </nav>
+
+    <!-- baustein:ende -->
+
+  </body>
+</html>

@@ -1,0 +1,11 @@
+import puppeteer from 'puppeteer-core';
+const b = await puppeteer.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: 'new', args: ['--hide-scrollbars'] });
+const p = await b.newPage();
+await p.setViewport({ width: 1440, height: 900 });
+await p.goto('http://localhost:4932/', { waitUntil: 'networkidle0' });
+await new Promise((r) => setTimeout(r, 2500));
+const zeile = await p.$('#sd-liste li:nth-child(3) a');
+await zeile.hover();
+await new Promise((r) => setTimeout(r, 1200));
+await p.screenshot({ path: process.argv[2] });
+await b.close();

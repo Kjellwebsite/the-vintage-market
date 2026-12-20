@@ -1,0 +1,371 @@
+/* Rang (Umbau 12.12.2026, Kjell: „bei bronze silber gold eine KOMPLETT andere sektion, so wie bei diesem drop 14
+   das layout und simpelheit“). Statt der dunklen Ring-Szene drei weiße Spalten wie die Auslage: hinten das Wort riesig
+   und blass, davor die Zahl der Käufe in Metall, unten Name, Schwelle, Vorteile. Ein Balken je Spalte füllt sich mit
+   deinen Käufen. Klassen mit st- (die alten .rang-Regeln in style.css bleiben unberührt). */
+
+.stufen {
+  position: relative;
+  background: #fff;
+  padding: clamp(80px, 9vw, 140px) 0 0;
+  border-top: 1px solid var(--linie, #e4e4e0);
+}
+.st-kopf {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  padding: 0 var(--rand);
+  text-align: center;
+}
+.st-titel {
+  margin: 0;
+  font-family: var(--anzeige);
+  font-weight: 900;
+  font-stretch: 118%;
+  font-size: clamp(2.6rem, 6.6vw, 6.5rem);
+  line-height: 0.86;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+}
+.st-satz {
+  margin: 0;
+  max-width: 52ch;
+  font-size: 1rem;
+  color: var(--grau);
+}
+.st-stand {
+  margin: 0;
+  max-width: 60ch;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.st-stand:empty {
+  display: none;
+}
+.stufen .rang-entwurf {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+}
+.stufen .rang-entwurf[hidden] {
+  display: none;
+}
+.stufen .rang-entwurf button {
+  min-width: 34px;
+  min-height: 34px;
+  border: 1px solid var(--tinte);
+  border-radius: 2px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.st-reihe {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: clamp(48px, 6vw, 88px);
+  border-top: 1px solid var(--linie, #e4e4e0);
+  border-bottom: 1px solid var(--linie, #e4e4e0);
+}
+.st-stufe {
+  position: relative;
+  display: grid;
+  /* feste Bühne für Wort und Zahl, damit die Zahlen in allen drei Spalten auf einer Höhe stehen */
+  grid-template-rows: auto clamp(300px, 44svh, 440px) auto;
+  /* sonst verteilt das Raster die Höhe der längsten Spalte auf die auto-Zeilen, und Zahl und Name rutschen je Spalte */
+  align-content: start;
+  /* Namen stehen in allen drei Spalten auf einer Linie, darunter nur so viel Platz wie die Vorteile brauchen */
+  padding: 22px clamp(20px, 2.6vw, 40px) 40px;
+  overflow: hidden;
+  container-type: inline-size;
+  isolation: isolate;
+}
+.st-stufe + .st-stufe {
+  border-left: 1px solid var(--linie, #e4e4e0);
+}
+
+/* das Wort, riesig und blass, quer über die Spalte (wie die Marke in der Auslage). Reine Zierde, deshalb als
+   CSS-Inhalt und nicht als Text der Seite: Der Name steht darunter noch einmal schwarz als Überschrift. */
+.st-stufe::before {
+  content: attr(data-wort);
+  grid-area: 2 / 1;
+  align-self: center;
+  z-index: -1;
+  margin: 0;
+  text-align: center;
+  font-family: var(--anzeige);
+  font-weight: 900;
+  font-stretch: 150%;
+  /* „Bronze“ und „Silber“ (6 Zeichen) passen mit Rand in die Spalte */
+  font-size: 14.5cqw;
+  line-height: 0.8;
+  text-transform: uppercase;
+  color: #efefec;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.st-nr {
+  font: 700 0.75rem/1 var(--f);
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+}
+.st-nr i {
+  font-style: normal;
+  margin: 0 4px;
+  color: var(--grau);
+}
+
+/* die Schwelle als Zahl in Metall; ein Glanz läuft darüber, solange die Spalte zu sehen ist */
+.st-zahl {
+  grid-area: 2 / 1;
+  align-self: center;
+  justify-self: center;
+  display: grid;
+  justify-items: center;
+  margin: 0;
+  line-height: 0.78;
+}
+.st-zahl b {
+  font-family: var(--anzeige);
+  font-weight: 900;
+  font-stretch: 150%;
+  font-size: min(46cqw, 15rem);
+  letter-spacing: -0.02em;
+  background-image: linear-gradient(115deg, var(--m2) 0%, var(--m1) 28%, var(--m3) 44%, var(--m1) 52%, var(--m2) 70%, var(--m1) 100%);
+  background-size: 260% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 18px 22px rgba(10, 10, 12, 0.16));
+}
+.st-zahl span {
+  margin-top: 14px;
+  font: 700 0.75rem/1 var(--f);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--grau);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .stufen.sichtbar .st-zahl b {
+    animation: st-glanz 5.5s cubic-bezier(0.6, 0, 0.3, 1) infinite;
+  }
+  .stufen.sichtbar .st-stufe.silber .st-zahl b {
+    animation-delay: 0.5s;
+  }
+  .stufen.sichtbar .st-stufe.gold .st-zahl b {
+    animation-delay: 1s;
+  }
+}
+@keyframes st-glanz {
+  0%,
+  35% {
+    background-position: 100% 0;
+  }
+  75%,
+  100% {
+    background-position: 0% 0;
+  }
+}
+
+.st-text {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  padding-top: clamp(16px, 2vw, 32px);
+}
+.st-du {
+  justify-self: start;
+  margin: 0 0 6px;
+  padding: 5px 7px 4px;
+  background: var(--tinte);
+  color: #fff;
+  font: 700 0.625rem/1 var(--f);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  visibility: hidden;
+}
+.st-stufe.dein .st-du {
+  visibility: visible;
+}
+.st-text h3 {
+  margin: 0;
+  font-family: var(--anzeige);
+  font-weight: 900;
+  font-stretch: 150%;
+  font-size: clamp(1.6rem, 2.6vw, 2.4rem);
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+.st-ab {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+.st-liste {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  font-size: 0.875rem;
+  color: #2c2c31;
+}
+.st-liste li {
+  position: relative;
+  padding-left: 22px;
+}
+.st-liste li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.7em;
+  width: 12px;
+  height: 1px;
+  background: var(--tinte);
+}
+.st-beispiel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin: 12px 0 0;
+  font-size: 0.8125rem;
+}
+.st-beispiel img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+.st-beispiel s {
+  color: var(--grau);
+}
+.st-beispiel b {
+  font-weight: 800;
+}
+
+/* der Balken unten: füllt sich mit deinen Käufen bis zur Schwelle dieser Spalte */
+.st-balken {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: #ececea;
+}
+.st-balken i {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 50%;
+  transform: scaleX(var(--p, 0));
+  background: linear-gradient(90deg, var(--m2), var(--m1), var(--m3));
+  transition: transform 1.1s var(--weich);
+}
+
+@media (max-width: 760px) {
+  .st-reihe {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .st-reihe::-webkit-scrollbar {
+    display: none;
+  }
+  .st-stufe {
+    flex: 0 0 86vw;
+    grid-template-rows: auto 260px auto;
+    min-height: 0;
+    padding-bottom: 32px;
+    scroll-snap-align: start;
+  }
+  .st-satz {
+    font-size: 0.9375rem;
+  }
+}
+
+/* ---------- Seit 13.12.2026 schlichter (Kjell: „zu UNIQUE“, näher an die Vorbilder) ----------
+   Kein blasses Riesenwort, keine Metallzahl mehr. Jede Spalte ist eine helle Karte wie ein Punkte-Programm im Laden:
+   Name mit Metallpunkt, Schwelle, Vorteile, Balken. Die Schwelle steht als Zahl rechts oben. */
+.st-reihe {
+  gap: 2px;
+  border: 0;
+  padding: 0 var(--rand);
+}
+.st-stufe {
+  grid-template-rows: auto auto;
+  padding: 26px clamp(20px, 2.4vw, 36px) 40px;
+  background: var(--flaeche);
+}
+.st-stufe + .st-stufe {
+  border-left: 0;
+}
+.st-stufe::before {
+  content: none;
+}
+.st-zahl {
+  grid-area: 1 / 1;
+  justify-self: end;
+  align-self: start;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  line-height: 1;
+}
+.st-zahl b {
+  font-family: var(--f);
+  font-weight: 800;
+  font-size: 0.875rem;
+  letter-spacing: 0;
+  background: none;
+  color: var(--tinte);
+  filter: none;
+  animation: none !important;
+}
+.st-zahl span {
+  margin: 0;
+  font-size: 0.75rem;
+}
+.st-text {
+  padding-top: clamp(28px, 4vw, 56px);
+}
+.st-text h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: clamp(1.75rem, 2.8vw, 2.6rem);
+  letter-spacing: -0.02em;
+}
+.st-text h3::before {
+  content: '';
+  flex: none;
+  width: 0.5em;
+  height: 0.5em;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--m3), var(--m1) 55%, var(--m2));
+}
+.st-balken {
+  left: 0;
+  right: 0;
+}
+.st-titel {
+  font-size: clamp(2.2rem, 4.6vw, 4.25rem);
+  letter-spacing: -0.02em;
+}
+.stufen {
+  padding-bottom: clamp(64px, 8vw, 120px);
+  border-top: 0;
+}
+@media (max-width: 760px) {
+  .st-reihe {
+    gap: 8px;
+    scroll-padding: 0 var(--rand);
+  }
+  .st-stufe {
+    grid-template-rows: auto auto;
+    padding-bottom: 32px;
+  }
+}
+/* die Schwelle steht schon unter dem Namen („Ab 2 Käufen“) */
+.st-zahl {
+  display: none;
+}

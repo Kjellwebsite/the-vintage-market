@@ -1,0 +1,13 @@
+import puppeteer from 'puppeteer-core';
+const b = await puppeteer.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: 'new', args: ['--hide-scrollbars'] });
+const s = await b.newPage();
+await s.setViewport({ width: 1440, height: 900 });
+await s.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: 'light' }]);
+await s.evaluateOnNewDocument(() => { try { localStorage.setItem('theme', 'light'); } catch {} });
+await s.goto('https://plausible.io/plausible.io', { waitUntil: 'networkidle2', timeout: 45000 }).catch(() => {});
+await new Promise((r) => setTimeout(r, 2500));
+await s.screenshot({ path: '/Users/kjell/fundus/bar/neu/dash-plausible-hell-1.png' });
+await s.evaluate(() => scrollTo(0, 760));
+await new Promise((r) => setTimeout(r, 1500));
+await s.screenshot({ path: '/Users/kjell/fundus/bar/neu/dash-plausible-hell-2.png' });
+await b.close();
