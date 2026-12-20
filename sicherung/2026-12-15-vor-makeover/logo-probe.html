@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <title>TVM 3D-Logo, Probe</title>
+    <meta name="robots" content="noindex" />
+    <style>
+      html, body { margin: 0; height: 100%; background: transparent; }
+      #buehne { width: 100vw; height: 100vh; }
+      canvas { display: block; width: 100%; height: 100%; }
+    </style>
+  </head>
+  <body>
+    <!-- Nur für die Entwicklung: Hier rendert tools/logobilder.mjs die Standbilder. ?winkel=0&neigung=0&licht=0&fuellung=0.7 (&lebt, &zeichen = ohne Schiene, &wort = Wortmarke seit 13.12., &koerper = freier, drehbarer Körper vor der Lackwand (seit 14.12.), &oben=0.12 = Zeichen über der Mitte, &verlauf = Himmel im Verlauf der Marke) -->
+    <div id="buehne"></div>
+    <script type="module">
+      import { starteLogo } from '/src/logo3d.ts';
+      const p = new URLSearchParams(location.search);
+      const zahl = (n, d) => (p.has(n) ? Number(p.get(n)) : d);
+      window.logo = starteLogo(document.getElementById('buehne'), { winkel: p.has('lebt') ? undefined : zahl('winkel', 0), neigung: zahl('neigung', 0), fuellung: zahl('fuellung', 0.7), nurZeichen: p.has('zeichen'), verlauf: p.has('verlauf'), wort: p.has('wort'), oben: zahl('oben', 0), koerper: p.has('koerper') });
+      await window.logo.bereit;
+      if (!p.has('lebt')) window.logo.setze(zahl('winkel', 0), zahl('neigung', 0), zahl('licht', 0));
+      window.fertig = true;
+    </script>
+  </body>
+</html>

@@ -57,6 +57,13 @@ node tools/schaufenster-pruef.mjs  # prüft diese Fassung
 - Bleibt: das drehende 3D-Chromlogo im Kopf und die Wortmarke „TVM / Vintage Market“ im Fuß.
 - Nur echte Fotos der echten Teile. Keine erfundenen Ansichten, keine erfundenen Bewertungen oder Kundenzahlen.
 
+## Ältere Fassungen
+
+- `alt/`: Einzeldateien früherer Stände, benannt nach Datum (`index-vor-1512.html` = vor dem 15.12.). Ganze Fassungen der Startseite: `vor-luxus-1812`, `vor-beton-1812`, `vor-wand-1812`, `vor-sendung-1912` (die Fassung vor „Sendung“), `vor-laden-1912` („Sendung“ selbst, abgelehnt). Logos: `logo-1212`, `logo-1312`, `logo3d-v5/v6`.
+- `sicherung/2026-12-15-vor-makeover/`: das ganze Projekt vor dem Umbau zur hellen Fassung (Stand „Mix“ mit Rängen), ohne Datenbank.
+- Was wann und warum geändert wurde: `design-system.md` (von oben nach unten chronologisch).
+- Nur zum Nachschlagen. Nichts davon wird geladen oder gebaut.
+
 ## Regeln
 
 - **Keine Geheimnisse ins Repo:** keine Schlüssel, Passwörter, Tokens. Nur `server/.env.beispiel` mit leeren Werten.

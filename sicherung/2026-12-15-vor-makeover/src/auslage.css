@@ -1,0 +1,375 @@
+/* Auslage (Umbau 10.12.2026, „Ware groß“): der Drop Teil für Teil, bildschirmhoch.
+   Rahmen hart (breite Versalien, harte Kanten, schwarze Schrift), Ware weich (Freisteller mit Schatten).
+   Desktop mit Bewegung: Die Bühne steht, Scrollen schiebt die Teile waagrecht (auslage.ts).
+   Handy und ruhige Bewegung: selbst wischen, jedes Teil rastet ein. */
+
+.vitrine {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100svh;
+  min-height: 620px;
+  max-height: 1100px;
+  padding-top: calc(var(--kopf, 60px) + 14px);
+  overflow: hidden;
+  background: var(--grund);
+  border-top: 1px solid var(--linie, #dadada);
+}
+.vitrine[hidden] {
+  display: none;
+}
+
+/* Kopf: Drop-Nummer groß, ein Satz daneben */
+.al-kopf {
+  display: flex;
+  align-items: baseline;
+  gap: 28px;
+  padding: 0 var(--rand);
+}
+.al-drop {
+  margin: 0;
+  font-family: var(--anzeige);
+  font-stretch: 150%;
+  font-weight: 900;
+  font-size: clamp(26px, 2.6vw, 40px);
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+.al-satz {
+  margin: 0;
+  color: var(--grau);
+  font-size: 15px;
+}
+.al-satz b {
+  color: var(--tinte);
+  font-weight: 700;
+}
+
+/* Der Zug: alle Teile nebeneinander */
+.al-zug {
+  display: flex;
+  min-height: 0;
+  padding: 0 var(--rand);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--rand);
+  scrollbar-width: none;
+  will-change: transform;
+}
+.al-zug::-webkit-scrollbar {
+  display: none;
+}
+@media (min-width: 761px) {
+  html:not(.ruhe) .al-zug {
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+}
+
+/* Ein Teil: Marke riesig dahinter, Ware davor, unten Text und Kauf */
+.al-teil {
+  position: relative;
+  flex: 0 0 min(1080px, 74vw);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: minmax(0, 1fr) auto;
+  column-gap: 32px;
+  padding: 0 clamp(24px, 2.8vw, 44px) 4px;
+  /* harte Fuge zwischen den Teilen; die Marke bleibt in ihrem Feld */
+  border-right: 1px solid var(--linie, #dadada);
+  overflow: hidden;
+  container-type: inline-size;
+  scroll-snap-align: start;
+}
+.al-teil:first-child {
+  padding-left: 0;
+}
+.al-wort {
+  position: absolute;
+  inset: 0 clamp(24px, 2.8vw, 44px) 96px;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin: 0;
+  font-family: var(--anzeige);
+  font-stretch: 150%;
+  font-weight: 900;
+  /* die längste Zeile füllt die Breite des Teils */
+  font-size: min(calc(100cqw / (var(--z) * 0.93)), calc(52svh / var(--zeilen)));
+  line-height: 0.84;
+  letter-spacing: -0.03em;
+  color: #ededea;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+.al-bild {
+  position: relative;
+  z-index: 1;
+  grid-area: 1 / 1 / 2 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  padding: 2.4svh 0 3svh;
+}
+.al-bild img {
+  width: auto;
+  height: auto;
+  max-width: 82%;
+  max-height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 28px 26px rgba(10, 10, 12, 0.2)) drop-shadow(0 4px 6px rgba(10, 10, 12, 0.08));
+  transition:
+    opacity 0.4s,
+    filter 0.4s;
+}
+.al-teil.verkauft .al-bild img {
+  opacity: 0.32;
+  filter: grayscale(1);
+}
+
+.al-text {
+  position: relative;
+  z-index: 2;
+  grid-area: 2 / 1;
+  align-self: end;
+  min-width: 0;
+}
+.al-nr {
+  display: block;
+  margin-bottom: 10px;
+  font-family: var(--anzeige);
+  font-stretch: 150%;
+  font-weight: 800;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.al-nr i {
+  margin: 0 3px;
+  font-style: normal;
+  color: #b3b3b6;
+}
+.al-teil h3 {
+  margin: 0;
+  font-size: inherit;
+  line-height: 1.15;
+}
+.al-teil h3 a {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.al-teil h3 b {
+  font-family: var(--anzeige);
+  font-stretch: 150%;
+  font-weight: 900;
+  font-size: clamp(20px, 1.7vw, 26px);
+  text-transform: uppercase;
+  letter-spacing: -0.005em;
+}
+.al-teil h3 span {
+  font-family: var(--f);
+  font-stretch: 100%;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.al-teil h3 a:hover span {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.al-angaben {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 10px 0 0;
+  color: var(--grau);
+  font-size: 14px;
+}
+
+.al-kauf {
+  position: relative;
+  z-index: 2;
+  grid-area: 2 / 2;
+  align-self: end;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+.al-preis {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-family: var(--anzeige);
+  font-stretch: 150%;
+  font-weight: 900;
+  font-size: clamp(24px, 2vw, 30px);
+  font-variant-numeric: tabular-nums;
+}
+.al-preis s {
+  font-family: var(--f);
+  font-stretch: 100%;
+  font-weight: 500;
+  font-size: 15px;
+  color: var(--grau);
+}
+.al-preis em {
+  font-family: var(--f);
+  font-stretch: 100%;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 13px;
+}
+.al-kauf .knopf {
+  min-width: 200px;
+}
+.al-kauf .knopf:disabled {
+  background: #e4e4e1;
+  color: var(--grau);
+  cursor: default;
+}
+
+/* Schluss des Zugs: der Weg zum Raster */
+.al-ende {
+  flex: 0 0 min(520px, 36vw);
+  margin-left: clamp(24px, 2.8vw, 44px) !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 12px;
+  margin: 2.4svh 0 4px;
+  padding: clamp(24px, 3vw, 44px);
+  border-radius: var(--rk);
+  background: var(--nacht);
+  color: #fff;
+  scroll-snap-align: end;
+}
+.al-ende span {
+  font-family: var(--anzeige);
+  font-stretch: 150%;
+  font-weight: 900;
+  font-size: clamp(30px, 3.4vw, 54px);
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+.al-ende b {
+  font-weight: 500;
+  color: #b9b9bd;
+}
+.al-ende i {
+  font-style: normal;
+  font-size: 30px;
+  transition: transform 0.4s var(--weich);
+}
+.al-ende:hover i {
+  transform: translateY(6px);
+}
+
+/* Fuß: Zähler, Lauf, Hinweis */
+.al-fuss {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 22px;
+  padding: 18px var(--rand) 24px;
+}
+.al-zaehler {
+  font-family: var(--anzeige);
+  font-stretch: 150%;
+  font-weight: 800;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.al-lauf {
+  position: relative;
+  height: 2px;
+  background: #e6e6e3;
+}
+.al-lauf i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(100% / var(--n, 7) + var(--a, 0) * (100% - 100% / var(--n, 7)));
+  background: var(--tinte);
+}
+/* Der Hinweis hängt an der Art der Bewegung: Text aus CSS, damit er ohne Skript stimmt */
+.al-tipp {
+  color: var(--grau);
+  font-size: 0;
+}
+.al-tipp::before {
+  content: 'Weiter scrollen';
+  font-size: 13px;
+}
+html.ruhe .al-tipp::before {
+  content: 'Seitlich wischen';
+}
+
+/* Handy: wischen, ein Teil füllt fast die Breite, das nächste lugt herein */
+@media (max-width: 760px) {
+  .vitrine {
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    padding-top: 30px;
+  }
+  .al-kopf {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .al-satz {
+    font-size: 14px;
+  }
+  .al-zug {
+    padding-top: 6px;
+  }
+  .al-teil {
+    flex-basis: 84vw;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 50svh auto auto;
+    column-gap: 0;
+    padding-right: 14px;
+  }
+  .al-wort {
+    bottom: auto;
+    height: 50svh;
+    right: 14px;
+    font-size: min(calc(100cqw / (var(--z) * 0.93)), calc(34svh / var(--zeilen)));
+  }
+  .al-bild {
+    grid-area: 1 / 1;
+    padding: 18px 0 12px;
+  }
+  .al-bild img {
+    max-width: 90%;
+  }
+  .al-text {
+    grid-area: 2 / 1;
+  }
+  .al-kauf {
+    grid-area: 3 / 1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 16px;
+  }
+  .al-kauf .knopf {
+    min-width: 0;
+    padding: 0 22px;
+  }
+  .al-ende {
+    flex-basis: 64vw;
+    margin: 18px 0 0;
+  }
+  .al-tipp::before,
+  html.ruhe .al-tipp::before {
+    content: 'Seitlich wischen';
+  }
+}

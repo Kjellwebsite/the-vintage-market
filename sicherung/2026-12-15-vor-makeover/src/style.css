@@ -1,0 +1,3260 @@
+/* The Vintage Market, Fassung "Mix": harter Streetwear-Rahmen (breite Versalien, Band, dichtes Raster)
+   und weiche Ware (Freisteller mit Schatten, große Flächen gerundet). Weiß, Schwarz, Kobalt als einzige Farbe. */
+
+@font-face {
+  font-family: 'Anybody';
+  src: url('/fonts/anybody-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-stretch: 50% 150%;
+  font-display: block; /* kein Umbruchsprung im Titel; die Datei wird vorab geladen */
+}
+@font-face {
+  font-family: 'Archivo';
+  src: url('/fonts/archivo.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@property --p {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+:root {
+  --grund: #ffffff;
+  --flaeche: #f3f3f1;
+  --tinte: #0a0a0c;
+  --grau: #5c5c64;
+  --akzent: #2a38f0;
+  --auf: #ffffff;
+  --nacht: #0a0a0d;
+  --rk: 10px; /* Bedienelemente */
+  --rg: 28px; /* große Flächen */
+  --rand: clamp(18px, 4vw, 56px);
+  --breite: 1480px;
+  --weich: cubic-bezier(0.22, 0.8, 0.2, 1);
+  --schatten-1: 0 1px 2px rgba(10, 10, 12, 0.05), 0 10px 28px -10px rgba(10, 10, 12, 0.16);
+  --schatten-2: 0 2px 6px rgba(10, 10, 12, 0.05), 0 30px 70px -24px rgba(10, 10, 12, 0.3);
+  --f: 'Archivo', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --anzeige: 'Archivo', 'Helvetica Neue', Helvetica, Arial, sans-serif; /* seit 13.12. normale Grotesk wie die Vorbilder (Kjell: „zu UNIQUE“), vorher Anybody 150 % */
+}
+.bronze,
+[data-stufe='0'] {
+  --m1: #b06e41;
+  --m2: #5f3519;
+  --m3: #f3c9a4;
+}
+.silber,
+[data-stufe='1'] {
+  --m1: #b9bfc8;
+  --m2: #626975;
+  --m3: #ffffff;
+}
+.gold,
+[data-stufe='2'] {
+  --m1: #d2a53f;
+  --m2: #8a5f12;
+  --m3: #fff0b8;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  scrollbar-width: thin;
+  scrollbar-color: #c6c6cf transparent;
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped,
+html.gesperrt {
+  overflow: hidden;
+}
+body {
+  margin: 0;
+  background: var(--grund);
+  color: var(--tinte);
+  font-family: var(--f);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  font-weight: 420;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  caret-color: var(--akzent);
+  overflow-x: clip;
+}
+::selection {
+  background: var(--akzent);
+  color: var(--auf);
+}
+:focus-visible {
+  outline: 2px solid var(--akzent);
+  outline-offset: 3px;
+}
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+figure {
+  margin: 0;
+}
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+button {
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+}
+i,
+em {
+  font-style: normal;
+}
+svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+.sprite {
+  position: absolute;
+}
+.unsichtbar,
+.sprung:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.sprung:focus {
+  position: fixed;
+  z-index: 100;
+  top: 12px;
+  left: 12px;
+  padding: 12px 18px;
+  border-radius: var(--rk);
+  background: var(--tinte);
+  color: #fff;
+}
+
+/* Anzeige: breite Versalien wie auf einem Drop-Plakat */
+h1,
+h2,
+h3,
+.gross {
+  font-family: var(--anzeige);
+  font-weight: 800;
+  font-stretch: 125%;
+  text-transform: uppercase;
+  letter-spacing: 0;
+  line-height: 0.95;
+}
+h2 {
+  font-size: clamp(1.5rem, 2.7vw, 2.4rem);
+  text-wrap: balance;
+}
+/* Etikett: kleine fette Versalien */
+.klein,
+.kopf-nav a,
+.kopf-rechts,
+.chips button,
+.chip,
+.knopf,
+.marker,
+.gr,
+.info,
+.griffe button,
+.lage,
+.band,
+.uhr span,
+.rang-spur button,
+.unterleiste,
+.fuss-links a,
+.ab {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.lead {
+  margin-top: 16px;
+  max-width: 36em;
+  color: var(--grau);
+  font-size: 1rem;
+}
+
+/* ---------- Knöpfe und Chips ---------- */
+.knopf {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 50px;
+  padding: 0 28px;
+  border-radius: var(--rk);
+  background: var(--tinte);
+  color: #fff;
+  font-weight: 800;
+  white-space: nowrap;
+  transition:
+    background 0.3s,
+    box-shadow 0.3s,
+    transform 0.3s var(--weich);
+}
+.knopf:hover {
+  background: var(--akzent);
+}
+.knopf:active {
+  transform: scale(0.97);
+}
+.knopf.hell {
+  background: #fff;
+  color: var(--tinte);
+  box-shadow: var(--schatten-1);
+}
+.knopf.hell:hover {
+  background: #fff;
+  box-shadow: var(--schatten-2);
+}
+.knopf.klein {
+  height: 44px;
+  padding: 0 20px;
+}
+.knopf.voll {
+  width: 100%;
+}
+.knopf[disabled] {
+  background: var(--flaeche);
+  color: var(--grau);
+  pointer-events: none;
+}
+.chips {
+  display: flex;
+  gap: 6px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.chips::-webkit-scrollbar {
+  display: none;
+}
+.chips button,
+.chip {
+  flex: none;
+  height: 40px;
+  padding: 0 15px;
+  border-radius: 8px;
+  background: var(--flaeche);
+  white-space: nowrap;
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+.chips button:hover {
+  background: #e7e7e3;
+}
+.chips button[aria-pressed='true'],
+.chip {
+  background: var(--tinte);
+  color: #fff;
+}
+.chip:hover,
+.chip.gesetzt {
+  background: var(--akzent);
+}
+.rund {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--rk);
+  background: var(--flaeche);
+  transition: background 0.3s;
+}
+.rund:hover {
+  background: #e7e7e3;
+}
+
+/* ---------- Band ---------- */
+.band {
+  height: 30px;
+  overflow: hidden;
+  background: var(--tinte);
+  color: #fff;
+  display: flex;
+  align-items: center;
+}
+.band-spur {
+  display: flex;
+  width: max-content;
+  white-space: nowrap;
+  animation: lauf 60s linear infinite;
+}
+.band-spur span {
+  padding: 0 clamp(18px, 2.4vw, 34px);
+}
+@keyframes lauf {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- Kopf ---------- */
+.kopf {
+  position: sticky;
+  z-index: 50;
+  top: 0;
+  height: 60px;
+  padding: 0 var(--rand);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+  transition:
+    background 0.35s,
+    box-shadow 0.35s;
+}
+.kopf.fest {
+  background: #fff;
+  box-shadow:
+    0 1px 0 rgba(10, 10, 12, 0.06),
+    0 12px 30px -18px rgba(10, 10, 12, 0.22);
+}
+.kopf-nav {
+  display: flex;
+  gap: clamp(14px, 2vw, 30px);
+}
+.kopf-nav a,
+.kopf-alarm {
+  padding: 12px 0;
+  transition: color 0.25s;
+}
+.kopf-nav a:hover,
+.kopf-alarm:hover,
+.rangmarke:hover {
+  color: var(--akzent);
+}
+.logo {
+  justify-self: center;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--anzeige);
+  font-stretch: 150%;
+  font-weight: 900;
+  font-size: 1.2rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.kopf-rechts {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.8vw, 26px);
+}
+.rangmarke {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  transition: color 0.25s;
+}
+/* nach „Rang:“ ein Wortabstand (8 px Lücke plus Laufweite wirkten wie zwei Leerzeichen) */
+.rangmarke em {
+  margin-right: -5px;
+}
+.rangmarke i,
+.punkt {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: conic-gradient(from 40deg, var(--m1), var(--m3), var(--m2), var(--m1), var(--m3), var(--m2), var(--m1));
+  -webkit-mask: radial-gradient(farthest-side, transparent 48%, #000 54%);
+  mask: radial-gradient(farthest-side, transparent 48%, #000 54%);
+}
+.taschenknopf {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 7px;
+  min-width: 44px;
+  height: 44px;
+  font-weight: 800;
+  transition: color 0.25s;
+}
+.taschenknopf:hover {
+  color: var(--akzent);
+}
+.taschenknopf svg {
+  width: 19px;
+  height: 19px;
+}
+.taschenknopf.ruck {
+  animation: ruck 0.5s var(--weich);
+}
+@keyframes ruck {
+  40% {
+    transform: scale(1.25);
+  }
+}
+.menueknopf {
+  display: none;
+  justify-self: start;
+  width: 44px;
+  height: 44px;
+  margin-left: -10px;
+  place-items: center;
+  align-content: center;
+  gap: 6px;
+}
+.menueknopf i {
+  width: 22px;
+  height: 2px;
+  background: var(--tinte);
+  transition:
+    transform 0.4s var(--weich),
+    translate 0.4s var(--weich);
+}
+.menueknopf[aria-expanded='true'] i:first-child {
+  translate: 0 4px;
+  transform: rotate(45deg);
+}
+.menueknopf[aria-expanded='true'] i:last-child {
+  translate: 0 -4px;
+  transform: rotate(-45deg);
+}
+
+/* ---------- Titel: Auslage oben, Wortmarke randlos darunter ---------- */
+.titel {
+  position: relative;
+  isolation: isolate;
+  min-height: calc(100svh - 90px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 1fr auto auto;
+  padding: 0 var(--rand) clamp(20px, 3vh, 34px);
+  overflow: clip;
+}
+/* Studiolicht: zwei sehr helle, neutrale Töne treiben langsam hinter der Ware */
+.schein {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.schein i {
+  position: absolute;
+  width: 60vmax;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--ton) 0%, transparent 100%);
+  will-change: transform;
+  animation: treiben var(--d, 26s) ease-in-out infinite alternate;
+}
+.schein i:nth-child(1) {
+  --ton: #e8ecf5;
+  left: -6vmax;
+  top: -22vmax;
+  --x: 16vmax;
+  --y: 5vmax;
+}
+.schein i:nth-child(2) {
+  --ton: #f2eee7;
+  right: -8vmax;
+  top: -8vmax;
+  --d: 33s;
+  --x: -14vmax;
+  --y: 6vmax;
+  animation-delay: -9s;
+}
+@keyframes treiben {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(var(--x, 8vmax), var(--y, 6vmax), 0) scale(1.15);
+  }
+}
+.schein.aus i {
+  animation-play-state: paused;
+}
+.auslage {
+  align-self: end;
+  justify-self: center;
+  width: 100%;
+  max-width: 1360px;
+  height: clamp(230px, 54vh, 600px);
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  padding: 16px 0 34px;
+}
+.schweb {
+  position: relative;
+  flex: none;
+  height: var(--h);
+  aspect-ratio: var(--ar);
+  margin: 0 -1.2vw;
+  z-index: var(--z, 1);
+}
+.schweb > div {
+  height: 100%;
+  will-change: transform;
+}
+.schweb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 22px 24px rgba(10, 10, 12, 0.18));
+  animation: schweben var(--t, 8s) ease-in-out infinite alternate;
+  animation-delay: var(--v, 0s);
+}
+.schweb::after {
+  content: '';
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: -24px;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(10, 10, 12, 0.24), transparent);
+  animation: boden var(--t, 8s) ease-in-out infinite alternate;
+  animation-delay: var(--v, 0s);
+}
+@keyframes schweben {
+  to {
+    transform: translateY(-12px);
+  }
+}
+@keyframes boden {
+  to {
+    transform: scaleX(0.84);
+    opacity: 0.65;
+  }
+}
+h1,
+.fuss-wort {
+  font-stretch: 150%;
+  font-weight: 800;
+  font-size: min(var(--h1, calc((100vw - 2 * var(--rand)) / 17.42)), 7.5rem);
+  line-height: 0.9;
+  white-space: nowrap;
+}
+.wort {
+  display: inline-block;
+}
+.zeile {
+  display: inline-block;
+  overflow: hidden;
+  padding: 0.05em 0;
+  margin: -0.05em 0;
+  vertical-align: top;
+}
+.zeile > span {
+  display: inline-block;
+}
+.titel-fuss {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px 28px;
+  margin-top: clamp(14px, 2.2vh, 24px);
+}
+/* Der Auftritt bewegt den Knopf: hier keine eigene Bewegungs-Überblendung, sonst hinkt er nach */
+.titel-fuss .knopf {
+  transition: background 0.3s;
+}
+.titel-satz {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.lage {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+.lage i {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--akzent);
+}
+.lage i::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  background: var(--akzent);
+  animation: puls 2.4s ease-out infinite;
+}
+@keyframes puls {
+  from {
+    transform: scale(0.5);
+    opacity: 0.4;
+  }
+  to {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+/* ---------- Drop ---------- */
+.drop {
+  max-width: calc(var(--breite) + 2 * var(--rand));
+  margin: 0 auto;
+  padding: clamp(56px, 7vw, 100px) var(--rand) 0;
+}
+.stand {
+  margin-top: 10px;
+  color: var(--grau);
+  font-size: 0.875rem;
+}
+.stand a {
+  color: var(--akzent);
+  font-weight: 600;
+}
+.filter {
+  display: flex;
+  align-items: center;
+  gap: 6px 14px;
+  margin-top: 8px;
+}
+.kopfzeile + .filter {
+  margin-top: 24px;
+}
+.filter > .klein {
+  flex: none;
+  width: 92px;
+  color: var(--grau);
+}
+.meinmass {
+  margin-top: 12px;
+  overflow: hidden;
+}
+.raster {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(32px, 3.4vw, 52px) clamp(10px, 1.4vw, 22px);
+  padding-top: 30px;
+}
+.stueck {
+  position: relative;
+  min-width: 0;
+}
+.kachel {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  display: grid;
+  place-items: center;
+}
+.teil {
+  position: relative;
+  width: min(84%, calc(100% * var(--ar)));
+  aspect-ratio: var(--ar);
+  transition: transform 0.7s var(--weich);
+}
+.teil img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 18px rgba(10, 10, 12, 0.17));
+  transition:
+    opacity 0.4s,
+    filter 0.4s;
+}
+.teil::after {
+  content: '';
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: -20px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(10, 10, 12, 0.22), transparent);
+  transition:
+    transform 0.7s var(--weich),
+    opacity 0.7s;
+}
+.marker,
+.gr {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+}
+.marker {
+  left: 0;
+  padding: 5px 9px;
+  border-radius: 6px;
+  background: var(--flaeche);
+}
+.marker.farbe {
+  background: var(--akzent);
+  color: var(--auf);
+}
+.gr {
+  right: 2px;
+  padding: 5px 0;
+  color: var(--grau);
+}
+.griffe {
+  position: absolute;
+  z-index: 3;
+  inset: 0 0 auto;
+  aspect-ratio: 4 / 5;
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  pointer-events: none;
+}
+.griffe button {
+  pointer-events: auto;
+  height: 46px;
+  padding: 0 16px;
+  border-radius: var(--rk);
+  font-weight: 800;
+  white-space: nowrap;
+  transition:
+    opacity 0.3s,
+    translate 0.45s var(--weich),
+    background 0.25s,
+    color 0.25s;
+}
+.massknopf {
+  background: #fff;
+  box-shadow: var(--schatten-1);
+}
+.massknopf[aria-pressed='true'] {
+  background: var(--akzent);
+  color: var(--auf);
+}
+.dazu {
+  flex: 1;
+  min-width: 0;
+  background: var(--tinte);
+  color: #fff;
+}
+.dazu:hover {
+  background: var(--akzent);
+}
+.dazu[disabled] {
+  background: var(--flaeche);
+  color: var(--grau);
+  cursor: default;
+}
+@media (hover: hover) and (min-width: 761px) {
+  .griffe button {
+    opacity: 0;
+    translate: 0 10px;
+  }
+  .stueck:hover .griffe button,
+  .stueck:focus-within .griffe button,
+  .griffe .massknopf[aria-pressed='true'] {
+    opacity: 1;
+    translate: 0 0;
+  }
+  .stueck:hover .teil {
+    transform: translateY(-12px) scale(1.03);
+  }
+  .stueck:hover .teil::after {
+    transform: scaleX(0.84) translateY(10px);
+    opacity: 0.65;
+  }
+}
+.info {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  padding: 16px 4px 0;
+  text-align: center;
+  font-weight: 600;
+}
+.info b {
+  font-family: var(--anzeige);
+  font-stretch: 125%;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+.preis {
+  /* feste Zeilenhöhe: mit und ohne Rang-Marke gleich hoch, sonst verrutscht die Zeile darunter */
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 2px 8px;
+  min-height: 24px;
+  margin-top: 4px;
+  font-size: 0.9375rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+.preis s {
+  color: var(--grau);
+  font-weight: 500;
+}
+.preis em {
+  display: block;
+  margin-top: 2px;
+  color: var(--akzent);
+  font-size: 0.75rem;
+  letter-spacing: 0.07em;
+}
+.zustand {
+  color: var(--grau);
+}
+.zustand span + span::before {
+  content: ' · ';
+}
+.sitz {
+  margin-top: 6px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: var(--flaeche);
+}
+.sitz.gut {
+  background: var(--akzent);
+  color: var(--auf);
+}
+/* Je Stufe dieselbe Fläche wie in Legende und Skala: Verlauf (passt), Grau (sitzt lockerer), hohl (zu) */
+.sitz.nah,
+.ta-passt.nah {
+  background: #c8c8c1;
+}
+.sitz.fern,
+.ta-passt.fern {
+  background: #fff;
+  box-shadow: inset 0 0 0 1px #b9b9b2;
+  color: var(--tinte);
+}
+.halt {
+  margin-top: 4px;
+  color: var(--akzent);
+}
+.info .halte {
+  height: 44px;
+  margin-top: 8px;
+  padding: 0 18px;
+  border-radius: var(--rk);
+  box-shadow: inset 0 0 0 2px var(--tinte);
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+.info .halte[aria-pressed='true'] {
+  background: var(--akzent);
+  color: var(--auf);
+  box-shadow: none;
+}
+.stueck.verkauft .teil img {
+  opacity: 0.3;
+  filter: grayscale(1);
+}
+.stueck.verkauft .preis {
+  color: var(--grau);
+}
+
+/* Rang-Hinweis im Raster: schwarze Fläche mit den drei Ringen */
+/* Umbau 10.12.: Band über die volle Rasterbreite, egal wie viele Teile davor stehen */
+.werbung {
+  grid-column: 1 / -1;
+  align-self: start;
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 3vw, 44px);
+  padding: clamp(22px, 2.6vw, 36px) clamp(20px, 3vw, 44px);
+  border-radius: var(--rk);
+  background: var(--nacht);
+  color: #fff;
+  overflow: hidden;
+  transition: transform 0.6s var(--weich);
+}
+.werbung:hover {
+  transform: translateY(-6px);
+}
+.werbung .ringe {
+  --S: clamp(110px, 9vw, 150px);
+  flex: none;
+}
+.werbung .reif::before {
+  content: none;
+}
+.werbung .gross {
+  font-size: clamp(1.1rem, 1.9vw, 1.75rem);
+  font-stretch: 150%;
+}
+.werbung p + p {
+  margin-top: 12px;
+  color: rgba(255, 255, 255, 0.74);
+  font-size: 0.9375rem;
+}
+.werbung .klein {
+  display: inline-block;
+  margin-top: 18px;
+  padding-bottom: 3px;
+  box-shadow: 0 2px 0 #fff;
+}
+
+/* Maße auf dem Teil */
+.mass {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.mass.an {
+  opacity: 1;
+}
+.mb {
+  position: absolute;
+  left: var(--x0);
+  top: var(--y);
+  width: calc(var(--x1) - var(--x0));
+  height: 2px;
+  background: var(--akzent);
+  transform-origin: 0 50%;
+  rotate: var(--w, 0deg);
+  scale: 0 1;
+  transition: scale 0.7s var(--weich);
+}
+.mass.an .mb {
+  scale: 1 1;
+}
+.mb::before,
+.mb::after {
+  content: '';
+  position: absolute;
+  top: -6px;
+  width: 2px;
+  height: 14px;
+  background: var(--akzent);
+}
+.mb::before {
+  left: 0;
+}
+.mb::after {
+  right: 0;
+}
+.mb b,
+.ml {
+  position: absolute;
+  left: 50%;
+  padding: 5px 9px;
+  border-radius: 6px;
+  background: var(--akzent);
+  color: var(--auf);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.mb b {
+  top: var(--ab, 10px);
+  translate: -50% 0;
+  rotate: calc(var(--w, 0deg) * -1);
+}
+.ml {
+  bottom: 5%;
+  translate: -50% 0;
+  background: var(--tinte);
+}
+
+/* ---------- Marken ---------- */
+.marken {
+  max-width: calc(var(--breite) + 2 * var(--rand));
+  margin: 0 auto;
+  padding: clamp(48px, 6vw, 84px) var(--rand) 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px clamp(18px, 2.6vw, 40px);
+  font-family: var(--anzeige);
+  font-stretch: 150%;
+  font-weight: 800;
+  font-size: clamp(1rem, 2.1vw, 1.9rem);
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+.marken span:nth-child(even) {
+  color: #8d8d95;
+}
+
+/* ---------- Geprüft ---------- */
+.pruef {
+  max-width: calc(var(--breite) + 2 * var(--rand));
+  margin: 0 auto;
+  padding: clamp(72px, 10vw, 140px) var(--rand);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 96px);
+}
+.pruef-liste {
+  margin: 28px -16px 0;
+  display: grid;
+  gap: 2px;
+  max-width: 36em;
+}
+.pruef-liste li {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: 16px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  transition: background 0.3s;
+}
+.pruef-liste li.an {
+  background: var(--flaeche);
+}
+.pruef-liste i,
+.pruef-nr {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--tinte);
+  color: #fff;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+.pruef-liste li.an i {
+  background: var(--akzent);
+}
+.pruef-liste b {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.pruef-liste span {
+  color: var(--grau);
+}
+.fakten {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 26px;
+  margin-top: 28px;
+}
+.fakten li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.fakten svg {
+  width: 18px;
+  height: 18px;
+  color: var(--akzent);
+}
+.pruef-buehne {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 4% 0 8%;
+}
+.pruef-buehne::before {
+  content: '';
+  position: absolute;
+  inset: 0 -4%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #eeeeeb, transparent);
+}
+.pruef-teil {
+  position: relative;
+  width: min(78%, 440px);
+  aspect-ratio: 704 / 1000;
+}
+.pruef-teil img {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 26px 30px rgba(10, 10, 12, 0.2));
+}
+.pruef-teil::after {
+  content: '';
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: -30px;
+  height: 34px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(10, 10, 12, 0.24), transparent);
+}
+/* Prüfblick: ein Lichtband läuft einmal über das Teil, beschnitten auf seine Form */
+.blick {
+  position: absolute;
+  inset: 0;
+  -webkit-mask: url('/img/k/pirelli-s.webp') center / 100% 100% no-repeat;
+  mask: url('/img/k/pirelli-s.webp') center / 100% 100% no-repeat;
+  overflow: hidden;
+}
+.blick::before {
+  content: '';
+  position: absolute;
+  inset: -30% 0 auto;
+  height: 30%;
+  background: linear-gradient(transparent, rgba(255, 255, 255, 0.75) 60%, color-mix(in srgb, var(--akzent) 40%, transparent) 62%, transparent);
+}
+.geprueft .blick::before {
+  animation: blick 1.9s var(--weich) 0.2s both;
+}
+@keyframes blick {
+  to {
+    transform: translateY(440%);
+  }
+}
+.pruef-nr {
+  position: absolute;
+  translate: -50% -50%;
+  background: var(--akzent);
+  color: var(--auf);
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.92);
+  scale: 0;
+  transition:
+    scale 0.6s var(--weich),
+    box-shadow 0.35s;
+  transition-delay: calc(0.5s + var(--i) * 0.18s), 0s;
+}
+.geprueft .pruef-nr {
+  scale: 1;
+}
+.pruef-nr.an {
+  box-shadow:
+    0 0 0 4px #fff,
+    0 0 0 12px color-mix(in srgb, var(--akzent) 22%, transparent);
+}
+
+/* ---------- Rang ---------- */
+.rang {
+  position: relative;
+  margin: 0 clamp(8px, 1vw, 14px);
+  border-radius: var(--rg);
+  background: var(--nacht);
+  color: #fff;
+  overflow: clip;
+}
+/* Der Schimmer bleibt über die ganze Länge des Abschnitts im Bild */
+.rang > .schein {
+  position: sticky;
+  top: 0;
+  inset: 0 auto auto;
+  height: 100svh;
+  margin-bottom: -100svh;
+  z-index: 0;
+}
+.rang > .schein i:nth-child(1) {
+  --ton: rgba(70, 88, 255, 0.13);
+  left: -10vmax;
+  top: -10vmax;
+}
+.rang > .schein i:nth-child(2) {
+  --ton: rgba(214, 160, 90, 0.09);
+  right: -10vmax;
+  top: 10vmax;
+}
+.rang-kopf,
+.rang-lauf {
+  position: relative;
+  z-index: 1;
+}
+.rang-kopf {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: clamp(72px, 10vw, 130px) var(--rand) 0;
+  text-align: center;
+}
+.rang-kopf h2 {
+  font-stretch: 150%;
+  font-size: clamp(1.5rem, 3.6vw, 3.2rem);
+}
+.rang-kopf .lead {
+  margin-inline: auto;
+  color: rgba(255, 255, 255, 0.74);
+}
+.rang-stand {
+  display: inline-block;
+  margin-top: 22px;
+  padding: 10px 16px;
+  border-radius: var(--rk);
+  background: rgba(255, 255, 255, 0.09);
+  font-size: 0.875rem;
+  text-wrap: balance;
+}
+.rang-entwurf {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.74);
+}
+.rang-entwurf[hidden] {
+  display: none;
+}
+.rang-entwurf button {
+  min-width: 44px;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: var(--rk);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+.rang-entwurf b {
+  min-width: 2ch;
+  text-align: center;
+  color: #fff;
+}
+.rang-lauf {
+  height: 300svh;
+}
+.rang-szene {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 80px var(--rand) 104px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 80px);
+}
+.ringe {
+  --S: min(62vh, 40vw, 540px);
+  --w: calc(var(--S) * 0.062);
+  --g: calc(var(--S) * 0.03);
+  position: relative;
+  justify-self: center;
+  width: var(--S);
+  height: var(--S);
+}
+.reif {
+  position: absolute;
+  inset: calc((var(--w) + var(--g)) * var(--n));
+}
+.reif.gold {
+  --n: 0;
+}
+.reif.silber {
+  --n: 1;
+}
+.reif.bronze {
+  --n: 2;
+  transition: --p 1.5s var(--weich);
+}
+.spur {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 var(--w) rgba(255, 255, 255, 0.055);
+}
+.metall {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  -webkit-mask-image: radial-gradient(farthest-side, transparent calc(100% - var(--w) - 0.5px), #000 calc(100% - var(--w) + 0.5px)), conic-gradient(#000 calc(var(--p) * 360deg), transparent calc(var(--p) * 360deg + 0.4deg));
+  -webkit-mask-composite: source-in;
+  mask-image: radial-gradient(farthest-side, transparent calc(100% - var(--w) - 0.5px), #000 calc(100% - var(--w) + 0.5px)), conic-gradient(#000 calc(var(--p) * 360deg), transparent calc(var(--p) * 360deg + 0.4deg));
+  mask-composite: intersect;
+}
+.metall::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 20deg, var(--m1), var(--m3) 7%, var(--m2) 17%, var(--m1) 30%, var(--m3) 41%, var(--m2) 53%, var(--m1) 66%, var(--m3) 77%, var(--m2) 89%, var(--m1));
+  animation: dreh var(--u, 22s) linear infinite;
+}
+.reif.silber .metall::before {
+  --u: 28s;
+  animation-direction: reverse;
+}
+.reif.bronze .metall::before {
+  --u: 18s;
+}
+/* Rundung: außen und innen dunkler, ein Lichtband knapp neben der Mitte */
+.metall::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(farthest-side, transparent calc(100% - var(--w)), rgba(0, 0, 0, 0.5) calc(100% - var(--w)), rgba(0, 0, 0, 0) calc(100% - var(--w) * 0.7), rgba(255, 255, 255, 0.38) calc(100% - var(--w) * 0.52), rgba(0, 0, 0, 0) calc(100% - var(--w) * 0.34), rgba(0, 0, 0, 0.55) 100%);
+}
+@keyframes dreh {
+  to {
+    rotate: 1turn;
+  }
+}
+.rang-lauf.ruht .metall::before {
+  animation-play-state: paused;
+}
+.perle {
+  position: absolute;
+  inset: 0;
+  rotate: calc(var(--p) * 1turn);
+}
+.perle i,
+.reif::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: var(--w);
+  height: var(--w);
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 30%, var(--m3), var(--m1) 55%, var(--m2));
+}
+.perle i {
+  /* neutraler Schlagschatten statt farbigem Leuchten: die Perle liegt auf dem Ring */
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+.metall,
+.perle,
+.reif::before {
+  transition: opacity 0.35s;
+}
+.reif.leer .metall,
+.reif.leer .perle,
+.reif.leer::before {
+  opacity: 0;
+}
+.ring-mitte {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 6px;
+}
+.ring-mitte b {
+  font-family: var(--anzeige);
+  font-size: calc(var(--S) * 0.21);
+  font-stretch: 150%;
+  font-weight: 800;
+  line-height: 0.9;
+}
+.ring-mitte b.pop {
+  animation: pop 0.5s var(--weich);
+}
+@keyframes pop {
+  from {
+    transform: scale(1.22);
+    opacity: 0.4;
+  }
+}
+.ring-mitte span {
+  color: rgba(255, 255, 255, 0.74);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.rang-texte {
+  display: grid;
+  max-width: 480px;
+}
+.rang-text {
+  grid-area: 1 / 1;
+  opacity: 0;
+  translate: 0 16px;
+  pointer-events: none;
+  transition:
+    opacity 0.45s,
+    translate 0.6s var(--weich);
+}
+.rang-text.da {
+  opacity: 1;
+  translate: 0 0;
+  pointer-events: auto;
+  transition-delay: 0.12s;
+}
+.rang-text h3 {
+  font-stretch: 150%;
+  font-size: clamp(2.2rem, 5vw, 4.25rem);
+}
+.rang-text .ab {
+  margin-top: 14px;
+  color: var(--m3);
+}
+.rang-text .satz {
+  margin-top: 12px;
+  max-width: 32em;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 1rem;
+}
+.motiv {
+  display: grid;
+  gap: 6px;
+  margin-top: 24px;
+}
+.motiv-zeile {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 60px;
+  padding: 12px 18px 12px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.07);
+  font-weight: 600;
+  opacity: 0.35;
+  translate: 0 8px;
+  transition:
+    opacity 0.5s,
+    translate 0.6s var(--weich);
+}
+.erreicht .motiv-zeile {
+  opacity: 1;
+  translate: 0 0;
+}
+.erreicht .motiv-zeile:nth-child(2) {
+  transition-delay: 0.14s;
+}
+.erreicht .motiv-zeile:nth-child(3) {
+  transition-delay: 0.28s;
+}
+.haken {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(140deg, var(--m3), var(--m1) 55%, var(--m2));
+  color: #14110c;
+}
+.haken svg {
+  width: 16px;
+  height: 16px;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.55s var(--weich) 0.3s;
+}
+.erreicht .haken svg {
+  stroke-dashoffset: 0;
+}
+.motiv-preis img {
+  width: 58px;
+  height: 50px;
+  object-fit: contain;
+}
+.m-text {
+  flex: 1;
+  display: grid;
+  gap: 1px;
+}
+.m-name {
+  color: rgba(255, 255, 255, 0.74);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.m-preis {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+.m-preis s {
+  position: relative;
+  text-decoration: none;
+  transition: opacity 0.4s 0.2s;
+}
+.m-preis s::after {
+  content: '';
+  position: absolute;
+  left: -3px;
+  right: -3px;
+  top: 54%;
+  height: 2px;
+  background: currentColor;
+  scale: 0 1;
+  transform-origin: 0 50%;
+  transition: scale 0.5s var(--weich) 0.15s;
+}
+.erreicht .m-preis s {
+  opacity: 0.55;
+}
+.erreicht .m-preis s::after {
+  scale: 1 1;
+}
+.m-preis b {
+  opacity: 0;
+  translate: -10px 0;
+  transition:
+    opacity 0.45s 0.4s,
+    translate 0.6s var(--weich) 0.4s;
+}
+.erreicht .m-preis b {
+  opacity: 1;
+  translate: 0 0;
+}
+.m-chip {
+  padding: 7px 10px;
+  border-radius: 6px;
+  background: linear-gradient(140deg, var(--m3), var(--m1) 60%, var(--m2));
+  color: #14110c;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  scale: 0.5;
+  opacity: 0;
+  transition:
+    scale 0.55s var(--weich) 0.55s,
+    opacity 0.3s 0.55s;
+}
+.erreicht .m-chip {
+  scale: 1;
+  opacity: 1;
+}
+.zeitstrahl {
+  position: relative;
+  flex: 1;
+  height: 52px;
+  margin: 0 4px;
+}
+.zeitstrahl::before,
+.zeitstrahl::after {
+  content: '';
+  position: absolute;
+  left: 9px;
+  right: 9px;
+  top: 9px;
+  height: 4px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.14);
+}
+.zeitstrahl::after {
+  background: linear-gradient(90deg, var(--m3), var(--m1));
+  scale: 0 1;
+  transform-origin: 100% 50%;
+  transition: scale 1s var(--weich) 0.35s;
+}
+.erreicht .zeitstrahl::after {
+  scale: 1 1;
+}
+.z-du {
+  position: absolute;
+  z-index: 1;
+  top: 2px;
+  left: calc(100% - 18px);
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 30%, var(--m3), var(--m1) 55%, var(--m2));
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+  transition: left 1s var(--weich) 0.35s;
+}
+.erreicht .z-du {
+  left: 0;
+}
+.z-a,
+.z-b {
+  position: absolute;
+  top: 28px;
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+.z-b {
+  right: 0;
+  color: rgba(255, 255, 255, 0.74);
+}
+.zeitstrahl small {
+  margin-left: 4px;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.14);
+  font-size: 0.75rem;
+}
+.rang-spur {
+  position: absolute;
+  left: 50%;
+  bottom: 30px;
+  translate: -50% 0;
+  display: flex;
+  gap: 4px;
+  padding: 5px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.07);
+}
+.rang-spur button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 16px 0 12px;
+  border-radius: var(--rk);
+  color: rgba(255, 255, 255, 0.74);
+  white-space: nowrap;
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+.rang-spur button.an {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+.rang-spur button.dein::after {
+  content: 'du';
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: #fff;
+  color: var(--nacht);
+}
+
+/* ---------- Alarm ---------- */
+.alarm {
+  padding: clamp(8px, 1vw, 14px) clamp(8px, 1vw, 14px) 0;
+}
+.alarm-tafel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: var(--rg);
+  background: #efefec;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 64px);
+  padding: clamp(44px, 7vw, 100px) clamp(22px, 6vw, 96px);
+}
+/* Seidenglanz: ein breites Lichtband wandert langsam über die Fläche */
+.alarm-tafel::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -20% -60%;
+  background: linear-gradient(104deg, transparent 38%, rgba(255, 255, 255, 0.95) 50%, transparent 62%);
+  animation: glanz 11s ease-in-out infinite alternate;
+}
+@keyframes glanz {
+  from {
+    transform: translateX(-28%);
+  }
+  to {
+    transform: translateX(28%);
+  }
+}
+.uhr {
+  display: flex;
+  gap: clamp(12px, 2.4vw, 34px);
+  margin: 24px 0 18px;
+}
+.uhr div {
+  display: grid;
+  gap: 8px;
+}
+.uhr b {
+  display: block;
+  min-width: 1.9em;
+  font-family: var(--anzeige);
+  font-size: clamp(2rem, 5.2vw, 4.6rem);
+  font-stretch: 150%;
+  font-weight: 800;
+  line-height: 0.9;
+}
+.uhr span {
+  color: var(--grau);
+}
+.alarm-wann {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.alarm-form {
+  display: flex;
+  gap: 6px;
+  max-width: 500px;
+  margin-top: 26px;
+}
+.alarm-form input {
+  flex: 1;
+  min-width: 0;
+  height: 50px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--rk);
+  background: #fff;
+  font-size: 1rem;
+  box-shadow: var(--schatten-1);
+}
+.alarm-form input::placeholder {
+  color: #74747e;
+}
+.alarm-hinweis {
+  margin-top: 14px;
+  max-width: 36em;
+  color: var(--grau);
+  font-size: 0.8125rem;
+}
+.alarm-hinweis.ok {
+  color: var(--akzent);
+  font-weight: 700;
+}
+.alarm-hinweis.fehler {
+  color: #a3261d;
+  font-weight: 700;
+}
+.alarm-bild {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 22px;
+}
+.alarm-bild img {
+  width: min(100%, 420px);
+  filter: drop-shadow(0 28px 30px rgba(10, 10, 12, 0.24));
+  animation: schweben 9s ease-in-out infinite alternate;
+}
+.alarm-bild figcaption {
+  padding: 7px 12px;
+  border-radius: 6px;
+  background: var(--tinte);
+  color: #fff;
+}
+
+/* ---------- Fragen ---------- */
+.fragen {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: clamp(72px, 10vw, 140px) var(--rand) clamp(56px, 8vw, 110px);
+}
+.fragen-liste {
+  display: grid;
+  gap: 4px;
+  margin: 28px -20px 0;
+}
+.frage {
+  border-radius: 14px;
+  transition: background 0.3s;
+}
+.frage:has([aria-expanded='true']),
+.frage:hover {
+  background: var(--flaeche);
+}
+.frage button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+  min-height: 62px;
+  padding: 16px 20px;
+  text-align: left;
+  font-size: 1.0625rem;
+  font-weight: 650;
+}
+.frage button svg {
+  transition: transform 0.45s var(--weich);
+}
+.frage button[aria-expanded='true'] svg {
+  transform: rotate(45deg);
+}
+.frage-antwort {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.5s var(--weich);
+}
+.frage button[aria-expanded='true'] + .frage-antwort {
+  grid-template-rows: 1fr;
+}
+.frage-antwort > div {
+  overflow: hidden;
+}
+.frage-antwort p {
+  max-width: 42em;
+  padding: 0 20px 20px;
+  color: var(--grau);
+}
+
+/* ---------- Fuß ---------- */
+.fuss {
+  padding: 30px var(--rand) 26px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 28px 64px;
+  overflow: clip;
+}
+.fuss-marke p {
+  max-width: 26em;
+  color: var(--grau);
+}
+.fuss-links {
+  display: flex;
+  gap: clamp(28px, 5vw, 72px);
+}
+.fuss-links div {
+  display: grid;
+  align-content: start;
+}
+.fuss-links a {
+  padding: 6px 0;
+  transition: color 0.25s;
+}
+.fuss-links a:hover {
+  color: var(--akzent);
+}
+.fuss-wort {
+  grid-column: 1 / -1;
+  margin-top: clamp(20px, 4vw, 56px);
+}
+.fuss-klein {
+  grid-column: 1 / -1;
+  color: var(--grau);
+  font-size: 0.8125rem;
+}
+
+/* ---------- Tasche ---------- */
+.schleier {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(10, 10, 12, 0.36);
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.schleier.da {
+  opacity: 1;
+}
+.tasche {
+  position: fixed;
+  z-index: 61;
+  top: 8px;
+  right: 8px;
+  bottom: 8px;
+  width: min(440px, calc(100% - 16px));
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--rg);
+  background: #fff;
+  box-shadow: var(--schatten-2);
+  overflow: hidden;
+  transform: translateX(calc(100% + 24px));
+  visibility: hidden;
+  transition:
+    transform 0.55s var(--weich),
+    visibility 0s 0.55s;
+}
+.tasche.da {
+  transform: none;
+  visibility: visible;
+  transition:
+    transform 0.55s var(--weich),
+    visibility 0s;
+}
+.tasche header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 26px 4px;
+}
+.tasche h2 {
+  font-size: 1.35rem;
+}
+.tasche h2 span {
+  color: var(--grau);
+}
+/* Mitte: Teile, Rang, Noch im Drop; rollt für sich */
+.ta-mitte {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  /* Kommt unten noch etwas, blendet der Rand weich aus (statt Schrift hart abzuschneiden); am Ende steht er scharf.
+     Ohne Überlauf läuft die Zeitleiste nicht, der Rand bleibt 0. */
+  mask-image: linear-gradient(#000 calc(100% - var(--ta-rand)), transparent);
+  animation: ta-rand linear both;
+  animation-timeline: scroll(self);
+  overscroll-behavior: contain;
+  padding: 14px 26px 24px;
+  display: grid;
+  align-content: start;
+  gap: 26px;
+}
+#tasche-liste {
+  display: grid;
+  gap: 18px;
+}
+.ta-teil {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  column-gap: 14px;
+  align-items: center;
+}
+.ta-text b,
+.ta-kacheln b {
+  display: block;
+  font-family: var(--anzeige);
+  font-stretch: 125%;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.ta-text > span {
+  display: block;
+  color: var(--grau);
+  font-size: 0.8125rem;
+}
+/* Marke und Preis in einer Zeile, auf derselben Grundlinie */
+.ta-kopf {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.ta-teil .p {
+  font-size: 0.9375rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.ta-teil .p s {
+  margin-left: 4px; /* in einer Zeile mit deinem Preis, wie auf Danke: Marke und Name stehen immer gleich weit */
+  color: var(--grau);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+.bildchen {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  width: 68px;
+  height: 78px;
+  border-radius: 14px;
+  background: var(--flaeche);
+}
+.bildchen img {
+  max-width: 78%;
+  max-height: 84%;
+  object-fit: contain;
+}
+/* In der Tasche ist das Teil, das du kaufst, das größte Bild der Lade (die Vorschläge darunter sind 123 × 165) */
+.ta-teil .bildchen {
+  width: 112px;
+  height: 140px; /* größer als jede Kachel unter „Noch im Drop“ (108 × 130) */
+  border-radius: 16px;
+}
+/* Sperre je Teil: Restzeit links, Entfernen rechts, darunter der Balken, der abläuft */
+.ta-sperre {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+  color: var(--grau);
+  font-size: 0.8125rem;
+}
+.ta-uhr b {
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+/* erst unter zwei Minuten wird die Restzeit schwarz und fett */
+.ta-teil.knapp .ta-uhr {
+  color: var(--tinte);
+}
+.ta-teil.knapp .ta-uhr b {
+  font-weight: 800;
+}
+.ta-lauf {
+  grid-column: 1 / -1;
+  height: 3px;
+  margin-top: 8px;
+  background: #dcdcd6; /* sichtbare Spur: Der Balken liest sich als Zeit, die abläuft, nicht als Trennlinie */
+  border-radius: 2px;
+  overflow: hidden;
+}
+.ta-lauf i {
+  display: block;
+  height: 100%;
+  background: var(--tinte);
+  transform-origin: left;
+  transform: scaleX(var(--rest, 1));
+  transition: transform 1s linear;
+}
+.ta-teil.knapp .ta-lauf i {
+  background-color: var(--rose);
+  background-image: var(--verlauf);
+}
+.ta-teil.fort .bildchen,
+.ta-teil.fort .ta-text,
+.ta-teil.fort .p {
+  opacity: 0.45;
+}
+.weg {
+  min-height: 32px;
+  color: var(--tinte);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--rose);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.tasche-leer {
+  display: grid;
+  gap: 8px;
+  padding: 10px 0 4px;
+}
+.tasche-leer b {
+  font-family: var(--anzeige);
+  font-stretch: 125%;
+  font-size: 1.35rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+.tasche-leer span {
+  color: var(--grau);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+/* Rang: was dieser Kauf zählt, als kleine helle Rang-Karte mit den Ringen. Hell, weil in der Lade „Zur Kasse“ die
+   einzige schwarze Fläche ist; schwarz ist die Rang-Karte erst auf Danke, nach dem Kauf */
+.ta-rang {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  padding: 10px 16px;
+  border-radius: 18px;
+  background: var(--flaeche);
+  color: var(--tinte);
+}
+.ta-rang[hidden] {
+  display: none;
+}
+.ta-rang .ringe {
+  --S: 56px;
+  justify-self: start;
+}
+/* wie auf Danke und im Konto: Auch der noch leere Teil jedes Rings trägt sein Metall, gedämpft */
+.ta-rang .reif .spur {
+  box-shadow: inset 0 0 0 var(--w) color-mix(in srgb, var(--m1) 30%, transparent);
+}
+.ta-rang .ring-mitte span {
+  display: none;
+}
+.ta-rang h3 {
+  margin-bottom: 2px;
+  font-family: var(--anzeige);
+  font-stretch: 125%;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.ta-rang p {
+  color: var(--grau);
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+.ta-rang p b {
+  color: var(--tinte); /* bricht um; kurze Vorteile halten mit geschützten Leerzeichen zusammen */
+}
+.ta-rang .ta-klein {
+  margin-top: 3px;
+  color: var(--grau);
+}
+/* Noch im Drop: kleine Kacheln mit Plus */
+.ta-noch[hidden] {
+  display: none;
+}
+.ta-noch h3 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.ta-noch h3 span {
+  color: var(--grau);
+  font-weight: 700;
+}
+.ta-noch h3 .ta-alle {
+  font-family: var(--f);
+  font-stretch: 100%;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.ta-passt {
+  margin-top: 4px;
+  color: var(--tinte);
+  font-weight: 700;
+}
+.ta-passt {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 5px;
+}
+.ta-passt.gut {
+  background-color: var(--rose);
+  background-image: var(--verlauf);
+}
+.ta-kacheln {
+  display: grid;
+  /* höchstens 108 px breit: Das Teil in der Tasche bleibt das größte Bild, die Reihe ist kürzer */
+  grid-template-columns: repeat(3, minmax(0, 108px));
+  justify-content: space-between;
+  gap: 18px 10px;
+  margin-top: 12px;
+}
+.ta-kacheln li {
+  position: relative;
+  min-width: 0;
+}
+.ta-kachel {
+  display: grid;
+  /* feste Spur: Erst damit wirkt die Prozent-Höhe des Bilds, hohe Teile sprengen die Kachel nicht.
+     Das Teil steht oben, unten rechts bleibt Platz für den Plus-Knopf: Er liegt nicht auf der Ware. */
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: start center;
+  padding-top: 8%;
+  aspect-ratio: 1 / 1.2;
+  border-radius: 14px;
+  background: var(--flaeche);
+}
+.ta-kachel img {
+  max-width: 76%;
+  max-height: 56%; /* unten bleibt Platz für den Plus-Knopf (44 px, 6 px vom Rand), auch am Handy */
+  object-fit: contain;
+}
+/* Markenname in einer Zeile (schmal gesetzt), so stehen die Preise auf einer Höhe und „C.P.“ nie allein */
+.ta-kacheln b {
+  display: block;
+  font-size: 0.75rem;
+  font-stretch: 100%;
+  letter-spacing: 0.02em;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.ta-kacheln s,
+.ta-kopf .p s,
+.zettel-liste .p s {
+  color: var(--grau);
+  font-weight: 500;
+}
+.ta-kacheln span {
+  display: block;
+  color: var(--grau);
+  font-size: 0.75rem;
+}
+/* Der Preis wie im Raster und auf Danke: schwarz und fett; die Größe darunter bleibt grau */
+.ta-kacheln span:first-of-type {
+  color: var(--tinte);
+  font-weight: 700;
+}
+.ta-bild {
+  position: relative;
+  margin-bottom: 8px;
+}
+.plus {
+  position: absolute;
+  bottom: 6px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--rk);
+  background: #fff;
+  box-shadow: inset 0 0 0 1px rgba(10, 10, 12, 0.14);
+  color: var(--tinte);
+  transition: background 0.25s;
+}
+.plus svg {
+  width: 18px;
+  height: 18px;
+}
+.plus[disabled] {
+  opacity: 0.35;
+}
+/* Unten: Versand, Nachlass, Summe, Knopf */
+.tasche footer {
+  display: grid;
+  gap: 10px;
+  padding: 16px 26px 22px;
+  background: #fff;
+  box-shadow: 0 -1px 0 var(--linie);
+}
+.tasche footer[hidden] {
+  display: none;
+}
+.ta-zeile {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.ta-versand b {
+  color: var(--tinte);
+  font-weight: 700;
+}
+.frei-spur {
+  height: 3px;
+  margin: -4px 0 4px;
+  background: var(--flaeche);
+  overflow: hidden;
+}
+.frei-spur i {
+  display: block;
+  height: 100%;
+  background: var(--akzent);
+  transition: width 0.6s var(--weich);
+}
+/* Zeilen der Rechnung wie an Kasse und Danke: Bezeichnung grau, Betrag schwarz und fett */
+.ta-zwischen,
+.tasche-rabatt,
+.ta-versand {
+  color: var(--grau);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+.ta-zwischen b,
+.tasche-rabatt b {
+  color: var(--tinte);
+  font-weight: 700;
+}
+.tasche-rabatt[hidden],
+.ta-zwischen[hidden] {
+  display: none;
+}
+.tasche-summe {
+  align-items: baseline;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+.tasche-summe small {
+  margin-left: 6px;
+  color: var(--grau);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.tasche-hinweis[hidden] {
+  display: none;
+}
+/* Schließen: hell auf Weiß, also mit Haarlinie */
+.tasche header .rund {
+  background: #fff;
+  box-shadow: inset 0 0 0 1px rgba(10, 10, 12, 0.14);
+}
+@media (hover: hover) {
+  .tasche header .rund:hover {
+    background: var(--flaeche);
+  }
+}
+.tasche-hinweis {
+  color: var(--grau);
+  font-size: 0.8125rem;
+}
+@media (hover: hover) {
+  .plus:hover {
+    background-color: var(--rose);
+    background-image: var(--verlauf);
+  }
+}
+
+/* ---------- Menü und Unterleiste (Handy) ---------- */
+.menue {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  display: grid;
+  align-content: center;
+  gap: 4px;
+  padding: 90px var(--rand) 40px;
+  background: #fff;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.35s,
+    visibility 0s 0.35s;
+}
+.menue.da {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 0.35s,
+    visibility 0s;
+}
+.menue a {
+  padding: 8px 0;
+  font-family: var(--anzeige);
+  font-size: 2.1rem;
+  font-stretch: 150%;
+  font-weight: 800;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+.menue .menue-rang {
+  margin-top: 22px;
+  font-family: var(--f);
+  font-size: 0.8125rem;
+  font-stretch: 100%;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  color: var(--grau);
+}
+.unterleiste {
+  display: none;
+}
+.wahl {
+  position: fixed;
+  z-index: 70;
+  left: 12px;
+  bottom: 12px;
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: var(--schatten-2);
+}
+.wahl[hidden] {
+  display: none;
+}
+.wahl button {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--farbe);
+}
+.wahl button[aria-pressed='true'] {
+  box-shadow:
+    0 0 0 2px #fff,
+    0 0 0 4px var(--tinte);
+}
+
+/* ---------- Mittlere Breiten ---------- */
+@media (max-width: 1100px) {
+  .raster {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .werbung {
+    grid-column: 1 / -1;
+    aspect-ratio: auto;
+  }
+}
+@media (max-width: 900px) {
+  .kopf-nav,
+  .kopf-alarm {
+    display: none;
+  }
+  .menueknopf {
+    display: grid;
+  }
+  .rang-szene {
+    gap: 24px;
+  }
+}
+
+/* ---------- Handy ---------- */
+@media (max-width: 760px) {
+  .kopf {
+    height: 56px;
+  }
+  .rangmarke em {
+    display: none;
+  }
+  .titel {
+    padding-bottom: 22px;
+  }
+  .auslage {
+    height: clamp(220px, 44svh, 400px);
+  }
+  .schweb {
+    margin: 0 -5vw;
+  }
+  .schweb.aussen {
+    display: none;
+  }
+  h1,
+  .fuss-wort {
+    font-size: var(--h1h, calc((100vw - 2 * var(--rand)) / 10.43));
+  }
+  h1 .zeile,
+  .fuss-wort span {
+    display: block;
+  }
+  .titel-fuss {
+    gap: 14px;
+  }
+  .titel-satz {
+    width: 100%;
+  }
+  .lage {
+    margin-left: 0;
+  }
+  .filter {
+    flex-wrap: wrap;
+  }
+  .filter > .klein {
+    width: 100%;
+    margin-top: 8px;
+  }
+  .filter .chips {
+    width: calc(100% + 2 * var(--rand));
+    margin-inline: calc(var(--rand) * -1);
+    padding-inline: var(--rand);
+  }
+  .chips button,
+  .chip {
+    height: 44px;
+    min-width: 44px;
+  }
+  .raster {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 34px 10px;
+  }
+  .info {
+    padding: 12px 0 0;
+  }
+  /* zwei Zeilen fest, damit die Knöpfe beider Spalten auf einer Höhe sitzen */
+  .name {
+    min-height: 3em;
+  }
+  .lang {
+    display: none;
+  }
+  .werbung {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 26px 22px;
+    border-radius: var(--rk);
+  }
+  .werbung .ringe {
+    --S: 120px;
+  }
+  .werbung .gross {
+    font-size: 1.25rem;
+  }
+  .pruef {
+    grid-template-columns: 1fr;
+  }
+  .pruef-buehne {
+    order: -1;
+  }
+  .pruef-teil {
+    width: min(64%, 300px);
+  }
+  .rang,
+  .alarm-tafel {
+    border-radius: 22px;
+  }
+  .tasche {
+    inset: 0;
+    width: 100%;
+    border-radius: 0;
+  }
+  .rang-lauf {
+    height: 280svh;
+  }
+  .rang-szene {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+    align-items: start;
+    gap: 16px;
+    padding: 76px 18px 84px;
+  }
+  .ringe {
+    --S: min(30svh, 62vw);
+  }
+  .rang-texte {
+    justify-self: center;
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+  }
+  .rang-text h3 {
+    font-size: 2rem;
+  }
+  .rang-text .ab {
+    margin-top: 8px;
+  }
+  .rang-text .satz {
+    margin: 8px auto 0;
+    font-size: 0.9375rem;
+  }
+  .motiv {
+    margin-top: 14px;
+    text-align: left;
+  }
+  .motiv-zeile {
+    min-height: 50px;
+    padding: 8px 14px 8px 10px;
+  }
+  .rang-spur {
+    bottom: 22px;
+  }
+  .rang-spur button {
+    padding: 0 12px 0 10px;
+  }
+  .alarm-tafel {
+    grid-template-columns: 1fr;
+  }
+  .alarm-bild img {
+    width: min(74%, 320px);
+  }
+  .alarm-form {
+    flex-wrap: wrap;
+  }
+  .alarm-form input {
+    flex-basis: 100%;
+  }
+  .alarm-form .knopf {
+    width: 100%;
+  }
+  .fragen-liste {
+    margin-inline: -12px;
+  }
+  .frage button {
+    padding: 14px 14px;
+    font-size: 1rem;
+  }
+  .frage-antwort p {
+    padding: 0 14px 18px;
+  }
+  .fuss {
+    grid-template-columns: 1fr;
+    padding-bottom: 96px;
+  }
+  .fuss-links {
+    flex-wrap: wrap;
+  }
+  .fuss-links a {
+    padding: 12px 0;
+  }
+  .unterleiste {
+    position: fixed;
+    z-index: 40;
+    left: 8px;
+    right: 8px;
+    bottom: max(8px, env(safe-area-inset-bottom));
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    height: 58px;
+    border-radius: 16px;
+    background: var(--tinte);
+    color: #fff;
+    box-shadow: var(--schatten-2);
+    transform: translateY(calc(100% + 24px));
+    transition: transform 0.5s var(--weich);
+  }
+  .unterleiste.da {
+    transform: none;
+  }
+  .unterleiste.weg {
+    transform: translateY(calc(100% + 24px));
+  }
+  .unterleiste > * {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    color: #fff;
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    line-height: 1.3;
+  }
+  .unterleiste span {
+    color: rgba(255, 255, 255, 0.74);
+  }
+  .unterleiste b span {
+    color: inherit;
+  }
+  .unterleiste b {
+    font-size: 0.8125rem;
+    font-weight: 800;
+  }
+}
+@media (hover: none), (max-width: 760px) {
+  .griffe {
+    position: static;
+    aspect-ratio: auto;
+    padding: 12px 0 0;
+    pointer-events: auto;
+  }
+  .griffe button {
+    padding: 0 8px;
+  }
+  .griffe .massknopf {
+    min-width: 46px;
+    background: var(--flaeche);
+    box-shadow: none;
+  }
+  .griffe .massknopf[aria-pressed='true'] {
+    background: var(--akzent);
+  }
+}
+@media (max-width: 760px) and (max-height: 700px) {
+  .rang-text .satz {
+    display: none;
+  }
+}
+
+/* ---------- Nachtrag: Logo in der Fenstermitte, Titelbild, Rang am Handy ---------- */
+:root {
+  --kopf: 60px;
+}
+.kopf {
+  grid-template-columns: 1fr 1fr;
+}
+/* Das Logo hängt an der Fenstermitte, egal wie breit die Gruppen links und rechts sind */
+.logo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+}
+/* Der Titel beginnt unter dem Kopf, damit das Bild bis an das Band reicht */
+.titel {
+  margin-top: calc(var(--kopf) * -1);
+  padding-top: var(--kopf);
+  min-height: calc(100svh - 30px);
+}
+/* Das Bild endet dort, wo es ohnehin weiß ausläuft: Wortmarke und Fußzeile stehen auf echtem Weiß */
+.titel-bild {
+  position: absolute;
+  inset: 0 0 20%;
+  z-index: -3;
+}
+.titel-bild img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 42%;
+}
+/* oben und unten läuft das Bild ins Weiß: Kopf und Wortmarke stehen auf ruhigem Grund */
+.titel-bild::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#fff 0%, rgba(255, 255, 255, 0) 21%, rgba(255, 255, 255, 0) 62%, #fff 100%);
+}
+html.ohne-bild .titel-bild {
+  display: none;
+}
+.titel-rang {
+  display: none;
+}
+@media (max-width: 900px) {
+  .kopf {
+    grid-template-columns: auto 1fr;
+  }
+}
+@media (max-width: 760px) {
+  :root {
+    --kopf: 56px;
+  }
+  /* Der Rang zieht aus dem Kopf in den Titel und in die Unterleiste: Der Kopf trägt nur Menü, Logo, Tasche */
+  .rangmarke {
+    display: none;
+  }
+  .titel-bild {
+    inset: 0 0 29%;
+  }
+  .titel-bild::after {
+    background: linear-gradient(#fff 0%, rgba(255, 255, 255, 0) 15%, rgba(255, 255, 255, 0) 67%, #fff 100%);
+  }
+  .titel-rang {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 50px;
+    padding: 0 16px 0 13px;
+    border-radius: var(--rk);
+    background: #fff;
+    box-shadow: var(--schatten-1);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .unterleiste {
+    grid-template-columns: repeat(4, 1fr);
+    letter-spacing: 0.04em;
+  }
+  .rang-kopf h2 {
+    font-size: 2.1rem;
+  }
+  .rang-kopf h2 span {
+    display: block;
+  }
+  /* Ringe und Text stehen als ein Block in der Mitte zwischen Kopf und Rang-Wahl */
+  .rang-szene {
+    grid-template-rows: auto auto;
+    align-content: center;
+    gap: 24px;
+    padding: 64px 18px 84px;
+  }
+  .ringe {
+    --S: min(32svh, 66vw);
+  }
+}
+
+/* ---------- Runde 3: Film im Titel, Akzent als Verlauf, Kategorien, Bauteile ---------- */
+:root {
+  --rose: #c98f99;
+  --cream: #f2e6d5;
+  --sage: #a5a98a;
+  --akzent: var(--rose);
+  --auf: #0a0a0c;
+  --verlauf: linear-gradient(100deg, var(--rose) 0%, var(--cream) 50%, var(--sage) 100%);
+  --fokus: var(--tinte);
+}
+.rang,
+.titel,
+.werbung,
+.kat {
+  --fokus: #fff;
+}
+:focus-visible {
+  outline-color: var(--fokus);
+}
+
+/* Das Band trägt den Verlauf */
+.band {
+  background-color: var(--cream);
+  background-image: var(--verlauf);
+  color: var(--tinte);
+}
+
+/* Kopf auf dem Film weiß, danach schwarz auf Weiß */
+.kopf:not(.fest) {
+  color: #fff;
+}
+.kopf:not(.fest) .menueknopf i {
+  background: #fff;
+}
+.kopf-nav a:hover,
+.kopf-alarm:hover,
+.rangmarke:hover,
+.taschenknopf:hover,
+.fuss-links a:hover {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--rose);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+/* Titel: Film randlos, Wortmarke weiß darauf, wie in der ersten Fassung */
+.titel {
+  grid-template-rows: 1fr auto;
+  background: var(--nacht);
+  color: #fff;
+}
+.titel h1 {
+  align-self: end;
+}
+.titel-film {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+}
+.titel-film img,
+.titel-film video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.titel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(rgba(10, 10, 12, 0.74) 0%, rgba(10, 10, 12, 0.5) 9%, rgba(10, 10, 12, 0) 26%, rgba(10, 10, 12, 0) 44%, rgba(10, 10, 12, 0.84) 100%);
+}
+.titel .knopf {
+  background: #fff;
+  color: var(--tinte);
+}
+.titel-rang {
+  color: var(--tinte);
+}
+
+/* Akzent: Flächen im Verlauf, Schrift darauf schwarz */
+.knopf:hover,
+.titel .knopf:hover,
+.chip:hover,
+.chip.gesetzt,
+.dazu:hover,
+.massknopf[aria-pressed='true'],
+.marker.farbe,
+.sitz.gut,
+.info .halte[aria-pressed='true'],
+.mb b,
+.pruef-liste li.an i,
+.pruef-nr,
+.frei-spur i {
+  background-color: var(--rose);
+  background-image: var(--verlauf);
+  color: var(--auf);
+}
+.knopf.hell:hover {
+  background: #fff;
+}
+.dazu[disabled]:hover {
+  background: var(--flaeche);
+  color: var(--grau);
+}
+.mb,
+.mb::before,
+.mb::after {
+  background: var(--tinte);
+}
+.preis em {
+  display: inline-block;
+  margin: 0;
+  padding: 3px 7px;
+  border-radius: 5px;
+  background-color: var(--cream);
+  background-image: var(--verlauf);
+  color: var(--auf);
+  font-style: normal;
+}
+.halt,
+.fakten svg,
+.alarm-hinweis.ok {
+  color: var(--tinte);
+}
+.stand a {
+  color: var(--tinte);
+  text-decoration: underline;
+  text-decoration-color: var(--rose);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.pruef-nr.an {
+  box-shadow:
+    0 0 0 4px #fff,
+    0 0 0 12px rgba(201, 143, 153, 0.35);
+}
+
+.ml {
+  color: #fff;
+}
+
+/* Alarm: die große Fläche zeigt den Verlauf, der Seidenglanz wandert darüber */
+.alarm-tafel {
+  background-color: var(--cream);
+  background-image: linear-gradient(115deg, var(--rose) 0%, var(--cream) 48%, var(--sage) 100%);
+}
+.alarm-tafel::before {
+  background: linear-gradient(104deg, transparent 40%, rgba(255, 255, 255, 0.5) 50%, transparent 60%);
+}
+.uhr span,
+.alarm-hinweis {
+  color: #2c2c31;
+}
+
+/* Kategorien: hochformatige Tragefotos nebeneinander, Schrift auf dem Bild */
+/* Umbau 10.12.: randloses Bildband, fast bildschirmhoch, harte Kanten, 2 px Fuge */
+.kats {
+  padding: clamp(72px, 8vw, 120px) 0 0;
+}
+.kats-reihe {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2px;
+}
+.kat {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  height: min(86svh, 920px);
+  min-height: 520px;
+  overflow: hidden;
+  container-type: inline-size;
+  background: var(--nacht);
+  color: #fff;
+}
+.kat img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s var(--weich);
+}
+.kat:hover img {
+  transform: scale(1.05);
+}
+.kat::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(10, 10, 12, 0) 48%, rgba(10, 10, 12, 0.76));
+}
+.kat-schrift {
+  position: absolute;
+  z-index: 1;
+  left: clamp(20px, 2.6vw, 40px);
+  right: 20px;
+  bottom: clamp(20px, 2.6vw, 40px);
+  display: grid;
+  gap: 12px;
+}
+.kat-schrift .gross {
+  /* „Taschen“ (7 Zeichen) füllt höchstens die Kachel abzüglich beider Ränder */
+  font-size: min(11.5cqw, 4.6rem);
+  font-stretch: 150%;
+  line-height: 0.9;
+}
+
+/* Filter: eine schwarze Fläche gleitet zum gewählten Chip */
+.chips {
+  position: relative;
+}
+.gleiter {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 100%;
+  border-radius: 8px;
+  background: var(--tinte);
+  pointer-events: none;
+  transition:
+    transform 0.5s var(--weich),
+    width 0.5s var(--weich);
+}
+.chips button {
+  position: relative;
+}
+.chips button[aria-pressed='true'] {
+  background: transparent;
+  color: #fff;
+}
+/* steht die Fläche, trägt der Chip sein Schwarz selbst */
+.chips button.steht {
+  background: var(--tinte);
+}
+
+/* Knopf: beim Überfahren läuft ein Lichtstreif darüber */
+.knopf {
+  position: relative;
+  overflow: hidden;
+}
+.knopf::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.6) 50%, transparent 65%);
+  transform: translateX(-120%);
+  transition: transform 0.7s var(--weich);
+  pointer-events: none;
+}
+.knopf:hover::after {
+  transform: translateX(120%);
+}
+
+/* Uhr: nur die geänderte Ziffer rollt nach */
+.uhr b {
+  overflow: clip;
+  white-space: nowrap;
+}
+/* die Ziffern sind Spannen in der Zahl, nicht das kleine Etikett darunter */
+.uhr .ziffer {
+  display: inline-block;
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+.ziffer.rollt {
+  animation: rolle 0.55s var(--weich);
+}
+@keyframes rolle {
+  from {
+    transform: translateY(55%);
+    opacity: 0;
+  }
+}
+@media (max-width: 760px) {
+  .kats-reihe {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .kats-reihe::-webkit-scrollbar {
+    display: none;
+  }
+  .kat {
+    flex: none;
+    width: 80vw;
+    height: 66svh;
+    min-height: 0;
+    scroll-snap-align: start;
+  }
+}
+
+/* ---------- Ruhe ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}
+html.ruhe *,
+html.ruhe *::before,
+html.ruhe *::after {
+  animation: none !important;
+  transition-duration: 0.01ms !important;
+  transition-delay: 0s !important;
+}
+
+/* Rechnungsbeträge in fester Ziffernbreite: Mit Cent stehen die Ziffern untereinander */
+.rechnung b,
+#tasche-fuss b,
+#tasche-summe {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Rand der rollenden Tasche: 48 px weich, solange noch etwas folgt */
+@property --ta-rand {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@keyframes ta-rand {
+  0%,
+  96% {
+    --ta-rand: 48px;
+  }
+  100% {
+    --ta-rand: 0px;
+  }
+}
+
+/* Der Rand der Tasche ist keine Bewegung, sondern zeigt, dass noch etwas folgt: Er bleibt auch bei ruhiger Bewegung */
+@media (prefers-reduced-motion: reduce) {
+  .ta-mitte {
+    animation: ta-rand linear both !important;
+    animation-timeline: scroll(self) !important;
+  }
+}
+html.ruhe .ta-mitte {
+  animation: ta-rand linear both !important;
+  animation-timeline: scroll(self) !important;
+}
+
+/* ---------- Zeichen seit 13.12.2026: Wortmarke (Kjell: Etikett „mid“, Seite „zu UNIQUE“, näher an die Vorbilder) ----------
+   Wie bei NSF, 6PM und SLÉ: klein, schräg, schwer, eine Unterzeile. TVM in Archivo 900 schräg, darunter VINTAGE MARKET
+   gesperrt auf dieselbe Breite. Farbe = currentColor (weiß auf dem Titelbild, sonst schwarz). */
+.wortmarke {
+  display: inline-grid;
+  justify-items: center;
+  color: currentColor;
+  line-height: 1;
+  user-select: none;
+}
+.wortmarke b {
+  font-family: var(--f);
+  font-style: italic;
+  font-weight: 900;
+  font-size: 30px;
+  line-height: 0.82;
+  letter-spacing: -0.05em;
+  padding-right: 0.08em; /* die Schräge ragt rechts über */
+}
+.wortmarke i {
+  font-family: var(--f);
+  font-style: normal;
+  font-weight: 800;
+  font-size: 6.4px;
+  letter-spacing: 0.12em;
+  margin: 3px -0.12em 0 0; /* die letzte Sperrung zählt nicht zur Breite */
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  .wortmarke b {
+    font-size: 26px;
+  }
+  .wortmarke i {
+    font-size: 5.6px;
+    margin-top: 2px;
+  }
+}
+
+/* ---------- Titel seit 13.12.2026: wie bei den Vorbildern ----------
+   Das Bild wie vorher (Dreier-Streifen aus Kjells C.P.-Video, als Standbild), gleichmäßig abgedunkelt.
+   Darauf mittig: Überschrift, eine Zeile, ein Knopf. Keine Wortmarke über die ganze Breite mehr. */
+.titel {
+  grid-template-rows: 1fr;
+  place-items: center;
+  padding-bottom: 0;
+}
+.titel::after {
+  background: linear-gradient(rgba(10, 10, 12, 0.62) 0%, rgba(10, 10, 12, 0.34) 14%, rgba(10, 10, 12, 0.34) 70%, rgba(10, 10, 12, 0.6) 100%);
+}
+.titel-mitte {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  text-align: center;
+  padding-top: 40px;
+}
+.titel h1 {
+  align-self: auto;
+  font-family: var(--anzeige);
+  font-weight: 800;
+  font-size: clamp(2.5rem, 5.4vw, 4.75rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  white-space: normal;
+}
+.titel .titel-satz {
+  font-size: clamp(0.95rem, 1.35vw, 1.2rem);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.titel .titel-satz b {
+  font-weight: 800;
+}
+.titel-mitte .knopf {
+  margin-top: 12px;
+  min-width: 240px;
+  height: 50px;
+  border-radius: 0;
+  font-size: 0.875rem;
+  letter-spacing: 0.08em;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  .titel h1 {
+    font-size: clamp(2.1rem, 10.5vw, 3rem);
+  }
+  .titel .titel-satz {
+    font-size: 0.8125rem;
+    max-width: 28ch;
+  }
+  .titel-mitte {
+    gap: 12px;
+    padding: 40px 0 0;
+  }
+  .titel-mitte .knopf {
+    width: 100%;
+  }
+  .titel-mitte .titel-rang {
+    margin-top: 10px;
+  }
+}
+
+/* ---------- Titel seit 13.12.2026 abends: das 3D-Logo ----------
+   Chrom-Wortmarke auf schwarzem Lack füllt den Titel. Das Standbild steht sofort, die Leinwand blendet darüber,
+   sobald three.js geladen und alle Buchstaben gebaut sind. Text unten mittig. */
+.titel {
+  place-items: end center;
+  background: #111113;
+}
+.titel-logo {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+}
+.titel-logo img,
+.titel-logo canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.titel-logo canvas {
+  display: block;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+/* Erst wenn das Zeichen lebt, lässt es sich greifen und drehen */
+.titel-logo.lebt canvas {
+  opacity: 1;
+  pointer-events: auto;
+}
+.titel::after {
+  background: linear-gradient(rgba(10, 10, 12, 0.4) 0%, rgba(10, 10, 12, 0) 15%, rgba(10, 10, 12, 0) 60%, rgba(10, 10, 12, 0.5) 100%);
+  pointer-events: none;
+}
+.titel-mitte {
+  padding: 0 0 clamp(44px, 9vh, 110px);
+}
+.titel h1 {
+  font-size: clamp(2rem, 3.6vw, 3.25rem);
+}
+@media (max-width: 760px) {
+  .titel h1 {
+    font-size: clamp(1.75rem, 8.4vw, 2.4rem);
+  }
+  .titel-mitte {
+    padding-bottom: 28px;
+  }
+  .titel .titel-satz {
+    max-width: none;
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+  }
+}

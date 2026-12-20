@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-19T00:00:00+01:00",
+  "title": "Design System: The Vintage Market",
+  "scope": "Nur Startseite index.html, Fassung „Sendung“ (src/sendung.css, 19.12.2026). Unterseiten tragen die vorige Fassung und sind nicht dokumentiert.",
+  "extensions": {
+    "colorMeta": {
+      "thermo-schwarz": { "role": "primary", "displayName": "Thermo-Schwarz", "canonical": "#0b0b0b", "cssVar": "--druck", "tonalRamp": ["#0b0b0b", "#1f1f1f", "#2a2a2a", "#3d3d3d", "#5e5e5e", "#8a8a8a", "#bdbdbd", "#e6e6e6"] },
+      "thermopapier": { "role": "neutral", "displayName": "Thermopapier", "canonical": "#ffffff", "tonalRamp": ["#262626", "#474747", "#6b6b6b", "#919191", "#b8b8b8", "#dcdcdc", "#f2f2f2", "#ffffff"] },
+      "kachel": { "role": "neutral", "displayName": "Ware-Kachel", "canonical": "#efeeeb", "cssVar": "--kachel", "tonalRamp": ["#262523", "#45433f", "#64615c", "#86837d", "#a8a59f", "#cbc9c4", "#e2e1dd", "#efeeeb"] },
+      "leise": { "role": "neutral", "displayName": "Leiser Druck", "canonical": "#5e5e5e", "cssVar": "--leise", "tonalRamp": ["#1f1f1f", "#333333", "#474747", "#5e5e5e", "#7a7a7a", "#999999", "#bdbdbd", "#e0e0e0"] },
+      "fuge": { "role": "neutral", "displayName": "Fuge", "canonical": "#d4d4d0", "cssVar": "--fuge", "tonalRamp": ["#2a2a28", "#4a4a47", "#6b6b67", "#8e8e8a", "#b1b1ad", "#d4d4d0", "#e6e6e3", "#f5f5f3"] },
+      "leise-invers": { "role": "neutral", "displayName": "Leiser Druck invers", "canonical": "#bdbdbd", "tonalRamp": ["#262626", "#474747", "#6b6b6b", "#919191", "#bdbdbd", "#d4d4d4", "#e8e8e8", "#f7f7f7"] },
+      "knopf-druck": { "role": "neutral", "displayName": "Knopfdruck", "canonical": "#2a2a2a", "tonalRamp": ["#0b0b0b", "#1a1a1a", "#2a2a2a", "#454545", "#666666", "#8f8f8f", "#bababa", "#e3e3e3"] },
+      "platzhalter": { "role": "neutral", "displayName": "Platzhalter", "canonical": "#737373", "tonalRamp": ["#1f1f1f", "#383838", "#545454", "#737373", "#949494", "#b5b5b5", "#d6d6d6", "#f0f0f0"] },
+      "beton": { "role": "neutral", "displayName": "Beton (Ladefarbe)", "canonical": "#79736a", "tonalRamp": ["#22201d", "#3b3833", "#56524b", "#79736a", "#958f86", "#b2ada5", "#d0ccc6", "#ebe9e5"] }
+    },
+    "typographyMeta": {
+      "drop-nummer": { "displayName": "Drop-Nummer", "purpose": "Nur die Nummer auf dem Drop-Etikett; am Handy 7rem." },
+      "uhr": { "displayName": "Uhr", "purpose": "Countdown-Ziffern; nur die geänderte Ziffer läuft in fünf Schritten ein. Am Handy 2.5rem." },
+      "headline": { "displayName": "Headline", "purpose": "Abschnittstitel frei auf der Seite (Im Laden, Im Detail, Fragen). CSS-Variable --gross." },
+      "title": { "displayName": "Title", "purpose": "Titel auf einem Etikett (Prüfschein, Ende-Etikett etwas kleiner)." },
+      "etikett-kopf": { "displayName": "Etikett-Kopf", "purpose": "Kopfzeile jedes Etiketts; rechte Angabe in 500." },
+      "feld-wert": { "displayName": "Feld-Wert", "purpose": "Werte in Feldern, Marken, Preise." },
+      "feld-name": { "displayName": "Feld-Name", "purpose": "Name über dem Feldwert, leiser Druck, normale Schreibung." },
+      "body": { "displayName": "Body", "purpose": "Sätze unter Titeln und Antworten, 46 bis 62 Zeichen." },
+      "knopf": { "displayName": "Knopf", "purpose": "Schrift im schwarzen Knopfblock." },
+      "code": { "displayName": "Code", "purpose": "Strichcode-Klarschrift, Positionsnummern, gemessene Zentimeter. Sonst nie Mono." }
+    },
+    "shadows": [
+      { "name": "aufgeklebt", "value": "0 0 0 1px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.2), 0 6px 14px -6px rgba(0,0,0,0.32)", "purpose": "Große Etiketten auf Foto oder Seite." },
+      { "name": "aufgeklebt-klein", "value": "0 0 0 1px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.16), 0 5px 12px -6px rgba(0,0,0,0.26)", "purpose": "Etikett an jedem Teil." },
+      { "name": "zettel", "value": "0 1px 1px rgba(0,0,0,0.12), 0 14px 28px -14px rgba(0,0,0,0.5)", "purpose": "Kleiner Zettel auf einer Nahaufnahme." },
+      { "name": "ware", "value": "drop-shadow(0 14px 14px rgba(0,0,0,0.13)) drop-shadow(0 2px 3px rgba(0,0,0,0.07))", "purpose": "Filter für Freisteller auf der Kachel; Prüfbühne und Vorschau größer." },
+      { "name": "kopf-fest", "value": "inset 0 -2px 0 #0b0b0b", "purpose": "Festsitzender Kopf: Linie statt Schatten." }
+    ],
+    "motion": [
+      { "name": "umkehr", "value": "background 0.12s, color 0.12s", "purpose": "Jede Invertierung (Zeilen, Chips, Etiketten, Fragen)." },
+      { "name": "pfeil-vor", "value": "transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1)", "purpose": "Pfeil im Knopf rückt 3px in seine Richtung." },
+      { "name": "linie-zeichnen", "value": "stroke-dashoffset 1.2s cubic-bezier(0.25, 0.7, 0.1, 1), je Linie 0.12s versetzt", "purpose": "Prüflinien zeichnen sich zum Schein." },
+      { "name": "ziffer-einzug", "value": "sd-feed 0.32s steps(5)", "purpose": "Geänderte Countdown-Ziffer läuft wie Druckerpapier ein." },
+      { "name": "foto-naeher", "value": "transform 0.8s cubic-bezier(0.2, 0.7, 0.1, 1), scale(1.035)", "purpose": "Nahaufnahme beim Überfahren." },
+      { "name": "vorschau", "value": "opacity 0.3s ease", "purpose": "Teil groß auf der Titelfläche beim Überfahren einer Lieferscheinzeile." },
+      { "name": "ruhe", "value": "prefers-reduced-motion: Animationen aus, Übergänge 0.01ms (global in style.css)", "purpose": "Reduzierte Bewegung." }
+    ],
+    "breakpoints": [
+      { "name": "lieferschein-kompakt", "value": "1180px" },
+      { "name": "handy", "value": "900px" },
+      { "name": "raster-zwei", "value": "760px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Etikett mit Knopfblock",
+      "kind": "custom",
+      "refersTo": "etikett",
+      "description": "Grundbaustein: Kopfzeile, Felder, Strichcode, schwarzer Knopfblock.",
+      "html": "<div class=\"ds-etikett\"><p class=\"ds-et-kopf\"><span>The Vintage Market</span><span>Jeden Freitag, 18 Uhr</span></p><dl class=\"ds-et-felder\"><div><dt>Frei</dt><dd>12 von 17</dd></div><div><dt>Pro Teil</dt><dd>1 Stück</dd></div><div><dt>Offen seit</dt><dd>Fr 18.12., 18 Uhr</dd></div></dl><p class=\"ds-et-code\"><svg viewBox=\"0 0 60 1\" preserveAspectRatio=\"none\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M4 0h2v1h-2zM7 0h1v1h-1zM10 0h3v1h-3zM14 0h1v1h-1zM17 0h2v1h-2zM21 0h1v1h-1zM23 0h3v1h-3zM28 0h1v1h-1zM30 0h2v1h-2zM34 0h1v1h-1zM37 0h3v1h-3zM41 0h1v1h-1zM44 0h2v1h-2zM48 0h1v1h-1zM50 0h3v1h-3zM54 0h2v1h-2z\"/></svg><span>TVM 016 · 18.12.</span></p><a class=\"ds-et-knopf\" href=\"#\">Zum Drop<svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 2v11M3 8l5 5 5-5\"/></svg></a></div>",
+      "css": ".ds-etikett{width:440px;max-width:100%;background:#fff;color:#0b0b0b;font-family:Archivo,'Helvetica Neue',Helvetica,Arial,sans-serif;box-shadow:0 0 0 1px rgba(0,0,0,.05),0 1px 2px rgba(0,0,0,.2),0 6px 14px -6px rgba(0,0,0,.32)}.ds-et-kopf{display:flex;justify-content:space-between;gap:12px;margin:0;padding:13px 18px 11px;border-bottom:2px solid #0b0b0b;font-size:.8125rem;font-weight:700;line-height:1.2}.ds-et-kopf span+span{font-weight:500}.ds-et-felder{display:grid;grid-template-columns:.8fr .8fr 1.35fr;margin:0;border-bottom:2px solid #0b0b0b}.ds-et-felder>div{padding:10px 18px 12px;border-left:1.5px solid #0b0b0b}.ds-et-felder>div:first-child{border-left:0}.ds-et-felder dt{margin-bottom:5px;font-size:.6875rem;font-weight:500;color:#5e5e5e}.ds-et-felder dd{margin:0;font-size:.9375rem;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}.ds-et-code{display:grid;gap:7px;margin:0;padding:14px 18px 13px}.ds-et-code svg{width:100%;height:44px;fill:#0b0b0b}.ds-et-code span{font:500 .75rem/1 ui-monospace,'SF Mono',Menlo,monospace;letter-spacing:.06em}.ds-et-knopf{display:flex;align-items:center;justify-content:space-between;min-height:56px;padding:0 18px;background:#0b0b0b;color:#fff;font-weight:700;font-size:1rem;text-decoration:none;transition:background .15s}.ds-et-knopf svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;transition:transform .3s cubic-bezier(.2,.8,.2,1)}.ds-et-knopf:hover{background:#2a2a2a}.ds-et-knopf:hover svg{transform:translateY(3px)}.ds-et-knopf:focus-visible{outline:2px solid #0b0b0b;outline-offset:3px}"
+    },
+    {
+      "name": "Knopfblock",
+      "kind": "button",
+      "refersTo": "etikett-knopf",
+      "description": "Schwarzer Block mit Text links und Pfeil rechts; einziger Primärknopf.",
+      "html": "<a class=\"ds-knopf\" href=\"#\">Drop-Alarm setzen<svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M2 8h11M8 3l5 5-5 5\"/></svg></a>",
+      "css": ".ds-knopf{display:flex;align-items:center;justify-content:space-between;gap:16px;width:320px;min-height:56px;padding:0 18px;background:#0b0b0b;color:#fff;font:700 1rem/1 Archivo,'Helvetica Neue',Arial,sans-serif;text-decoration:none;border-radius:0;transition:background .15s}.ds-knopf svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;transition:transform .3s cubic-bezier(.2,.8,.2,1)}.ds-knopf:hover{background:#2a2a2a}.ds-knopf:hover svg{transform:translateX(3px)}.ds-knopf:focus-visible{outline:2px solid #0b0b0b;outline-offset:3px}"
+    },
+    {
+      "name": "Filter-Chips",
+      "kind": "chip",
+      "refersTo": "filter-chip",
+      "description": "Kategorie- und Größenwahl; gewählt heißt invertiert.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" aria-pressed=\"true\">Alle</button><button class=\"ds-chip\" aria-pressed=\"false\">Jacken</button><button class=\"ds-chip ds-chip-gr\" aria-pressed=\"false\">M</button><button class=\"ds-chip ds-chip-mm\">Mein Maß</button></div>",
+      "css": ".ds-chips{display:flex;gap:4px;font-family:Archivo,'Helvetica Neue',Arial,sans-serif}.ds-chip{min-height:36px;padding:0 12px;border:0;border-radius:0;background:none;color:#0b0b0b;font-size:.875rem;font-weight:600;cursor:pointer;transition:background .12s,color .12s}.ds-chip-gr{min-width:40px;padding:0 10px;box-shadow:inset 0 0 0 1.5px #0b0b0b}.ds-chip-mm{margin-left:12px;box-shadow:inset 0 0 0 2px #0b0b0b}.ds-chip:hover{background:#efeeeb}.ds-chip[aria-pressed='true'],.ds-chip[aria-pressed='true']:hover{background:#0b0b0b;color:#fff}.ds-chip:focus-visible{outline:2px solid #0b0b0b;outline-offset:3px}"
+    },
+    {
+      "name": "Ware mit Etikett",
+      "kind": "card",
+      "refersTo": "ware-etikett",
+      "description": "Freisteller auf Kachel, darunter das eingeklebte Teil-Etikett; Hover invertiert.",
+      "html": "<article class=\"ds-ware\"><div class=\"ds-ware-bild\"></div><div class=\"ds-ware-et\"><p class=\"ds-ware-name\"><b>Stone Island</b><span>Daunenparka Weiß</span></p><p class=\"ds-ware-preis\">589 €</p><dl class=\"ds-ware-felder\"><div><dt>Größe</dt><dd class=\"ds-gr\">L</dd></div><div><dt>Brust</dt><dd>62 cm</dd></div><div><dt>Stück</dt><dd>1/1</dd></div></dl><p class=\"ds-ware-code\"><svg viewBox=\"0 0 40 1\" preserveAspectRatio=\"none\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M2 0h2v1h-2zM5 0h1v1h-1zM8 0h3v1h-3zM12 0h1v1h-1zM15 0h2v1h-2zM19 0h1v1h-1zM21 0h3v1h-3zM26 0h1v1h-1zM28 0h2v1h-2zM32 0h1v1h-1zM35 0h3v1h-3z\"/></svg><span>TVM 015 · stone-parka</span></p></div></article>",
+      "css": ".ds-ware{width:300px;font-family:Archivo,'Helvetica Neue',Arial,sans-serif;color:#0b0b0b}.ds-ware-bild{aspect-ratio:4/5;background:#efeeeb}.ds-ware-et{position:relative;display:grid;grid-template-columns:1fr auto;margin:-24px 10px 0;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.05),0 1px 2px rgba(0,0,0,.16),0 5px 12px -6px rgba(0,0,0,.26);transition:background .12s,color .12s}.ds-ware-name,.ds-ware-preis{margin:0;padding:11px 12px 10px}.ds-ware-name{display:grid;gap:2px;font-size:.8125rem;line-height:1.3}.ds-ware-name b{font-size:.9375rem;font-weight:800}.ds-ware-name span{color:#5e5e5e}.ds-ware-preis{font-size:.9375rem;font-weight:800;font-variant-numeric:tabular-nums}.ds-ware-felder{grid-column:1/-1;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;margin:0;border-top:2px solid #0b0b0b}.ds-ware-felder>div{padding:7px 12px 8px;border-left:1.5px solid #0b0b0b}.ds-ware-felder>div:first-child{border-left:0}.ds-ware-felder dt{margin-bottom:3px;font-size:.6875rem;font-weight:500;color:#5e5e5e}.ds-ware-felder dd{margin:0;font:600 .75rem/1.2 ui-monospace,'SF Mono',Menlo,monospace}.ds-ware-felder dd.ds-gr{font:800 .875rem/1.1 Archivo,'Helvetica Neue',Arial,sans-serif}.ds-ware-code{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;margin:0;padding:8px 12px 9px;border-top:1.5px solid #0b0b0b}.ds-ware-code svg{width:100%;height:22px;fill:#0b0b0b}.ds-ware-code span{font:500 .625rem/1 ui-monospace,'SF Mono',Menlo,monospace;letter-spacing:.04em}.ds-ware:hover .ds-ware-et{background:#0b0b0b;color:#fff}.ds-ware:hover .ds-ware-felder,.ds-ware:hover .ds-ware-felder>div,.ds-ware:hover .ds-ware-code{border-color:#fff}.ds-ware:hover .ds-ware-name span,.ds-ware:hover .ds-ware-felder dt{color:#bdbdbd}.ds-ware:hover .ds-ware-code svg{fill:#fff}"
+    },
+    {
+      "name": "Lieferscheinzeile",
+      "kind": "custom",
+      "refersTo": "lieferschein-zeile",
+      "description": "Zeile im Lieferschein: Position, Minibild, Marke und Name, Größe, Preis; Hover invertiert.",
+      "html": "<a class=\"ds-zeile\" href=\"#\"><span class=\"ds-pos\">02</span><span class=\"ds-mini\"></span><span class=\"ds-was\"><b>Stone Island</b><span>Daunenparka Weiß</span></span><span class=\"ds-gr\">L</span><span class=\"ds-preis\">589 €</span></a>",
+      "css": ".ds-zeile{display:grid;grid-template-columns:2em 44px minmax(0,1fr) 4.6em 5.6em;align-items:center;gap:12px;width:560px;min-height:54px;padding:5px 18px;background:#fff;color:#0b0b0b;font-family:Archivo,'Helvetica Neue',Arial,sans-serif;text-decoration:none;transition:background .12s,color .12s}.ds-pos{font:500 .75rem/1 ui-monospace,'SF Mono',Menlo,monospace;color:#5e5e5e}.ds-mini{width:44px;height:44px;background:#efeeeb}.ds-was{display:grid;gap:2px;min-width:0}.ds-was b{font-size:.9375rem;font-weight:700}.ds-was span{font-size:.8125rem;color:#5e5e5e}.ds-gr{font-size:.8125rem;font-weight:700}.ds-preis{text-align:right;font-size:.9375rem;font-weight:700;font-variant-numeric:tabular-nums}.ds-zeile:hover,.ds-zeile:focus-visible{background:#0b0b0b;color:#fff;outline:0}.ds-zeile:hover .ds-pos,.ds-zeile:hover .ds-was span,.ds-zeile:focus-visible .ds-pos,.ds-zeile:focus-visible .ds-was span{color:#bdbdbd}"
+    },
+    {
+      "name": "Empfängerfeld",
+      "kind": "input",
+      "refersTo": "empfaenger-feld",
+      "description": "Mailfeld und Knopf in einem 2px Rahmen, Feldname darüber.",
+      "html": "<form class=\"ds-empf\"><label for=\"ds-mail\">Empfänger</label><div><input id=\"ds-mail\" type=\"email\" placeholder=\"deine@mail.de\"><button type=\"submit\">Erinnere mich</button></div></form>",
+      "css": ".ds-empf{width:480px;font-family:Archivo,'Helvetica Neue',Arial,sans-serif}.ds-empf label{display:block;margin-bottom:7px;font-size:.6875rem;font-weight:500;color:#5e5e5e}.ds-empf div{display:grid;grid-template-columns:1fr auto;border:2px solid #0b0b0b}.ds-empf div:focus-within{outline:2px solid #0b0b0b;outline-offset:3px}.ds-empf input{min-width:0;min-height:52px;padding:0 14px;border:0;border-radius:0;background:#fff;color:#0b0b0b;font:600 1rem/1 inherit;outline:0;caret-color:#0b0b0b}.ds-empf input::placeholder{color:#737373}.ds-empf button{min-height:52px;padding:0 18px;border:0;border-radius:0;background:#0b0b0b;color:#fff;font:700 .9375rem/1 inherit;cursor:pointer;transition:background .15s}.ds-empf button:hover{background:#2a2a2a}"
+    },
+    {
+      "name": "Prüfpunkt und Prüfzeile",
+      "kind": "custom",
+      "refersTo": "pruefpunkt",
+      "description": "Nummerierter Punkt am Teil und die zugehörige Zeile im Prüfschein; aktiv invertiert.",
+      "html": "<div class=\"ds-pruef\"><i class=\"ds-punkt\">1</i><i class=\"ds-punkt ds-an\">2</i><ol class=\"ds-schein\"><li><i>1</i><div><b>Etikett</b><span>Eingenäht, Schrift und Naht stimmen.</span></div></li><li class=\"ds-an\"><i>2</i><div><b>Druck</b><span>Scharf, nicht rissig.</span></div></li></ol></div>",
+      "css": ".ds-pruef{display:grid;gap:16px;width:420px;font-family:Archivo,'Helvetica Neue',Arial,sans-serif;color:#0b0b0b}.ds-punkt{display:inline-grid;place-items:center;width:30px;height:30px;margin-right:12px;background:#0b0b0b;color:#fff;box-shadow:0 0 0 3px #fff;font:700 .8125rem/1 inherit;font-style:normal;transition:background .12s,color .12s,box-shadow .12s}.ds-punkt.ds-an{background:#fff;color:#0b0b0b;box-shadow:0 0 0 2px #0b0b0b}.ds-schein{margin:0;padding:0;list-style:none;border-top:2px solid #0b0b0b;background:#fff}.ds-schein li{display:grid;grid-template-columns:30px 1fr;gap:14px;padding:14px 18px;border-bottom:1.5px solid #0b0b0b;transition:background .12s,color .12s}.ds-schein i{display:grid;place-items:center;width:30px;height:30px;background:#0b0b0b;color:#fff;font:700 .8125rem/1 inherit;font-style:normal}.ds-schein b{display:block;font-size:1rem;font-weight:700}.ds-schein span{display:block;margin-top:2px;font-size:.875rem;line-height:1.45;color:#5e5e5e}.ds-schein li.ds-an,.ds-schein li:hover{background:#0b0b0b;color:#fff}.ds-schein li.ds-an i,.ds-schein li:hover i{background:#fff;color:#0b0b0b}.ds-schein li.ds-an span,.ds-schein li:hover span{color:#bdbdbd}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Die Sendung",
+    "overview": "Die Seite ist eine Sendung. Jeder Baustein, der etwas sagt, ist ein Thermo-Versandetikett: weißes Papier, schwarzer Druck, harte Ecken, Feldlinien, ein echter Strichcode. Diese Etiketten kleben auf Kjells eigenen Fotos (Betonrampe, Graffitiwand) und auf der Ware selbst. Das Drop-Etikett trägt die riesige Drop-Nummer, der Lieferschein listet den Drop Zeile für Zeile, jedes Teil hat sein eigenes Etikett mit Größe, gemessenen Zentimetern, 1/1 und Code, der Prüfschein verbindet seine vier Stellen mit Linien zum Teil, und das letzte Etikett ist die nächste Sendung, auf der man selbst Empfänger wird.\n\nEs gibt keine Akzentfarbe. Zustand wird durch Umkehrung gezeigt: Was gewählt, berührt oder aktiv ist, wird zum schwarzen Block mit weißer Schrift. Die Farbe auf der Seite kommt ausschließlich aus den Fotos und der Ware. Der Rahmen ist hart (Etiketten, Linien, Blöcke), die Ware bleibt weich (Freisteller mit weichem Schatten auf heller Kachel).\n\nDie Dichte ist die eines Versandscheins: kleine, klare Felder, große Ziffern als Material, viel Weißraum zwischen den Abschnitten. Abgelehnte Looks des Inhabers gelten als Gegenbilder: Rot als Akzent, Pistaziengrün, Pastell, Pillenformen, Creme, Bodoni-Kursive, kleine gesperrte Versalzeilen, Deko-Linien, eine breite Anybody-Wortmarke, ein Etikett als Logo, fremde Stockfotos oder Schwarzweißfotos von Menschen.",
+    "keyCharacteristics": [
+      "Thermo-Schwarz auf Thermopapier-Weiß, keine Akzentfarbe; Farbe nur aus Fotos und Ware.",
+      "„Aktiv“ heißt invertiert: weiße Schrift auf schwarzem Block.",
+      "Jede Aussage sitzt auf einem Etikett mit Kopfzeile, Feldern, Strichcode und Knopfblock.",
+      "Archivo 800 für Nummern, Uhr und Titel; Archivo 500 bis 700 für Felder; Systemmono nur für Codes und Zentimeter.",
+      "Null Rundung überall; Linien nur als Etikettstruktur (2 px Trennung, 1,5 px Feldfuge).",
+      "Weiche Papierschatten unter Etiketten, weiche Fallschatten unter Freistellern, nie harte Versatzschatten."
+    ],
+    "rules": [
+      { "name": "The Umkehr-Rule", "body": "Es gibt keine Akzentfarbe. Gewählt, berührt, aktiv oder geprüft heißt: schwarzer Block, weiße Schrift, und alle Linien und Striche darin werden weiß.", "section": "colors" },
+      { "name": "The Farbe-kommt-vom-Foto-Rule", "body": "Farbige Flächen, Verläufe oder Markenfarben gibt es nicht. Wenn auf der Seite Farbe steht, stammt sie aus Kjells Fotos oder aus dem Teil.", "section": "colors" },
+      { "name": "The Drucker-spricht-Mono-Rule", "body": "Mono steht nur bei Codes, Positionsnummern und gemessenen Zentimetern. Namen, Größen, Preise und Sätze sind Archivo.", "section": "typography" },
+      { "name": "The Normalschreibung-Rule", "body": "Alles steht in normaler Schreibung. Feldnamen sind klein und leise, aber nie Versalien, nie gesperrt.", "section": "typography" },
+      { "name": "The Papier-auf-Beton-Rule", "body": "Ein Schatten zeigt nur, dass Papier auf etwas klebt. Keine harten Versatzschatten, keine schwebenden Karten, keine Schatten innerhalb eines Etiketts.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do jede neue Aussage auf der Startseite als Etikett bauen: Kopfzeile, Inhalt, Felder, Strichcode, Knopfblock, in dieser Reihenfolge.",
+      "Do Zustand nur durch Umkehrung zeigen: schwarzer Block, weiße Schrift, Linien und Striche weiß.",
+      "Do Linien nur als Etikettstruktur setzen: 2 px Trennung, 1,5 px Fuge, Haarlinie nur im Lieferschein.",
+      "Do Strichcodes echt aus der Teil- oder Dropnummer erzeugen (Code 128 B), nie als Bild oder Zufallsmuster.",
+      "Do Nummern, Preise und Zeiten mit Tabellenziffern setzen.",
+      "Do Ware als Freisteller auf der Ware-Kachel mit weichem Schatten zeigen, Kjells eigene Fotos randlos als Grund."
+    ],
+    "donts": [
+      "Don't eine Akzentfarbe einführen: kein Rot, kein Pistaziengrün, kein Pastell, kein Kobalt, keine Signalfarbe für Fehler oder Erfolg.",
+      "Don't runden: keine Pillenformen, keine weichen Karten, keine Kreise als Knöpfe.",
+      "Don't Creme oder Beige als Fläche verwenden; Etiketten sind reines Weiß.",
+      "Don't Bodoni-Kursive oder eine andere Serife setzen, und keine breite Anybody-Wortmarke.",
+      "Don't kleine gesperrte Versalzeilen über Titel setzen; Feldnamen stehen in normaler Schreibung.",
+      "Don't Linien als Schmuck ziehen (Zierstriche unter Titeln, Rahmen um Abschnitte, Trennornamente).",
+      "Don't das Logo auf ein Etikett setzen; das Logo bleibt das Chrom-3D-Zeichen im Kopf, auf Etiketten steht der Absender als einfache Schrift.",
+      "Don't fremde Stockfotos oder Schwarzweißfotos von Menschen zeigen; nur Kjells Fotos und die echten Teile.",
+      "Don't harte Versatzschatten oder schwebende Karten verwenden.",
+      "Don't Mono für Namen, Größen, Preise oder Sätze verwenden."
+    ]
+  }
+}

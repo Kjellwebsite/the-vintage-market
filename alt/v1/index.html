@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="de" data-thema="hell">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="robots" content="noindex" />
+    <title>The Vintage Market – Geprüfte Designer-Vintage. Jedes Teil einmal.</title>
+    <meta name="description" content="Designer-Vintage, geprüft und vermessen. Neuer Drop jeden Freitag um 18 Uhr. Jedes Teil gibt es einmal." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0a0a'/%3E%3Cpath d='M11 7h13l-1 5h-7l-.6 3h6l-1 5h-6l-1 5H8z' fill='%23fff'/%3E%3C/svg%3E" />
+    <link rel="preload" as="image" href="/img/hero-2-ms.webp" media="(max-width: 500px)" fetchpriority="high" />
+    <link rel="preload" href="/fonts/anybody-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <a class="sprung" href="#drop">Zum Drop</a>
+
+    <div class="band" aria-label="Aktuell">
+      <div class="band-lauf" id="band"></div>
+    </div>
+
+    <header class="kopf" id="kopf">
+      <button class="kopf-menue" id="menue-auf" aria-label="Menü öffnen" aria-expanded="false"><i></i><i></i></button>
+      <nav class="kopf-nav" aria-label="Hauptmenü">
+        <a href="#drop">Neu</a>
+        <a href="#kategorien">Kategorien</a>
+        <a href="#drop" data-groesse>Größen</a>
+        <a href="#geprueft">Echtheit</a>
+      </nav>
+      <a class="logo" href="#" aria-label="The Vintage Market, Startseite">TVM</a>
+      <div class="kopf-rechts">
+        <a class="kopf-text" href="#rang" id="kopf-rang">Rang: Bronze</a>
+        <a class="kopf-text" href="#alarm">Drop-Alarm</a>
+        <button class="kopf-tasche" id="tasche-auf" aria-label="Tasche öffnen">
+          <svg viewBox="0 0 20 20" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3.5 6.5h13l-1 11h-11z" /><path d="M7 6.5V5a3 3 0 0 1 6 0v1.5" /></svg>
+          <b id="tasche-zahl">0</b>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- 1 · Titel -->
+      <section class="titel" id="titel" aria-label="Aktueller Drop">
+        <div class="titel-bilder" id="titel-bilder"></div>
+        <div class="titel-text">
+          <h1 class="riesig"><span class="zeile"><span>The Vintage</span></span><span class="zeile"><span>Market</span></span></h1>
+          <p class="titel-unter"><span class="zeile"><span>Designer-Vintage, geprüft. Drop 14 läuft: noch <b data-rest>41</b> von 64 Teilen.</span></span></p>
+          <a class="knopf" href="#drop"><span data-t="Zum Drop">Zum Drop</span></a>
+        </div>
+        <div id="titel-takt" hidden></div>
+      </section>
+
+      <!-- 2 · Drop -->
+      <section class="drop" id="drop" aria-labelledby="drop-h">
+        <div class="leiste">
+          <div>
+            <h2 class="titelzeile" id="drop-h">Neu im Drop</h2>
+            <p class="stand" id="drop-stand" aria-live="polite"></p>
+          </div>
+          <div class="dichte" role="group" aria-label="Größe der Kacheln">
+            <button data-dichte="gross" aria-pressed="false" aria-label="Große Kacheln"><i></i><i></i><i></i><i></i></button>
+            <button data-dichte="normal" aria-pressed="true" aria-label="Kleine Kacheln"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></button>
+          </div>
+        </div>
+        <div class="filter">
+          <div class="filterzeile" role="group" aria-label="Nach Kategorie filtern">
+            <span class="groessen-wort">Kategorie</span>
+            <div class="chips" id="kat-wahl"></div>
+          </div>
+          <div class="groessen" role="group" aria-label="Nach Größe filtern">
+            <span class="groessen-wort">Größe</span>
+            <div class="groessen-wahl" id="groessen"></div>
+            <button class="mm-auf" id="mm-auf" aria-expanded="false" aria-controls="meinmass">Mein Maß</button>
+          </div>
+        </div>
+        <form class="meinmass" id="meinmass" hidden novalidate>
+          <p><b>Miss ein Teil, das dir passt.</b> Flach hinlegen, einmal quer messen. Danach steht an jedem Teil, wie es im Vergleich sitzt.</p>
+          <label>Brust deines Lieblingsteils<span><input id="mm-brust" type="number" inputmode="numeric" min="40" max="80" placeholder="56" /> cm</span></label>
+          <label>Bund deiner Lieblingsjeans<span><input id="mm-bund" type="number" inputmode="numeric" min="30" max="60" placeholder="41" /> cm</span></label>
+          <button class="knopf knopf-hell" type="submit"><span data-t="Abgleichen">Abgleichen</span></button>
+          <button class="strich" type="button" id="mm-weg">Zurücksetzen</button>
+        </form>
+        <div class="raster" id="raster"></div>
+        <div class="drop-fuss">
+          <p class="ticker" id="ticker" aria-live="off"></p>
+          <p class="rest">Noch <b data-rest>41</b> von 64 Teilen da</p>
+          <a class="knopf knopf-hell" href="#drop"><span data-t="Zum ganzen Drop">Zum ganzen Drop</span></a>
+        </div>
+      </section>
+
+      <!-- 3 · Kategorien -->
+      <section class="kats" id="kategorien" aria-label="Kategorien">
+        <div class="kats-reihe" id="kats"></div>
+        <p class="marken" id="marken" aria-label="Marken im Drop"></p>
+      </section>
+
+      <!-- 4 · Geprüft -->
+      <section class="pruef" id="geprueft" aria-labelledby="pruef-h">
+        <div class="pruef-wort">
+          <h2 class="titelzeile" id="pruef-h">Geprüft und vermessen, bevor es online geht.</h2>
+          <ul class="pruef-fakten">
+            <li><b>12</b> Prüfpunkte an jedem Teil, von Etikett bis Saum</li>
+            <li><b>20 %</b> der Teile lehnen wir im Ankauf ab</li>
+            <li><b>1</b> Prüfkarte mit Maßen und Mängeln liegt jedem Paket bei</li>
+          </ul>
+          <div class="pruef-unten">
+            <p class="pruef-zahl"><b class="riesig">9<small>/10</small></b><span>Zustand dieses Teils: getragen, ohne Flecken, ohne Löcher. 10 heißt ungetragen.</span></p>
+            <p class="pruef-satz">Fälschung erwischt? Geld zurück, Versand zahlen wir.</p>
+            <a class="knopf" href="#fragen"><span data-t="So prüfen wir">So prüfen wir</span></a>
+          </div>
+        </div>
+        <div class="pruef-buehne" id="buehne">
+          <svg class="pruef-linien" id="pruef-linien" aria-hidden="true"></svg>
+          <div class="pruef-teil" id="pruef-teil">
+            <img src="/img/p-bomber.webp" width="752" height="900" alt="Rostfarbener Nylon-Bomber, flach fotografiert" />
+            <div class="mass an" aria-hidden="true">
+              <i class="mb" style="--y:36%;--x0:15%;--x1:85%"><b>Brust 60 cm</b></i>
+              <i class="ml"><b>Länge 68 cm</b></i>
+            </div>
+          </div>
+          <ul class="pruef-liste" id="pruef-liste"></ul>
+        </div>
+      </section>
+
+      <!-- 5 · Stimmen -->
+      <section class="stimmen" id="stimmen" aria-labelledby="stimmen-h">
+        <div class="leiste">
+          <h2 class="titelzeile" id="stimmen-h"><span class="sterne" aria-hidden="true">★★★★★</span> 4,71 von 5</h2>
+          <div class="stimmen-rechts">
+            <p class="stimmen-zahl">318 Bewertungen, nur von Käufern</p>
+            <div class="zug-nav"><button id="zug-zurueck" aria-label="Vorherige Bewertungen">Zurück</button><button id="zug-weiter" aria-label="Weitere Bewertungen">Weiter</button></div>
+          </div>
+        </div>
+        <div class="zug" id="zug" tabindex="0" aria-label="Bewertungen, seitlich ziehen"></div>
+      </section>
+
+      <!-- 6 · Feed -->
+      <section class="feed" aria-label="Getragen">
+        <div class="feed-kopf">
+          <p>@thevintagemarket</p>
+          <a href="#" class="strich">Auf Instagram folgen</a>
+        </div>
+        <div class="feed-reihe" id="feed"></div>
+      </section>
+
+      <!-- Rang -->
+      <section class="rang" id="rang" aria-labelledby="rang-h">
+        <div class="leiste">
+          <div>
+            <h2 class="titelzeile" id="rang-h">Drei Ränge. Zählt von selbst.</h2>
+            <p class="stand" id="rang-stand" aria-live="polite"></p>
+          </div>
+          <div class="rang-entwurf" role="group" aria-label="Entwurf: Käufe einstellen" hidden>
+            <span>Entwurf: Käufe</span>
+            <button id="kauf-minus" aria-label="Ein Kauf weniger">−</button>
+            <b id="kauf-zahl">0</b>
+            <button id="kauf-plus" aria-label="Ein Kauf mehr">+</button>
+            <button id="kauf-null" class="strich">Zurücksetzen</button>
+          </div>
+        </div>
+        <div class="rang-raster" id="rang-raster"><canvas class="rang-bild" id="rang-bild" aria-hidden="true"></canvas></div>
+        <div class="rang-weg" id="rang-weg" aria-hidden="true"></div>
+      </section>
+
+      <!-- 7 · Alarm -->
+      <section class="alarm" id="alarm" aria-labelledby="alarm-h">
+        <div class="alarm-bild"><img src="/img/alarm.webp" srcset="/img/alarm-s.webp 780w, /img/alarm.webp 1400w" sizes="(max-width: 860px) 66vw, 50vw" width="1400" height="1500" alt="Mann in alter Trainingsjacke vor einer Plakatwand" loading="lazy" /></div>
+        <div class="alarm-text">
+          <h2 class="titelzeile" id="alarm-h">Drop 15 startet in</h2>
+          <p class="alarm-wann" id="alarm-wann"></p>
+          <div class="uhr riesig" id="uhr" aria-live="off">
+            <span><b>00</b><i>Tage</i></span><span><b>00</b><i>Std</i></span><span><b>00</b><i>Min</i></span><span><b>00</b><i>Sek</i></span>
+          </div>
+          <form class="alarm-form" id="alarm-form" novalidate>
+            <label class="unsichtbar" for="mail">E-Mail</label>
+            <input id="mail" type="email" name="mail" placeholder="Deine E-Mail" autocomplete="email" required />
+            <button class="knopf" type="submit"><span data-t="Erinnere mich">Erinnere mich</span></button>
+          </form>
+          <p class="alarm-hinweis" id="alarm-hinweis">Eine Mail am Freitag um 17:45, sonst nichts. Abmelden mit einem Klick. Deine Adresse geben wir nicht weiter.</p>
+          <a class="strich" href="#">Teile 15 Minuten vor dem Start im WhatsApp-Kanal sehen</a>
+        </div>
+      </section>
+
+      <!-- 8 · Fragen -->
+      <section class="fragen" id="fragen" aria-labelledby="fragen-h">
+        <h2 class="titelzeile" id="fragen-h">Fragen</h2>
+        <div class="fragen-liste" id="fragen-liste"></div>
+      </section>
+    </main>
+
+    <footer class="fuss">
+      <div class="fuss-spalten">
+        <div>
+          <h3>Hilfe</h3>
+          <a href="#">Versand</a><a href="#">Rückgabe</a><a href="#">Größen messen</a><a href="#">Kontakt</a>
+        </div>
+        <div>
+          <h3>Der Markt</h3>
+          <a href="#">So prüfen wir</a><a href="#">Ankauf</a><a href="#">Archiv</a>
+        </div>
+        <div>
+          <h3>Rechtliches</h3>
+          <a href="#">Impressum</a><a href="#">Datenschutz</a><a href="#">AGB</a><a href="#">Widerruf</a>
+        </div>
+        <div>
+          <h3>Zahlung</h3>
+          <p>PayPal, Klarna, Apple Pay, Karte</p>
+          <p>Versand mit DHL in 48 Stunden</p>
+        </div>
+      </div>
+      <p class="fuss-wort" aria-hidden="true">The Vintage Market</p>
+      <p class="fuss-klein">© 2026 The Vintage Market</p>
+    </footer>
+
+    <!-- Leiste unten, nur am Handy: alles Wichtige in Daumenhöhe -->
+    <nav class="unterleiste" id="unterleiste" aria-label="Schnellzugriff">
+      <a href="#drop"><span>Drop 14</span><b>Noch <i data-rest>41</i></b></a>
+      <a href="#rang"><span>Rang</span><b id="handy-rang">Bronze</b></a>
+      <a href="#alarm"><span>Drop 15 in</span><b id="leiste-uhr">–</b></a>
+      <button id="leiste-tasche-auf"><span>Tasche</span><b id="leiste-tasche">Leer</b></button>
+    </nav>
+
+    <!-- Tasche -->
+    <div class="schleier" id="schleier" hidden></div>
+    <aside class="tasche" id="tasche" aria-label="Tasche" aria-hidden="true" inert>
+      <header>
+        <h2>Tasche <span id="tasche-kopfzahl">0</span></h2>
+        <button id="tasche-zu" aria-label="Tasche schließen">Schließen</button>
+      </header>
+      <div class="tasche-frei"><p id="frei-text"></p><div class="frei-balken"><i id="frei-balken"></i></div></div>
+      <ul class="tasche-liste" id="tasche-liste"></ul>
+      <footer>
+        <p class="tasche-rabatt" id="tasche-rabatt" hidden></p>
+        <p class="tasche-summe"><span>Summe</span><b id="tasche-summe">0 €</b></p>
+        <button class="knopf knopf-breit" id="kasse"><span data-t="Zur Kasse">Zur Kasse</span></button>
+        <p class="tasche-hinweis" id="tasche-hinweis">In der Tasche bleibt jedes Teil 15 Minuten für dich gesperrt.</p>
+      </footer>
+    </aside>
+
+    <!-- Handy-Menü -->
+    <nav class="menue" id="menue" aria-label="Menü" aria-hidden="true" inert>
+      <a href="#drop">Neu im Drop</a>
+      <a href="#kategorien">Kategorien</a>
+      <a href="#geprueft">Echtheit</a>
+      <a href="#stimmen">Bewertungen</a>
+      <a href="#rang" id="menue-rang">Rang: Bronze</a>
+      <a href="#alarm">Drop-Alarm</a>
+      <a href="#fragen">Fragen</a>
+    </nav>
+
+    <div class="zeiger" id="zeiger" aria-hidden="true">Ziehen</div>
+
+    <!-- Nur im Entwurf: Akzent und Schrift umschalten. Erscheint mit ?wahl in der Adresse. -->
+    <div class="wahl" id="wahl" hidden>
+      <span>Entwurf</span>
+      <div role="group" aria-label="Akzentfarbe" id="wahl-akzent"></div>
+      <div role="group" aria-label="Schrift" id="wahl-schrift"></div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

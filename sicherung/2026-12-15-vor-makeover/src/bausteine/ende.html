@@ -1,0 +1,32 @@
+    <div class="schleier" id="schleier" hidden></div>
+    <aside class="tasche" id="tasche" aria-hidden="true" aria-label="Tasche" inert>
+      <header>
+        <h2>Tasche <span id="tasche-kopfzahl">0</span></h2>
+        <button class="rund" id="tasche-zu" aria-label="Tasche schließen"><svg aria-hidden="true"><use href="#i-zu" /></svg></button>
+      </header>
+      <div class="ta-mitte">
+        <ul id="tasche-liste"></ul>
+        <section class="ta-rang" id="tasche-rang" aria-label="Was dieser Kauf für deinen Rang heißt" hidden></section>
+        <section class="ta-noch" id="tasche-noch" aria-labelledby="tasche-noch-h" hidden></section>
+      </div>
+      <footer id="tasche-fuss">
+        <p class="ta-zeile ta-zwischen" id="tasche-zwischen" hidden></p>
+        <p class="ta-zeile tasche-rabatt" id="tasche-rabatt" hidden></p>
+        <p class="ta-zeile ta-versand"><span id="frei-text"></span><b id="versand-preis"></b></p>
+        <div class="frei-spur" aria-hidden="true"><i id="frei-balken"></i></div>
+        <p class="ta-zeile tasche-summe"><span>Summe <small>inkl. MwSt.</small></span><b id="tasche-summe">0 €</b></p>
+        <button class="knopf voll" id="kasse">Zur Kasse</button>
+        <p class="tasche-hinweis" id="tasche-hinweis"></p>
+      </footer>
+    </aside>
+
+    <nav class="menue" id="menue" aria-hidden="true" aria-label="Menü" inert>
+      <a href="/#drop">Drop</a>
+      <a href="/#geprueft">Geprüft</a>
+      <a href="/#rang">Rang</a>
+      <a href="/#alarm">Alarm</a>
+      <a href="/#fragen">Fragen</a>
+      <a href="/konto/">Konto</a>
+      <a class="menue-rang" href="/#rang" id="menue-rang">Dein Rang: Bronze</a>
+    </nav>
+    <div class="meldung" id="meldung" role="status" aria-live="polite"></div>

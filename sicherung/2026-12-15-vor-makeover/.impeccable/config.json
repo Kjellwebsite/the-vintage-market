@@ -1,0 +1,42 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-01T11:18:10.413Z",
+        "reason": "Claude entschied: einziges Laufband der Seite ist das Band oben, Mechanismus 3 in bar.md; alle drei vom Nutzer genannten Vorbilder haben es; steht bei reduzierter Bewegung still"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-02T18:18:31.333Z",
+        "reason": "Claude entschied: die vier Abschnitte (Titel, Prüf-Bühne, Rang, Alarm) sind absichtlich randlos; ihr Text hat über die Kindelemente 16–32 px Seitenrand, am Bild an sieben Fensterbreiten gemessen (tools/rand.mjs)"
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "src/stufen.css"
+        ],
+        "createdAt": "2026-12-12T17:33:48.377Z"
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-12T17:43:03.082Z"
+      }
+    ]
+  }
+}

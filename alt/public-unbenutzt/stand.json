@@ -1,0 +1,222 @@
+{
+ "zeit": "02.12.2026, sechs Runden gelaufen",
+ "stuecke": [
+  "Titel",
+  "Drop",
+  "Kategorien und Prüfung",
+  "Rang-System",
+  "Vertrauen und Abschluss"
+ ],
+ "runden": [
+  {
+   "nr": 1,
+   "stuecke": [
+    {
+     "auftrag": false,
+     "regeln": false,
+     "handwerk": false,
+     "luecke": "Titelfoto dunkel und körnig, nirgends steht, was verkauft wird. Blind gewann 6PM."
+    },
+    {
+     "auftrag": false,
+     "regeln": false,
+     "handwerk": true,
+     "luecke": "Am Handy Name und Zustand abgeschnitten. Blind bestes Produktraster."
+    },
+    {
+     "auftrag": false,
+     "regeln": false,
+     "handwerk": true,
+     "luecke": "Echtheit nur behauptet, keine Nahaufnahme. Blind bester Abschnitt."
+    },
+    {
+     "auftrag": null,
+     "regeln": null,
+     "handwerk": null,
+     "luecke": "Gab es noch nicht."
+    },
+    {
+     "auftrag": false,
+     "regeln": false,
+     "handwerk": false,
+     "luecke": "Bewertungsfotos wirken nicht wie Kundenfotos. Blind gewann ninesixfits."
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "stuecke": [
+    {
+     "auftrag": false,
+     "regeln": false,
+     "handwerk": false,
+     "luecke": "Handy-Ausschnitt schneidet die Jacke ab. Blind gewann 6PM."
+    },
+    {
+     "auftrag": false,
+     "regeln": false,
+     "handwerk": true,
+     "luecke": "Grauer Zustand bei Mein Maß las sich wie verkauft."
+    },
+    {
+     "auftrag": true,
+     "regeln": false,
+     "handwerk": true,
+     "luecke": "Am Handy Befund unter statt neben der Nahaufnahme."
+    },
+    {
+     "auftrag": null,
+     "regeln": null,
+     "handwerk": null,
+     "luecke": "Gab es noch nicht."
+    },
+    {
+     "auftrag": false,
+     "regeln": true,
+     "handwerk": false,
+     "luecke": "Wortmarke im Fuß am Handy angeschnitten. Blind gewann ninesixfits."
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "stuecke": [
+    {
+     "auftrag": false,
+     "regeln": null,
+     "handwerk": false,
+     "luecke": "Zweites Titelbild ohne Abdunklung, Unterzeile unlesbar. Regel-Kritiker lief ins Limit."
+    },
+    {
+     "auftrag": true,
+     "regeln": null,
+     "handwerk": true,
+     "luecke": "Bestanden."
+    },
+    {
+     "auftrag": false,
+     "regeln": null,
+     "handwerk": true,
+     "luecke": "Reißverschluss am rechten Rand abgeschnitten."
+    },
+    {
+     "auftrag": null,
+     "regeln": null,
+     "handwerk": null,
+     "luecke": "Gab es noch nicht."
+    },
+    {
+     "auftrag": true,
+     "regeln": null,
+     "handwerk": false,
+     "luecke": "Blind gewann ninesixfits: Kundenfotos sehen nach Bildagentur aus."
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "stuecke": [
+    {
+     "auftrag": false,
+     "regeln": false,
+     "handwerk": false,
+     "luecke": "Im Handy-Menü war Bewertungen abgeschnitten. Blind gewann 6PM, ohne Fotomaterial gewertet wir."
+    },
+    {
+     "auftrag": true,
+     "regeln": false,
+     "handwerk": true,
+     "luecke": "Kassen-Knopf auf Weiß war pistaziengrün statt schwarz."
+    },
+    {
+     "auftrag": true,
+     "regeln": true,
+     "handwerk": true,
+     "luecke": "Bestanden bei allen dreien."
+    },
+    {
+     "auftrag": false,
+     "regeln": false,
+     "handwerk": false,
+     "luecke": "Tasche zeigte den Nachlass doppelt. Die drei Artefakte waren keine Familie, Gold sah am schwächsten aus. Blind gewann SLE Plug."
+    },
+    {
+     "auftrag": true,
+     "regeln": true,
+     "handwerk": false,
+     "luecke": "Blind gewann ninesixfits: gestellte Kundenfotos. Ohne Fotomaterial gewertet wir."
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "stuecke": [
+    {
+     "auftrag": true,
+     "regeln": true,
+     "handwerk": false,
+     "luecke": "Blind gewinnt 6PM am Titelfoto. Ohne Fotomaterial gewertet wir."
+    },
+    {
+     "auftrag": true,
+     "regeln": false,
+     "handwerk": true,
+     "luecke": "Messlinie am Denim-Bundle saß versetzt. Blind bestes Produktraster."
+    },
+    {
+     "auftrag": true,
+     "regeln": true,
+     "handwerk": true,
+     "luecke": "Bestanden bei allen dreien."
+    },
+    {
+     "auftrag": false,
+     "regeln": false,
+     "handwerk": true,
+     "luecke": "Am Handy verdeckte der Balken Reservieren das Produktfoto. Die Artefakte waren noch keine Serie. Blind trotzdem bestes Stück Kundenbindung."
+    },
+    {
+     "auftrag": true,
+     "regeln": true,
+     "handwerk": false,
+     "luecke": "Blind gewinnt ninesixfits an echten Kundenfotos. Ohne Fotomaterial gewertet wir."
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "stuecke": [
+    {
+     "auftrag": null,
+     "regeln": null,
+     "handwerk": null,
+     "luecke": "Nicht erneut geprüft, unverändert seit Runde 5."
+    },
+    {
+     "auftrag": null,
+     "regeln": false,
+     "handwerk": null,
+     "luecke": "Text unter der Kachel steht 9 bis 12 px vom Rand, die Randregel nannte diese Ausnahme nicht. Regel ergänzt, nicht erneut geprüft."
+    },
+    {
+     "auftrag": null,
+     "regeln": null,
+     "handwerk": null,
+     "luecke": "Nicht erneut geprüft, unverändert seit Runde 5."
+    },
+    {
+     "auftrag": true,
+     "regeln": false,
+     "handwerk": true,
+     "luecke": "Auftrag bestanden, blind bestes Stück Kundenbindung. Regeln: Das Artefakt des eigenen Rangs war 10 % größer und hob die Größenstufung auf. Behoben, nicht erneut geprüft."
+    },
+    {
+     "auftrag": null,
+     "regeln": null,
+     "handwerk": null,
+     "luecke": "Nicht erneut geprüft, unverändert seit Runde 5."
+    }
+   ]
+  }
+ ]
+}

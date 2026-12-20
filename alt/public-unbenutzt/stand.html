@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Design-Loop – Stand</title>
+    <style>
+      body { margin: 0; padding: 28px; background: #0a0a0a; color: #fff; font: 14px/1.45 'Helvetica Neue', Arial, sans-serif; }
+      h1 { margin: 0 0 4px; font-size: 22px; }
+      p.kopf { margin: 0 0 26px; color: #8c8c8c; }
+      table { width: 100%; border-collapse: collapse; margin-bottom: 30px; }
+      th, td { text-align: left; vertical-align: top; padding: 10px 12px 10px 0; border-top: 1px solid #2a2a2a; }
+      th { color: #8c8c8c; font-weight: 400; font-size: 12px; }
+      td.s { white-space: nowrap; font-weight: 700; }
+      .ja { color: #fff; } .nein { color: #ff4034; } .offen { color: #8c8c8c; }
+      .luecke { color: #c9c9c9; max-width: 520px; }
+      h2 { font-size: 15px; margin: 0 0 8px; }
+      @media (max-width: 700px) { body { padding: 16px; } th:nth-child(5), td:nth-child(5) { display: none; } }
+    </style>
+  </head>
+  <body>
+    <h1>Design-Loop FUNDUS</h1>
+    <p class="kopf" id="kopf">lädt …</p>
+    <div id="runden"></div>
+    <script>
+      const wort = (v) => (v === true ? '<span class="ja">bestanden</span>' : v === false ? '<span class="nein">durchgefallen</span>' : '<span class="offen">läuft</span>');
+      async function lade() {
+        const d = await (await fetch('/stand.json?' + Date.now())).json();
+        document.getElementById('kopf').textContent = `Runde ${d.runden.length} · ${d.stuecke.length} Stücke · Stand ${d.zeit}`;
+        document.getElementById('runden').innerHTML = [...d.runden].reverse().map((r) => `<h2>Runde ${r.nr}</h2><table><tr><th>Stück</th><th>Auftrag</th><th>Regeln</th><th>Blindvergleich</th><th>Größte Lücke</th></tr>${r.stuecke.map((s, i) => `<tr><td class="s">${d.stuecke[i]}</td><td>${wort(s.auftrag)}</td><td>${wort(s.regeln)}</td><td>${wort(s.handwerk)}</td><td class="luecke">${s.luecke || ''}</td></tr>`).join('')}</table>`).join('');
+      }
+      lade(); setInterval(lade, 5000);
+    </script>
+  </body>
+</html>

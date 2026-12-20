@@ -1,0 +1,708 @@
+/* ---------- Edle Fassung, seit 15.12.2026 ----------
+   Kjell: „die startseite soll nd das logo haben sondern clean luxuriös sein“, Makeover nach reviereclub.com.
+   Das 3D-Logo dreht sich klein im Kopf (Vorbild trendtvision.com, src/kopflogo.ts).
+   Mechanismen von reviereclub (loop/vorbild/reviere-bar.md):
+   1. Zwei Stimmen: eine ruhige Serife (Newsreader, normales Gewicht, normale Schreibung) für Überschriften,
+      eine kleine gesperrte Grotesk (Archivo 11 px, Versalien) für Navigation, Etiketten und Knöpfe. Keine fetten Riesentitel.
+   2. Nur Schwarz, Weiß und Grau; Farbe bringt allein die Ware. Fotos der Stimmung in Schwarzweiß.
+   3. Der Titel ist ein Foto auf Schwarz, die Schrift steht klein unten links.
+   4. Ware auf hellgrauen Kacheln mit 4 px Fuge, Name links, Preis darunter, klein.
+   5. Haarlinien gliedern (Zusagen, Fragen, Fuß); keine Schatten am Rahmen, keine Rundung an Knöpfen und Bildern.
+   Diese Datei liegt über style.css und den übrigen Blättern; ohne sie ist die Seite wie am 14.12. */
+
+@font-face {
+  font-family: 'Newsreader';
+  src: url('/fonts/newsreader.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:root {
+  --kopf: 64px;
+  --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --haar: #e3e3e0;
+  --kachel: #f3f3f1;
+  --rk: 0px;
+}
+
+/* Gemeinsame Bausteine */
+.et-h2,
+.kt-titel,
+.st-titel,
+.pruef h2,
+.fragen h2,
+#alarm-h {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-stretch: 100%;
+  font-variation-settings: 'opsz' 60;
+  font-size: clamp(1.9rem, 3.2vw, 2.9rem);
+  line-height: 1.08;
+  letter-spacing: -0.012em;
+  text-transform: none;
+}
+.knopf {
+  border-radius: 0;
+  height: 48px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  box-shadow: none;
+}
+
+/* ---------- Band: schwarz, leise ---------- */
+.band {
+  height: 28px;
+  background: #000;
+  background-image: none;
+  color: #fff;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* ---------- Kopf ---------- */
+.kopf {
+  height: 64px;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.kopf.fest {
+  background: #fff;
+  box-shadow: 0 1px 0 var(--haar);
+}
+.kopf-nav a:hover,
+.kopf-alarm:hover,
+.rangmarke:hover,
+.taschenknopf:hover,
+.fuss-links a:hover {
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+/* Das Logo: ein Feld für den drehenden Körper, die flache Wortmarke steht darunter, bis er da ist */
+.kopf .logo {
+  width: 150px;
+  height: 58px;
+  justify-content: center;
+}
+.kopf-3d {
+  position: absolute;
+  inset: -6px -14px;
+  pointer-events: none;
+}
+.kopf-3d canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.logo.dreht .kopf-3d canvas {
+  opacity: 1;
+}
+.logo .wortmarke {
+  transition: opacity 0.5s ease;
+}
+.logo.dreht .wortmarke {
+  opacity: 0;
+}
+
+/* ---------- Titel: Foto auf Schwarz, Schrift unten links ---------- */
+.titel {
+  display: block;
+  min-height: calc(100svh - 28px);
+  padding: 0;
+  background: #000;
+  color: #fff;
+}
+.titel::after {
+  content: none;
+}
+.et-bild {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  margin: 0;
+  display: flex;
+  justify-content: flex-end;
+}
+.et-bild picture {
+  display: block;
+  height: 100%;
+  margin-right: clamp(0px, 9vw, 180px);
+}
+.et-bild img {
+  display: block;
+  height: 100%;
+  width: auto;
+  max-width: none;
+}
+.titel .titel-mitte {
+  position: absolute;
+  left: var(--rand);
+  bottom: clamp(40px, 9vh, 96px);
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+  max-width: 34rem;
+  padding: 0;
+  text-align: left;
+}
+.titel h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-variation-settings: 'opsz' 72;
+  font-size: clamp(2.6rem, 4.6vw, 4.4rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  text-transform: none;
+}
+.titel .titel-satz {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: rgba(255, 255, 255, 0.8);
+}
+.titel .titel-satz b {
+  font-weight: 600;
+  color: #fff;
+}
+.et-link {
+  margin-top: 10px;
+  padding: 6px 0;
+  border-bottom: 1px solid currentColor;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #fff;
+  text-decoration: none;
+}
+/* keine Übergänge auf opacity: GSAP blendet die Zeile beim Auftritt ein und läse sonst einen halben Wert */
+.et-link::after {
+  content: ' →';
+}
+.et-link:hover {
+  color: rgba(255, 255, 255, 0.7);
+}
+.titel .titel-rang,
+.titel .titel-rang[hidden] {
+  display: none;
+}
+
+/* ---------- Zusagen: eine Zeile, Haarlinien ---------- */
+.zusagen {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-bottom: 1px solid var(--haar);
+}
+.zusagen p {
+  margin: 0;
+  padding: 17px 12px;
+  text-align: center;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #3a3a40;
+}
+.zusagen p + p {
+  border-left: 1px solid var(--haar);
+}
+.zusagen b {
+  font-weight: 700;
+  color: var(--tinte);
+}
+
+/* ---------- Im Laden: weiß, Kacheln grau, Text links ---------- */
+.katalog {
+  --kt-grund: #fff;
+  background: #fff;
+  padding: clamp(56px, 6vw, 96px) var(--rand) clamp(64px, 7vw, 112px);
+}
+.kt-titel {
+  text-align: left;
+  max-width: none;
+}
+.kt-stand {
+  margin: 8px 0 0;
+  max-width: 70ch;
+  text-align: left;
+  font-size: 0.8125rem;
+}
+.kt-filter {
+  justify-items: start;
+  margin: 26px 0 0;
+  max-width: none;
+}
+.kt-chips,
+.kt-zeile {
+  justify-content: flex-start;
+}
+.kt-chips button,
+.kt-mm {
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--haar);
+  border-radius: 0;
+  font-weight: 500;
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+}
+.kt-chips button:hover,
+.kt-mm:hover {
+  border-color: var(--tinte);
+  background: #fff;
+}
+.kt-chips button[aria-pressed='true'],
+.kt-chips button[aria-pressed='true']:hover {
+  border-color: var(--tinte);
+}
+.kt-raster {
+  max-width: none;
+  gap: clamp(28px, 3vw, 44px) 4px;
+  margin-top: clamp(28px, 3vw, 44px);
+}
+.ware {
+  align-items: stretch;
+  text-align: left;
+}
+.w-bild {
+  background: var(--kachel);
+}
+.w-teil img {
+  filter: drop-shadow(0 10px 12px rgba(10, 10, 12, 0.1));
+}
+.w-marke {
+  top: 10px;
+  left: 10px;
+  padding: 4px 6px 3px;
+  border: 0;
+  background: #fff;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+.w-name {
+  margin-top: 10px;
+  max-width: none;
+  font-size: 0.6875rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+}
+.w-name b {
+  font-weight: 600;
+}
+.w-preis {
+  justify-content: flex-start;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+/* ---------- Kategorien: vier Kacheln, dunkel, Schrift klein unten links ---------- */
+.kats {
+  padding: 0 var(--rand) clamp(64px, 7vw, 112px);
+  background: #fff;
+}
+.kats .et-h2 {
+  margin: 0 0 clamp(22px, 2.4vw, 34px);
+}
+.kats-reihe {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+}
+.kats .kat {
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 3 / 4;
+}
+.kat img {
+  filter: grayscale(1) contrast(1.05) brightness(0.86);
+  transition:
+    transform 1.2s var(--weich),
+    filter 0.6s ease;
+}
+/* beim Zeigen kommt die Farbe der Ware zurück */
+.kat:hover img {
+  filter: none;
+}
+.kats .kat::after {
+  background: linear-gradient(rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.62));
+}
+.kat-schrift {
+  left: 18px;
+  bottom: 18px;
+  gap: 6px;
+}
+.kats .kat-schrift .gross {
+  font-family: var(--f);
+  font-stretch: 100%;
+  font-weight: 600;
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.kat-schrift .klein {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+/* ---------- Geprüft: Foto und Prüf-Bühne überlappen, Text rechts ---------- */
+.pruef {
+  max-width: none;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  grid-template-areas: 'bilder text';
+  gap: clamp(32px, 6vw, 110px);
+  padding: clamp(72px, 8vw, 128px) var(--rand);
+  border-top: 1px solid var(--haar);
+}
+.pruef-foto {
+  grid-area: bilder;
+  margin: 0;
+  width: 66%;
+  align-self: start;
+}
+.pruef-foto img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.pruef-buehne {
+  grid-area: bilder;
+  align-self: end;
+  justify-self: end;
+  width: 52%;
+  margin-bottom: -8%;
+  padding: 7% 0 9%;
+  background: var(--kachel);
+}
+.pruef-buehne::before {
+  content: none;
+}
+.pruef-teil {
+  width: 74%;
+}
+.pruef-teil::after {
+  bottom: -18px;
+  height: 22px;
+}
+.pruef-text {
+  grid-area: text;
+  max-width: 34rem;
+}
+.pruef .lead {
+  font-size: 1rem;
+  color: var(--grau);
+}
+.pruef .fakten li {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* ---------- Rang: ruhig, Haarlinien statt Flächen ---------- */
+.stufen {
+  border-top: 1px solid var(--haar);
+}
+.st-kopf {
+  justify-items: start;
+  text-align: left;
+}
+.st-reihe {
+  gap: 0;
+  margin-top: clamp(32px, 4vw, 56px);
+}
+.st-stufe {
+  background: #fff;
+  border: 1px solid var(--haar);
+}
+.st-stufe + .st-stufe {
+  border-left: 0;
+}
+.st-text h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-variation-settings: 'opsz' 60;
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
+.st-nr,
+.st-du,
+.st-ab {
+  letter-spacing: 0.14em;
+}
+
+/* ---------- Bildband: fünf hohe Fotos in Schwarzweiß, 4 px Fuge, ohne Worte ---------- */
+.bildband {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+}
+.bildband figure {
+  margin: 0;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  background: #111;
+}
+.bildband img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s var(--weich);
+}
+.bildband figure:hover img {
+  transform: scale(1.03);
+}
+
+/* ---------- Drop-Alarm: Schwarz, die Uhr in der Serife ---------- */
+.alarm {
+  padding: 0;
+}
+.alarm-tafel {
+  border-radius: 0;
+  background: #0b0b0c;
+  background-image: none;
+  color: #fff;
+  padding: clamp(64px, 8vw, 120px) var(--rand);
+}
+.alarm-tafel::before,
+.alarm .schein {
+  display: none;
+}
+.uhr b {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-stretch: 100%;
+  font-variation-settings: 'opsz' 72;
+  letter-spacing: -0.02em;
+}
+.uhr span,
+.alarm-hinweis,
+.alarm-wann {
+  color: rgba(255, 255, 255, 0.66);
+  letter-spacing: 0.14em;
+}
+.alarm-form input {
+  border-radius: 0;
+  background: transparent;
+  color: #fff;
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.5);
+}
+.alarm-form input::placeholder {
+  color: rgba(255, 255, 255, 0.45);
+}
+.alarm-form .knopf {
+  background: #fff;
+  color: var(--tinte);
+}
+.alarm-bild img {
+  border-radius: 0;
+  background: #f3f3f1;
+}
+.alarm-bild figcaption {
+  color: rgba(255, 255, 255, 0.66);
+}
+
+/* ---------- Fragen: Titel links, Liste rechts, Haarlinien ---------- */
+.fragen {
+  max-width: none;
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
+  gap: clamp(24px, 5vw, 96px);
+  align-items: start;
+}
+.fragen-liste {
+  gap: 0;
+  margin: 0;
+  border-top: 1px solid var(--haar);
+}
+.frage {
+  border-radius: 0;
+  border-bottom: 1px solid var(--haar);
+}
+.frage:has([aria-expanded='true']),
+.frage:hover {
+  background: transparent;
+}
+.frage button {
+  padding: 18px 0;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+.frage-antwort p {
+  padding: 0 0 20px;
+}
+
+/* ---------- Fuß: Spalten, darunter die Wortmarke groß ---------- */
+.fuss {
+  border-top: 1px solid var(--haar);
+  padding: clamp(44px, 5vw, 72px) var(--rand) 22px;
+}
+.fuss .fuss-marke .fuss-logo {
+  display: none;
+}
+.fuss-links a {
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+}
+.fuss-zeichen {
+  grid-column: 1 / -1;
+  justify-self: center;
+  margin: clamp(28px, 5vw, 64px) 0 0;
+  line-height: 1;
+}
+.fuss-zeichen .wortmarke b {
+  font-size: clamp(4.5rem, 13vw, 11rem);
+}
+.fuss-zeichen .wortmarke i {
+  font-size: clamp(0.62rem, 1.62vw, 1.36rem);
+  margin-top: 0.6em;
+}
+.fuss-klein {
+  grid-column: 1 / -1;
+  justify-self: center;
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--grau);
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1100px) {
+  .zusagen {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .zusagen p:nth-child(3) {
+    border-left: 0;
+  }
+  .zusagen p:nth-child(n + 3) {
+    border-top: 1px solid var(--haar);
+  }
+  .bildband {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .bildband figure:nth-child(n + 4) {
+    display: none;
+  }
+}
+
+/* ---------- Handy ---------- */
+@media (max-width: 760px) {
+  :root {
+    --kopf: 56px;
+  }
+  .kopf {
+    height: 56px;
+  }
+  .kopf .logo {
+    width: 104px;
+    height: 46px;
+  }
+  .titel {
+    min-height: calc(100svh - 28px);
+  }
+  .et-bild picture {
+    width: 100%;
+    margin: 0;
+  }
+  .et-bild img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 30%;
+  }
+  .et-bild::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(rgba(0, 0, 0, 0) 52%, rgba(0, 0, 0, 0.78));
+  }
+  .titel .titel-mitte {
+    left: var(--rand);
+    right: var(--rand);
+    bottom: 32px;
+    gap: 10px;
+  }
+  .titel h1 {
+    font-size: clamp(2.3rem, 11vw, 3rem);
+  }
+  .titel .titel-satz {
+    font-size: 0.875rem;
+    text-wrap: pretty;
+  }
+  .kats-reihe {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow: visible;
+  }
+  .kats .kat {
+    flex: none;
+    width: auto;
+    height: auto;
+    min-height: 0;
+  }
+  /* Die Leiste unten: flach und randlos wie der Kopf */
+  .unterleiste {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: calc(56px + env(safe-area-inset-bottom));
+    border-radius: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+    box-shadow: none;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+  }
+  .pruef {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'bilder' 'text';
+  }
+  .pruef-foto {
+    width: 72%;
+  }
+  .pruef-buehne {
+    width: 54%;
+    margin-bottom: 0;
+  }
+  .st-stufe + .st-stufe {
+    border-left: 1px solid var(--haar);
+  }
+  .bildband {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .bildband::-webkit-scrollbar {
+    display: none;
+  }
+  .bildband figure,
+  .bildband figure:nth-child(n + 4) {
+    display: block;
+    flex: none;
+    width: 62vw;
+    scroll-snap-align: start;
+  }
+  .fragen {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fuss-zeichen .wortmarke b {
+    font-size: 26vw;
+  }
+  .fuss-zeichen .wortmarke i {
+    font-size: 3.24vw;
+  }
+}

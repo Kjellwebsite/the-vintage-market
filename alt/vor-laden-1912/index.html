@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <!-- baustein:kopfzeilen -->
+    <title>The Vintage Market – geprüfte Designer-Stücke, jeden Freitag neu</title>
+    <meta name="description" content="Geprüfte Designer-Stücke aus zweiter Hand: Prada, Stone Island, C.P. Company, Louis Vuitton. Jedes Teil gibt es einmal, jeden Freitag um 18 Uhr kommt ein neuer Drop." />
+    <meta property="og:title" content="The Vintage Market" />
+    <meta property="og:description" content="Geprüfte Designer-Stücke aus zweiter Hand. Jedes Teil gibt es einmal, jeden Freitag um 18 Uhr kommt ein neuer Drop." />
+    <meta property="og:image" content="/logo/tvm-teilen.jpg" />
+    <meta property="og:type" content="website" />
+    <link rel="preload" as="image" href="/img/klar/titel-beton-m.webp" media="(max-width: 760px)" fetchpriority="high" />
+    <link rel="preload" as="image" href="/img/klar/titel-beton.webp" media="(min-width: 761px)" fetchpriority="high" />
+        <link rel="stylesheet" href="/src/style.css" />
+    <link rel="stylesheet" href="/src/seiten.css" />
+    <link rel="stylesheet" href="/src/auslage.css" />
+    <link rel="stylesheet" href="/src/katalog.css" />
+    <link rel="stylesheet" href="/src/edel-start.css" />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <!-- baustein:zeichen -->
+    <a class="sprung" href="#drop">Zum Drop springen</a>
+
+    <!-- baustein:kopf -->
+
+    <main>
+      <section class="sd-titel" id="titel">
+        <!-- 19.12.: Fassung „Sendung“ (Kjell: „nicht happy … sei kreativ“). Kjells Betonfoto, darauf das Drop-Etikett; daneben der Lieferschein des Drops.
+             Vorige Fassung: alt/vor-sendung-1912/. Richtung: .impeccable/surfaces/index-html.md -->
+        <div class="sd-foto" id="sd-foto">
+          <picture>
+            <source media="(max-width: 760px)" srcset="/img/klar/titel-beton-m.webp" width="720" height="1080" />
+            <img src="/img/klar/titel-beton.webp" width="1024" height="1536" alt="Betonrampe mit Graffiti im Laubschatten" fetchpriority="high" decoding="async" />
+          </picture>
+          <span class="sd-vorschau" id="sd-vorschau" aria-hidden="true"></span>
+          <div class="etikett sd-etikett" id="drop-etikett">
+            <p class="et-kopf"><span>The Vintage Market</span><span>Jeden Freitag, 18 Uhr</span></p>
+            <h1 class="sd-nr"><span class="sr">The Vintage Market: </span><span class="sd-nr-wort">Drop</span> <b data-dropnr></b> <span class="sd-nr-da" data-dropda>ist da</span></h1>
+            <dl class="et-felder">
+              <div><dt>Frei</dt><dd><b data-rest>alle</b> <span data-vongesamt></span></dd></div>
+              <div><dt>Pro Teil</dt><dd>1 Stück</dd></div>
+              <div><dt>Offen seit</dt><dd data-dropzeit>Freitag, 18 Uhr</dd></div>
+            </dl>
+            <p class="et-code" data-code="TVM-DROP"></p>
+            <a class="et-knopf" href="#drop">Zum Drop<svg aria-hidden="true" viewBox="0 0 16 16"><path d="M8 2v11M3 8l5 5 5-5" /></svg></a>
+          </div>
+        </div>
+        <div class="etikett sd-inhalt">
+          <p class="et-kopf sd-inhalt-kopf"><span class="sd-inhalt-h" id="inhalt-h">Lieferschein</span><span data-inhalt-stand></span></p>
+          <ol class="sd-liste" id="sd-liste" aria-labelledby="inhalt-h"></ol>
+          <a class="sd-alle" href="#drop"><span>Alles im Laden</span><b data-alle-zahl></b><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M8 2v11M3 8l5 5 5-5" /></svg></a>
+        </div>
+      </section>
+
+      <!-- Zusagen: eine leise Zeile unter dem Titel -->
+      <section class="zusagen" aria-label="Unsere Zusagen">
+        <p>Original oder Geld zurück</p>
+        <p>Versand in 48 Stunden</p>
+        <p>14 Tage Rückgabe</p>
+        <p><span data-naechster>Nächster Drop in</span> <b data-zs-uhr></b></p>
+      </section>
+
+      <!-- Auslage (Umbau 10.12.): der Drop Teil für Teil, bildschirmhoch -->
+      <!-- Seit 15.12. nicht mehr auf der Startseite (clean): Die Auslage ruht, das Raster trägt den Drop -->
+      <section class="vitrine" id="auslage" aria-label="Der Drop, Teil für Teil" hidden>
+        <div class="al-kopf" id="al-kopf"></div>
+        <div class="al-zug" id="al-zug"></div>
+        <div class="al-fuss" aria-hidden="true">
+          <span class="al-zaehler" id="al-nr">01 / 07</span>
+          <span class="al-lauf" id="al-lauf"><i></i></span>
+          <span class="al-tipp"></span>
+        </div>
+      </section>
+
+      <!-- 18.12. spät: Kategorien stehen vor dem Katalog; am Desktop ausgeblendet, am Handy eine Wischreihe -->
+      <section class="kats" id="kategorien" aria-labelledby="kats-titel">
+        <h2 class="et-h2" id="kats-titel">Nach Kategorie</h2>
+        <div class="kats-reihe" id="kats"></div>
+      </section>
+
+      <!-- Katalog (Umbau 12.12.): wie noneofus, grauer Grund, vier Spalten, nur Name und Preis -->
+      <section class="katalog" id="drop">
+        <h2 class="kt-titel">Im Laden</h2>
+        <p class="kt-stand" id="drop-stand" aria-live="polite"></p>
+        <p class="hinweisband vorab" id="vorab" hidden></p>
+        <div class="kt-filter">
+          <div class="kt-chips" id="kat-wahl" role="group" aria-label="Kategorie"></div>
+          <div class="kt-zeile">
+            <div class="kt-chips kt-groessen" id="groessen" role="group" aria-label="Größe"></div>
+            <button class="kt-mm" id="mm-auf" aria-expanded="false" aria-controls="meinmass">Mein Maß</button>
+          </div>
+        </div>
+        <form class="pf meinmass" id="meinmass" aria-label="Mein Maß: mit deinem Lieblingsteil vergleichen" hidden></form>
+        <div class="kt-raster" id="raster"></div>
+      </section>
+
+
+      <section class="sd-pruef" id="geprueft">
+        <div class="sd-pruef-bild" id="buehne">
+          <div class="sd-pruef-teil" id="pruef-teil">
+            <img src="/img/k/pirelli.webp" width="704" height="1000" alt="Prada Luna Rossa Pirelli Jacke mit vier markierten Prüfstellen" loading="lazy" decoding="async" />
+          </div>
+        </div>
+        <div class="etikett sd-schein">
+          <p class="et-kopf"><span>Prüfschein</span><span>4 Prüfstellen</span></p>
+          <h2>Geprüft, gemessen, original.</h2>
+          <p class="sd-schein-satz">Bevor ein Teil in den Drop kommt, liegt es bei uns auf dem Tisch. Vier Stellen sehen wir uns an jedem Stück an.</p>
+          <ol class="sd-schein-liste" id="pruef-liste"></ol>
+          <dl class="et-felder">
+            <div><dt>Echtheit</dt><dd>Original oder Geld zurück</dd></div>
+            <div><dt>Versand</dt><dd>in 48 Stunden</dd></div>
+            <div><dt>Rückgabe</dt><dd>14 Tage</dd></div>
+          </dl>
+        </div>
+        <svg class="sd-linien" id="sd-linien" aria-hidden="true"></svg>
+      </section>
+
+      <!-- Im Detail (seit 15.12. abends): Kjells Nahaufnahmen der Teile statt fremder Fotos -->
+      <section class="sd-nah" aria-labelledby="nah-h">
+        <div class="sd-nah-kopf">
+          <h2 id="nah-h">Im Detail</h2>
+          <p>Jedes Foto zeigt das echte Teil aus dem Laden. Keine Katalogbilder, keine Musterstücke.</p>
+        </div>
+        <div class="sd-nah-raster">
+          <a href="/teil/keepall"><img src="/img/klar/detail-keepall.webp" srcset="/img/klar/detail-keepall-s.webp 520w, /img/klar/detail-keepall.webp 900w, /img/klar/detail-keepall-g.webp 1280w" sizes="(max-width: 760px) 82vw, 50vw" width="900" height="900" alt="Louis Vuitton: Monogram und Leder" loading="lazy" decoding="async" /><span class="sd-zettel"><b>Louis Vuitton</b><span>Monogram und Leder</span></span></a>
+          <a href="/teil/cp-strick"><img src="/img/klar/detail-cp-strick.webp" srcset="/img/klar/detail-cp-strick-s.webp 520w, /img/klar/detail-cp-strick.webp 900w" sizes="(max-width: 760px) 82vw, 25vw" width="900" height="900" alt="C.P. Company: Linse am Ärmel" loading="lazy" decoding="async" /><span class="sd-zettel"><b>C.P. Company</b><span>Linse am Ärmel</span></span></a>
+          <a href="/teil/prada-weiss"><img src="/img/klar/detail-prada-weiss.webp" srcset="/img/klar/detail-prada-weiss-s.webp 520w, /img/klar/detail-prada-weiss.webp 900w" sizes="(max-width: 760px) 82vw, 25vw" width="900" height="900" alt="Prada: Dreieck am Ärmel" loading="lazy" decoding="async" /><span class="sd-zettel"><b>Prada</b><span>Dreieck am Ärmel</span></span></a>
+          <a href="/teil/stone-polo"><img src="/img/klar/detail-stone-polo.webp" srcset="/img/klar/detail-stone-polo-s.webp 520w, /img/klar/detail-stone-polo.webp 900w" sizes="(max-width: 760px) 82vw, 50vw" width="900" height="900" alt="Stone Island: Abzeichen auf der Brust" loading="lazy" decoding="async" /><span class="sd-zettel"><b>Stone Island</b><span>Abzeichen auf der Brust</span></span></a>
+        </div>
+      </section>
+
+      <section class="sd-alarm" id="alarm">
+        <div class="sd-alarm-foto">
+          <img src="/img/klar/titel-wand.webp" width="1024" height="1536" alt="" loading="lazy" decoding="async" />
+        </div>
+        <div class="etikett sd-alarm-etikett">
+          <p class="et-kopf"><span>The Vintage Market</span><span>Nächste Sendung</span></p>
+          <h2 id="alarm-h">Der nächste Drop startet in</h2>
+          <div class="sd-uhr" id="uhr" role="timer">
+            <div><b>00</b><span>Tage</span></div>
+            <div><b>00</b><span>Std</span></div>
+            <div><b>00</b><span>Min</span></div>
+            <div><b>00</b><span>Sek</span></div>
+          </div>
+          <p class="sd-wann" id="alarm-wann"></p>
+          <form class="sd-empf" id="alarm-form" novalidate>
+            <label for="mail">Empfänger</label>
+            <div><input id="mail" type="email" inputmode="email" autocomplete="email" placeholder="deine@mail.de" required /><button class="et-knopf" type="submit">Erinnere mich</button></div>
+          </form>
+          <p class="sd-hinweis alarm-hinweis" id="alarm-hinweis" aria-live="polite"></p>
+          <p class="et-code" data-code="TVM-NEXT"></p>
+          <p class="sd-vorschau-satz" id="alarm-vorschau" hidden></p>
+        </div>
+      </section>
+
+      <section class="sd-fragen" id="fragen">
+        <div class="sd-fragen-kopf">
+          <h2>Fragen</h2>
+          <p>Echtheit, Größe, Versand, Rückgabe und die Ränge Bronze, Silber und Gold.</p>
+        </div>
+        <div class="fragen-liste" id="fragen-liste"></div>
+      </section>
+    </main>
+
+    <!-- baustein:fuss -->
+
+    <nav class="unterleiste" id="unterleiste" aria-label="Schnellzugriff">
+      <a href="#drop"><span data-dropname>Drop</span><b><span data-rest>0</span> Teile</b></a>
+      <a href="#alarm"><span data-naechster>Nächster Drop in</span><b id="leiste-uhr"></b></a>
+      <button id="leiste-tasche-auf"><span>Tasche</span><b id="leiste-tasche">Leer</b></button>
+    </nav>
+
+    <!-- baustein:ende -->
+
+  </body>
+</html>

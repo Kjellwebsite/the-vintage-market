@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>The Vintage Market – geprüfte Designer-Stücke, jeden Freitag neu</title>
+    <meta name="description" content="Geprüfte Designer-Stücke aus zweiter Hand: Prada, Stone Island, C.P. Company, Louis Vuitton. Jedes Teil gibt es einmal, jeden Freitag um 18 Uhr kommt ein neuer Drop." />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%230c0c10'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='%23d2a53f' stroke-width='6'/%3E%3C/svg%3E" />
+    <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" as="image" href="/img/k/pirelli.webp" fetchpriority="high" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <svg class="sprite" aria-hidden="true" width="0" height="0">
+      <symbol id="i-tasche" viewBox="0 0 24 24"><path d="M6 8h12l1.2 11.2a1.6 1.6 0 0 1-1.6 1.8H6.4a1.6 1.6 0 0 1-1.6-1.8L6 8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /><path d="M9 10.5V7a3 3 0 0 1 6 0v3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></symbol>
+      <symbol id="i-pfeil" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></symbol>
+      <symbol id="i-zu" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></symbol>
+      <symbol id="i-haken" viewBox="0 0 24 24"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+    </svg>
+    <a class="sprung" href="#drop">Zum Drop springen</a>
+
+    <header class="kopf" id="kopf">
+      <a class="logo" href="#titel" aria-label="The Vintage Market, zum Seitenanfang"><span class="logo-lang">The Vintage Market</span><span class="logo-kurz">TVM</span></a>
+      <nav class="kopf-nav" aria-label="Hauptnavigation">
+        <a href="#drop">Drop</a>
+        <a href="#geprueft">Geprüft</a>
+        <a href="#rang">Rang</a>
+        <a href="#alarm">Alarm</a>
+        <a href="#fragen">Fragen</a>
+      </nav>
+      <div class="kopf-rechts">
+        <a class="rangmarke" href="#rang" id="kopf-rang" data-stufe="0"><i aria-hidden="true"></i><span>Bronze</span></a>
+        <button class="taschenknopf" id="tasche-auf" aria-label="Tasche öffnen"><svg aria-hidden="true"><use href="#i-tasche" /></svg><span id="tasche-zahl">0</span></button>
+        <button class="menueknopf" id="menue-auf" aria-expanded="false" aria-controls="menue" aria-label="Menü"><i></i><i></i></button>
+      </div>
+    </header>
+
+    <main>
+      <section class="titel" id="titel">
+        <div class="schein" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="titel-text">
+          <h1><span class="zeile"><span>The Vintage</span></span> <span class="zeile"><span>Market</span></span></h1>
+          <p class="titel-satz">Geprüfte Designer-Stücke aus zweiter Hand. Jedes Teil gibt es einmal, jeden Freitag um 18 Uhr kommt ein neuer Drop.</p>
+          <div class="titel-knoepfe">
+            <a class="knopf" href="#drop">Zum Drop<svg aria-hidden="true"><use href="#i-pfeil" /></svg></a>
+            <a class="knopf hell" href="#rang">Bronze, Silber, Gold</a>
+          </div>
+        </div>
+        <div class="auslage" id="auslage">
+          <figure class="schweb aussen" data-tiefe="0.45" style="--h: 62%; --ar: 0.783; --t: 7.5s; --v: -2s"><div><img src="/img/k/softshell-s.webp" width="407" height="520" alt="C.P. Company Softshell in Navy mit Goggle-Kapuze" /></div></figure>
+          <figure class="schweb" data-tiefe="0.7" style="--h: 80%; --ar: 0.716; --t: 8.5s; --v: -5s; --z: 2"><div><img src="/img/k/kapuze.webp" srcset="/img/k/kapuze-s.webp 372w, /img/k/kapuze.webp 716w" sizes="(max-width: 760px) 30vw, 22vw" width="716" height="1000" alt="Prada Luna Rossa Kapuzenjacke in Hellgrau" /></div></figure>
+          <figure class="schweb mitte" data-tiefe="1" style="--h: 100%; --ar: 0.704; --t: 9s; --v: 0s; --z: 3"><div><img src="/img/k/pirelli.webp" width="704" height="1000" alt="Prada Luna Rossa Pirelli Jacke in Grau" fetchpriority="high" /></div></figure>
+          <figure class="schweb" data-tiefe="0.75" style="--h: 54%; --ar: 1.158; --t: 7s; --v: -3.5s; --z: 4"><div><img src="/img/k/keepall.webp" srcset="/img/k/keepall-s.webp 520w, /img/k/keepall.webp 974w" sizes="(max-width: 760px) 40vw, 24vw" width="974" height="841" alt="Louis Vuitton Keepall mit Monogram-Muster" /></div></figure>
+          <figure class="schweb aussen" data-tiefe="0.5" style="--h: 74%; --ar: 0.795; --t: 8s; --v: -6s"><div><img src="/img/k/goggle-s.webp" width="413" height="520" alt="C.P. Company Daunenweste und Daunenjacke mit Goggle-Kapuze" /></div></figure>
+        </div>
+        <p class="lage"><i aria-hidden="true"></i><span>Drop 14 läuft, noch <b data-rest>41</b> von 64 Teilen</span></p>
+      </section>
+
+      <div class="lauf" aria-label="Marken im Sortiment"><div class="lauf-spur" id="marken"></div></div>
+
+      <section class="drop" id="drop">
+        <div class="kopfzeile">
+          <h2>Neu im Drop</h2>
+          <p class="stand" id="drop-stand" aria-live="polite"></p>
+        </div>
+        <div class="filter">
+          <div class="chips" id="kat-wahl" role="group" aria-label="Kategorie"></div>
+          <div class="chips" id="groessen" role="group" aria-label="Größe"></div>
+          <button class="chip leise" id="mm-auf" aria-expanded="false" aria-controls="meinmass">Mein Maß</button>
+        </div>
+        <form class="meinmass" id="meinmass" hidden>
+          <p>Miss die Brust an einer Jacke, die dir passt, von Achsel zu Achsel. Dann steht an jedem Teil, wie es im Vergleich sitzt.</p>
+          <div class="mm-zeile">
+            <label for="mm-brust">Brust in cm</label>
+            <input id="mm-brust" type="number" inputmode="numeric" min="40" max="75" placeholder="56" />
+            <button class="knopf klein" type="submit">Abgleichen</button>
+            <button class="knopf klein hell" type="button" id="mm-weg">Löschen</button>
+          </div>
+        </form>
+        <div class="raster" id="raster"></div>
+      </section>
+
+      <section class="pruef" id="geprueft">
+        <div class="pruef-text">
+          <h2>Geprüft, gemessen, original.</h2>
+          <p class="lead">Bevor ein Teil in den Drop kommt, liegt es bei uns auf dem Tisch. Vier Stellen sehen wir uns an jedem Stück an.</p>
+          <ol class="pruef-liste" id="pruef-liste"></ol>
+          <ul class="fakten">
+            <li><svg aria-hidden="true"><use href="#i-haken" /></svg>Original oder Geld zurück</li>
+            <li><svg aria-hidden="true"><use href="#i-haken" /></svg>Versand in 48 Stunden</li>
+            <li><svg aria-hidden="true"><use href="#i-haken" /></svg>14 Tage Rückgabe</li>
+          </ul>
+        </div>
+        <div class="pruef-buehne" id="buehne">
+          <div class="pruef-teil" id="pruef-teil">
+            <img src="/img/k/pirelli.webp" width="704" height="1000" alt="Prada Luna Rossa Pirelli Jacke mit vier markierten Prüfstellen" loading="lazy" />
+            <i class="blick" aria-hidden="true"></i>
+          </div>
+        </div>
+      </section>
+
+      <section class="rang" id="rang">
+        <div class="schein nacht" aria-hidden="true"><i></i><i></i></div>
+        <div class="rang-kopf">
+          <h2>Bronze, Silber, Gold</h2>
+          <p class="lead">Dein Rang steigt von selbst. Jede Bestellung zählt als ein Kauf, und was du erreichst, gilt in jedem Drop.</p>
+          <p class="rang-stand" id="rang-stand" aria-live="polite"></p>
+          <div class="rang-entwurf" hidden>
+            <span>Entwurf: Käufe</span>
+            <button id="kauf-minus" aria-label="Ein Kauf weniger">−</button>
+            <b id="kauf-zahl">0</b>
+            <button id="kauf-plus" aria-label="Ein Kauf mehr">+</button>
+            <button id="kauf-null">Zurücksetzen</button>
+          </div>
+        </div>
+        <div class="rang-lauf" id="rang-lauf">
+          <div class="rang-szene">
+            <div class="ringe" id="ringe" aria-hidden="true">
+              <div class="reif gold leer" data-reif="2"><div class="spur"></div><div class="metall"></div><div class="perle"><i></i></div></div>
+              <div class="reif silber leer" data-reif="1"><div class="spur"></div><div class="metall"></div><div class="perle"><i></i></div></div>
+              <div class="reif bronze leer" data-reif="0"><div class="spur"></div><div class="metall"></div><div class="perle"><i></i></div></div>
+              <div class="ring-mitte"><b id="ring-zahl">0</b><span id="ring-wort">Käufe</span></div>
+            </div>
+            <div class="rang-texte">
+              <article class="rang-text bronze da erreicht" data-s="0">
+                <h3>Bronze</h3>
+                <p class="ab">Ab dem ersten Besuch</p>
+                <p class="satz">Du bist dabei, sobald du den Markt betrittst. Jeder Drop steht dir offen, freitags um 18 Uhr.</p>
+                <div class="motiv">
+                  <div class="motiv-zeile"><span class="haken"><svg aria-hidden="true"><use href="#i-haken" /></svg></span><span>Zugang zu jedem Drop</span></div>
+                </div>
+              </article>
+              <article class="rang-text silber" data-s="1">
+                <h3>Silber</h3>
+                <p class="ab">Ab 2 Käufen</p>
+                <p class="satz">10 % auf alles. Der Nachlass steht von selbst an jedem Preis, in jedem Drop.</p>
+                <div class="motiv">
+                  <div class="motiv-zeile motiv-preis">
+                    <img src="/img/k/pirelli-s.webp" width="366" height="520" alt="" loading="lazy" />
+                    <span class="m-text"><span class="m-name">Prada Luna Rossa</span><span class="m-preis"><s>349 €</s><b>314,10 €</b></span></span>
+                    <span class="m-chip">−10 %</span>
+                  </div>
+                </div>
+              </article>
+              <article class="rang-text gold" data-s="2">
+                <h3>Gold</h3>
+                <p class="ab">Ab 5 Käufen</p>
+                <p class="satz">Du bist einen Tag vor allen anderen im Drop, hältst dir ein Teil zurück und zahlst 10 % weniger.</p>
+                <div class="motiv">
+                  <div class="motiv-zeile motiv-zeit">
+                    <div class="zeitstrahl"><i class="z-du"></i><span class="z-a">Do, 18 Uhr <small>du</small></span><span class="z-b">Fr, 18 Uhr <small>alle</small></span></div>
+                  </div>
+                  <div class="motiv-zeile"><span class="haken"><svg aria-hidden="true"><use href="#i-haken" /></svg></span><span>1 Reservierung pro Drop</span></div>
+                  <div class="motiv-zeile"><span class="haken"><svg aria-hidden="true"><use href="#i-haken" /></svg></span><span>10 % auf alles</span></div>
+                </div>
+              </article>
+            </div>
+            <div class="rang-spur" id="rang-spur" role="group" aria-label="Rang wählen">
+              <button data-s="0" class="an"><i class="punkt bronze"></i>Bronze</button>
+              <button data-s="1"><i class="punkt silber"></i>Silber</button>
+              <button data-s="2"><i class="punkt gold"></i>Gold</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="alarm" id="alarm">
+        <div class="alarm-tafel">
+          <div class="schein satt" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="alarm-text">
+            <h2 id="alarm-h">Drop 15 startet in</h2>
+            <div class="uhr" id="uhr" role="timer">
+              <div><b>00</b><span>Tage</span></div>
+              <div><b>00</b><span>Std</span></div>
+              <div><b>00</b><span>Min</span></div>
+              <div><b>00</b><span>Sek</span></div>
+            </div>
+            <p class="alarm-wann" id="alarm-wann"></p>
+            <form class="alarm-form" id="alarm-form" novalidate>
+              <label class="unsichtbar" for="mail">E-Mail-Adresse</label>
+              <input id="mail" type="email" inputmode="email" autocomplete="email" placeholder="deine@mail.de" required />
+              <button class="knopf" type="submit">Erinnere mich</button>
+            </form>
+            <p class="alarm-hinweis" id="alarm-hinweis" aria-live="polite"></p>
+          </div>
+          <figure class="alarm-bild">
+            <img src="/img/k/stone-paar.webp" srcset="/img/k/stone-paar-s.webp 509w, /img/k/stone-paar.webp 978w" sizes="(max-width: 760px) 55vw, 34vw" width="978" height="1000" alt="Zwei Stone-Island-Jacken in Grau und Schwarz am Bügel" loading="lazy" />
+            <figcaption>Kommt in Drop 15: Stone Island in Schwarz</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="fragen" id="fragen">
+        <h2>Fragen</h2>
+        <div class="fragen-liste" id="fragen-liste"></div>
+      </section>
+    </main>
+
+    <footer class="fuss">
+      <div class="fuss-marke">
+        <span class="logo">The Vintage Market</span>
+        <p>Geprüfte Designer-Stücke aus zweiter Hand. Jeden Freitag um 18 Uhr neu.</p>
+      </div>
+      <nav class="fuss-links" aria-label="Fußzeile">
+        <div><a href="#drop">Drop</a><a href="#geprueft">Geprüft</a><a href="#rang">Rang</a><a href="#alarm">Alarm</a></div>
+        <div><a href="#fragen">Versand</a><a href="#fragen">Rückgabe</a><a href="#fragen">Fragen</a></div>
+        <div><a href="#titel">Impressum</a><a href="#titel">Datenschutz</a><a href="#titel">AGB</a></div>
+      </nav>
+      <p class="fuss-klein">© 2026 The Vintage Market. Entwurf: Preise, Maße und Bestand sind Platzhalter.</p>
+    </footer>
+
+    <nav class="unterleiste" id="unterleiste" aria-label="Schnellzugriff">
+      <a href="#drop"><span>Drop 14</span><b><span data-rest>41</span> Teile</b></a>
+      <a href="#alarm"><span>Drop 15 in</span><b id="leiste-uhr"></b></a>
+      <button id="leiste-tasche-auf"><span>Tasche</span><b id="leiste-tasche">Leer</b></button>
+    </nav>
+
+    <div class="schleier" id="schleier" hidden></div>
+    <aside class="tasche" id="tasche" aria-hidden="true" aria-label="Tasche" inert>
+      <header>
+        <h2>Tasche <span id="tasche-kopfzahl">0</span></h2>
+        <button class="rund" id="tasche-zu" aria-label="Tasche schließen"><svg aria-hidden="true"><use href="#i-zu" /></svg></button>
+      </header>
+      <div class="frei">
+        <p id="frei-text"></p>
+        <div class="frei-spur"><i id="frei-balken"></i></div>
+      </div>
+      <ul id="tasche-liste"></ul>
+      <footer>
+        <p class="tasche-rabatt" id="tasche-rabatt" hidden></p>
+        <p class="tasche-summe"><span>Summe</span><b id="tasche-summe">0 €</b></p>
+        <button class="knopf voll" id="kasse">Zur Kasse</button>
+        <p class="tasche-hinweis" id="tasche-hinweis"></p>
+      </footer>
+    </aside>
+
+    <nav class="menue" id="menue" aria-hidden="true" aria-label="Menü" inert>
+      <a href="#drop">Drop</a>
+      <a href="#geprueft">Geprüft</a>
+      <a href="#rang">Rang</a>
+      <a href="#alarm">Alarm</a>
+      <a href="#fragen">Fragen</a>
+      <a class="menue-rang" href="#rang" id="menue-rang">Dein Rang: Bronze</a>
+    </nav>
+
+    <div class="wahl" id="wahl" hidden></div>
+  </body>
+</html>

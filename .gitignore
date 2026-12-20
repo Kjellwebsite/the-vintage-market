@@ -11,27 +11,26 @@ server/target/
 !.env.beispiel
 server/.env
 
-# Laufende Daten des Backends (Datenbank, hochgeladene Bilder). Der Server legt sie beim Start neu an und füllt den Laden mit Startdaten.
-server/daten/
+# Laufende Daten des Backends (Datenbank mit Kunden und Bestellungen, hochgeladene Bilder), auch in den Sicherungen.
+# Der Server legt sie beim Start neu an; Bestand: server/startbestand.sql
+**/server/daten/
 
-# Arbeitsmaterial, das nur auf Kjells Rechner liegt (zu groß oder fremde Bilder)
+# Arbeitsmaterial, das nur auf Kjells Rechner liegt (zu groß oder Bildschirmfotos fremder Shops)
 loop/
 work/
 raw/
 bar/
 vorschau/
-sicherung/
-alt/
 
 # Kjells private Notizen und Einmal-Skripte (schreiben in seinen Notizordner)
 kunde-*.md
-tools/notiz*.py
-tools/vault*.py
-tools/tagfix.py
-tools/schleife*.py
-tools/umbau*.py
-tools/fix[0-9]*.py
-tools/mix[0-9]*.py
+**/tools/notiz*.py
+**/tools/vault*.py
+**/tools/tagfix.py
+**/tools/schleife*.py
+**/tools/umbau*.py
+**/tools/fix[0-9]*.py
+**/tools/mix[0-9]*.py
 
 # Stand der abgelehnten Fassung „Sendung“ (Impeccable-Zwischendateien)
 .impeccable/design.json

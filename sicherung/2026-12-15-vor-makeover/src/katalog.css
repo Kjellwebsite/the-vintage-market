@@ -1,0 +1,435 @@
+/* Katalog „Alle Teile“ (Umbau 12.12.2026, Kjell: „katalog soll sich so wie noneofus anfühlen“).
+   Vorbild noneofus.de/collections/all: hellgrauer Grund, freigestellte Ware ohne Karte und Rahmen, vier Spalten,
+   Titel riesig und mittig, eckige Filter-Chips, unter dem Teil nur Name und Preis.
+   Spielerei (Kjell: „wenn man auf ein produkt raufgeht nen hintergrund der sich bewegt“): Beim Überfahren schiebt sich
+   ein Farbfeld hinter das Teil, darin läuft die Marke in zwei Zeilen gegeneinander, das Teil hebt sich und kippt zum Zeiger,
+   die anderen Teile treten zurück. */
+
+.katalog {
+  --kt-grund: #f2f2f2;
+  position: relative;
+  background: var(--kt-grund);
+  padding: clamp(64px, 8vw, 120px) var(--rand) clamp(72px, 9vw, 140px);
+}
+.kt-titel {
+  margin: 0;
+  text-align: center;
+  font-family: var(--anzeige);
+  font-weight: 900;
+  font-stretch: 118%;
+  font-size: clamp(3rem, 8.6vw, 8.25rem);
+  line-height: 0.84;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+}
+.kt-stand {
+  margin: 16px auto 0;
+  max-width: 60ch;
+  text-align: center;
+  font-size: 0.8125rem;
+  color: var(--grau);
+}
+.kt-stand a {
+  color: var(--tinte);
+}
+.katalog .vorab {
+  max-width: 1100px;
+  margin: 24px auto 0;
+}
+
+/* Filter: zwei Reihen eckiger Chips, mittig */
+.kt-filter {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  margin: 30px auto 0;
+  max-width: 1200px;
+}
+.kt-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px;
+}
+.kt-chips button,
+.kt-mm {
+  appearance: none;
+  min-height: 34px;
+  padding: 0 11px;
+  border: 1px solid var(--tinte);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--tinte);
+  font: 650 0.6875rem/1 var(--f);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+.kt-chips button:hover,
+.kt-mm:hover {
+  background: #fff;
+}
+.kt-chips button[aria-pressed='true'],
+.kt-chips button[aria-pressed='true']:hover {
+  background: var(--tinte);
+  color: #fff;
+}
+.kt-groessen button {
+  min-width: 38px;
+}
+.kt-zeile {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 5px 14px;
+}
+/* Mein Maß ist kein Filter, sondern ein Werkzeug: gestrichelt abgesetzt */
+.kt-mm {
+  border-style: dashed;
+}
+.kt-mm.gesetzt {
+  border-style: solid;
+  background: #fff;
+}
+.katalog .meinmass {
+  max-width: 760px;
+  margin: 18px auto 0;
+}
+
+/* Raster: vier Spalten, viel Luft nach unten, keine Karten */
+.kt-raster {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(32px, 3.6vw, 56px) clamp(12px, 1.5vw, 22px);
+  max-width: 1440px;
+  margin: clamp(36px, 4.5vw, 64px) auto 0;
+}
+@media (max-width: 1100px) {
+  .kt-raster {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .kt-raster {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px 8px;
+  }
+  .kt-chips {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    max-width: calc(100vw - 2 * var(--rand));
+    scrollbar-width: none;
+  }
+  .kt-chips::-webkit-scrollbar {
+    display: none;
+  }
+  .kt-chips button {
+    flex: none;
+  }
+}
+
+.ware {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  min-width: 0;
+}
+.w-bild {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  isolation: isolate;
+  container-type: inline-size;
+  perspective: 900px;
+  color: inherit;
+  text-decoration: none;
+}
+.w-teil {
+  position: absolute;
+  inset: 7% 8% 5%;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateY(0) scale(1) rotateX(0deg) rotateY(0deg);
+  transition:
+    transform 0.55s var(--weich),
+    opacity 0.35s ease;
+}
+.w-teil img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 16px 16px rgba(10, 10, 12, 0.13)) drop-shadow(0 2px 3px rgba(10, 10, 12, 0.08));
+  transition: filter 0.55s var(--weich);
+}
+.w-teil .ohnebild {
+  font: 900 9cqw/1 var(--anzeige);
+  text-transform: uppercase;
+  color: #d4d4d4;
+}
+
+/* Marker oben links: eckig wie die Chips */
+.w-marke {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 3;
+  padding: 5px 6px 4px;
+  border: 1px solid var(--tinte);
+  background: var(--kt-grund);
+  font: 700 0.5625rem/1 var(--f);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.w-marke.farbe {
+  background: var(--tinte);
+  color: #fff;
+}
+
+/* Verkauft / vergeben: schwarzer Stempel mitten auf dem Teil (bei noneofus rot, Rot ist hier abgelehnt) */
+.w-weg {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 3;
+  display: none;
+  translate: -50% -50%;
+  padding: 9px 11px 8px;
+  background: var(--tinte);
+  color: #fff;
+  font: 800 0.6875rem/1 var(--f);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.ware.verkauft .w-weg,
+.ware.vergeben .w-weg {
+  display: block;
+}
+.ware.verkauft .w-teil,
+.ware.vergeben .w-teil {
+  opacity: 0.45;
+}
+
+/* Name und Preis: klein, Versalien, mittig */
+.w-name {
+  display: block;
+  margin-top: 12px;
+  max-width: 34ch;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--tinte);
+  text-decoration: none;
+}
+.w-name b {
+  display: block;
+  font-weight: 800;
+}
+.w-name:hover span {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.w-preis {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 2px 8px;
+  margin: 4px 0 0;
+  font-size: 0.75rem;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+.w-preis [data-preis] {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px 6px;
+}
+.w-preis s {
+  font-weight: 450;
+  color: var(--grau);
+}
+.w-preis em {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--grau);
+}
+.w-gr {
+  font-weight: 500;
+  color: var(--grau);
+}
+.ware .sitz,
+.ware .halt {
+  margin-top: 6px;
+  font-size: 0.6875rem;
+  line-height: 1.35;
+  max-width: 30ch;
+}
+.ware .halte {
+  margin-top: 8px;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--tinte);
+  border-radius: 2px;
+  background: transparent;
+  font: 650 0.6875rem/1 var(--f);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.ware .halte[aria-pressed='true'] {
+  background: var(--tinte);
+  color: #fff;
+}
+
+/* ---------- Die Spielerei: das laufende Farbfeld ---------- */
+.ware {
+  --feld: #c98f99;
+  --lauf: rgba(255, 255, 255, 0.5);
+}
+.ware[data-feld='1'] {
+  --feld: #a5a98a;
+}
+.ware[data-feld='2'] {
+  --feld: #e9dcc8;
+  --lauf: rgba(10, 10, 12, 0.09);
+}
+.w-feld {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: var(--feld);
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 0.6s cubic-bezier(0.7, 0, 0.18, 1);
+}
+.w-lauf {
+  position: absolute;
+  left: 0;
+  display: flex;
+  width: max-content;
+  font-family: var(--anzeige);
+  font-weight: 900;
+  font-stretch: 150%;
+  font-size: 30cqw;
+  line-height: 0.8;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--lauf);
+  animation: w-links 9s linear infinite paused;
+}
+.w-lauf span {
+  padding-right: 0.28em;
+}
+.w-lauf.oben {
+  top: 6%;
+}
+.w-lauf.unten {
+  bottom: 6%;
+  animation-name: w-rechts;
+}
+@keyframes w-links {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes w-rechts {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+.ware:focus-within .w-feld {
+  clip-path: inset(0);
+}
+@media (hover: hover) {
+  .ware:hover .w-feld {
+    clip-path: inset(0);
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .ware:hover .w-lauf {
+    animation-play-state: running;
+  }
+  .ware:hover .w-teil {
+    transform: translateY(-3%) scale(1.045) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition:
+      transform 0.18s linear,
+      opacity 0.35s ease;
+  }
+  .ware:hover .w-teil img {
+    filter: drop-shadow(0 30px 26px rgba(10, 10, 12, 0.24)) drop-shadow(0 4px 6px rgba(10, 10, 12, 0.1));
+  }
+  /* Aufmerksamkeit ist ein Nullsummenspiel: die anderen treten zurück (wie bei oldsoulfinds) */
+  .kt-raster:has(.ware:hover) .ware:not(:hover) .w-teil {
+    opacity: 0.42;
+    transition-delay: 0.08s;
+  }
+  .kt-raster:has(.ware:hover) .ware.verkauft:not(:hover) .w-teil {
+    opacity: 0.25;
+  }
+}
+
+/* ---------- Kategorien: vier echte Fotos nebeneinander (Kjells Aufnahmen statt Platzhalter) ---------- */
+.kats {
+  padding: 0;
+  background: var(--kt-grund, #f2f2f2);
+}
+.kats-reihe {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.kats .kat {
+  height: min(74svh, 780px);
+  min-height: 460px;
+}
+.kats .kat::after {
+  background: linear-gradient(rgba(10, 10, 12, 0) 56%, rgba(10, 10, 12, 0.62));
+}
+.kats .kat-schrift .gross {
+  /* „Pullover“ (8 Zeichen, Anybody 150 %) passt in die Kachel */
+  font-size: min(9.2cqw, 3.4rem);
+  font-stretch: 150%;
+}
+@media (max-width: 760px) {
+  .kats-reihe {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .kats-reihe::-webkit-scrollbar {
+    display: none;
+  }
+  .kats .kat {
+    flex: 0 0 78vw;
+    height: 62svh;
+    min-height: 380px;
+    scroll-snap-align: start;
+  }
+}
+
+/* Seit 13.12.2026: Titel so groß wie die anderen Abschnittstitel (Kjell: „zu UNIQUE“) */
+.kt-titel {
+  font-size: clamp(2.2rem, 4.6vw, 4.25rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}

@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <!-- baustein:kopfzeilen -->
+    <title>The Vintage Market – geprüfte Designer-Stücke, jeden Freitag neu</title>
+    <meta name="description" content="Geprüfte Designer-Stücke aus zweiter Hand: Prada, Stone Island, C.P. Company, Louis Vuitton. Jedes Teil gibt es einmal, jeden Freitag um 18 Uhr kommt ein neuer Drop." />
+    <meta property="og:title" content="The Vintage Market" />
+    <meta property="og:description" content="Geprüfte Designer-Stücke aus zweiter Hand. Jedes Teil gibt es einmal, jeden Freitag um 18 Uhr kommt ein neuer Drop." />
+    <meta property="og:image" content="/logo/tvm-teilen.jpg" />
+    <meta property="og:type" content="website" />
+    <link rel="preload" as="image" href="/img/edel/titel-m.webp" media="(max-width: 760px)" fetchpriority="high" />
+    <link rel="preload" as="image" href="/img/edel/titel.webp" media="(min-width: 761px)" fetchpriority="high" />
+    <link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/src/style.css" />
+    <link rel="stylesheet" href="/src/seiten.css" />
+    <link rel="stylesheet" href="/src/auslage.css" />
+    <link rel="stylesheet" href="/src/katalog.css" />
+    <link rel="stylesheet" href="/src/stufen.css" />
+    <link rel="stylesheet" href="/src/edel.css" />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <!-- baustein:zeichen -->
+    <a class="sprung" href="#drop">Zum Drop springen</a>
+
+    <!-- baustein:kopf -->
+
+    <main>
+      <section class="titel" id="titel">
+        <!-- Seit 15.12. clean und luxuriös (Kjell: Startseite „soll nd das logo haben“, Vorbild reviereclub.com):
+             ein ruhiges Foto in Schwarzweiß auf Schwarz, die Schrift unten links. Das 3D-Logo dreht sich jetzt klein im Kopf. -->
+        <figure class="et-bild">
+          <picture>
+            <source media="(max-width: 760px)" srcset="/img/edel/titel-m.webp" width="900" height="1350" />
+            <img src="/img/edel/titel.webp" width="1800" height="2700" alt="Frau in weißer Daunenjacke vor schwarzem Grund" fetchpriority="high" decoding="async" />
+          </picture>
+        </figure>
+        <div class="titel-mitte">
+          <p class="et-kicker">Jeden Freitag, 18 Uhr</p>
+          <h1><span class="sr">The Vintage Market: </span><span class="zeile"><span><span data-dropname>Der neue Drop</span> ist da</span></span></h1>
+          <p class="titel-satz">Noch <b data-rest>alle</b> <span data-restwort>Teile</span>. Jedes gibt es nur einmal.</p>
+          <a class="et-link" href="#drop">Zum Drop</a>
+          <a class="titel-rang" href="#rang" data-rang data-stufe="0" hidden><i class="punkt" aria-hidden="true"></i>Rang: <span data-rangname>Bronze</span></a>
+        </div>
+      </section>
+
+      <!-- Zusagen wie bei reviereclub: eine Zeile unter dem Foto, durch Haarlinien getrennt -->
+      <section class="zusagen" aria-label="Unsere Zusagen">
+        <p>Original oder Geld zurück</p>
+        <p>Versand in 48 Stunden</p>
+        <p>14 Tage Rückgabe</p>
+        <p><span data-naechster>Nächster Drop in</span> <b data-zs-uhr></b></p>
+      </section>
+
+      <!-- Auslage (Umbau 10.12.): der Drop Teil für Teil, bildschirmhoch -->
+      <!-- Seit 15.12. nicht mehr auf der Startseite (clean): Die Auslage ruht, das Raster trägt den Drop -->
+      <section class="vitrine" id="auslage" aria-label="Der Drop, Teil für Teil" hidden>
+        <div class="al-kopf" id="al-kopf"></div>
+        <div class="al-zug" id="al-zug"></div>
+        <div class="al-fuss" aria-hidden="true">
+          <span class="al-zaehler" id="al-nr">01 / 07</span>
+          <span class="al-lauf" id="al-lauf"><i></i></span>
+          <span class="al-tipp"></span>
+        </div>
+      </section>
+
+      <!-- Katalog (Umbau 12.12.): wie noneofus, grauer Grund, vier Spalten, nur Name und Preis -->
+      <section class="katalog" id="drop">
+        <h2 class="kt-titel">Im Laden</h2>
+        <p class="kt-stand" id="drop-stand" aria-live="polite"></p>
+        <p class="hinweisband vorab" id="vorab" hidden></p>
+        <div class="kt-filter">
+          <div class="kt-chips" id="kat-wahl" role="group" aria-label="Kategorie"></div>
+          <div class="kt-zeile">
+            <div class="kt-chips kt-groessen" id="groessen" role="group" aria-label="Größe"></div>
+            <button class="kt-mm" id="mm-auf" aria-expanded="false" aria-controls="meinmass">Mein Maß</button>
+          </div>
+        </div>
+        <form class="pf meinmass" id="meinmass" aria-label="Mein Maß: mit deinem Lieblingsteil vergleichen" hidden></form>
+        <div class="kt-raster" id="raster"></div>
+      </section>
+
+      <section class="kats" id="kategorien" aria-labelledby="kats-titel">
+        <h2 class="et-h2" id="kats-titel">Nach Kategorie</h2>
+        <div class="kats-reihe" id="kats"></div>
+      </section>
+
+      <section class="pruef" id="geprueft">
+        <!-- Seit 15.12.: Foto und Prüf-Bühne überlappen wie die Bildpaare bei reviereclub -->
+        <figure class="pruef-foto">
+          <img src="/img/edel/pruef.webp" srcset="/img/edel/pruef-s.webp 560w, /img/edel/pruef.webp 1000w" sizes="(max-width: 760px) 80vw, 34vw" width="1000" height="1500" alt="Frau in weißer Daunenjacke, ihr Atem steht in der kalten Luft" loading="lazy" decoding="async" />
+        </figure>
+        <div class="pruef-text">
+          <h2>Geprüft, gemessen, original.</h2>
+          <p class="lead">Bevor ein Teil in den Drop kommt, liegt es bei uns auf dem Tisch. Vier Stellen sehen wir uns an jedem Stück an.</p>
+          <ol class="pruef-liste" id="pruef-liste"></ol>
+          <ul class="fakten">
+            <li><svg aria-hidden="true"><use href="#i-haken" /></svg>Original oder Geld zurück</li>
+            <li><svg aria-hidden="true"><use href="#i-haken" /></svg>Versand in 48 Stunden</li>
+            <li><svg aria-hidden="true"><use href="#i-haken" /></svg>14 Tage Rückgabe</li>
+          </ul>
+        </div>
+        <div class="pruef-buehne" id="buehne">
+          <div class="pruef-teil" id="pruef-teil">
+            <img src="/img/k/pirelli.webp" width="704" height="1000" alt="Prada Luna Rossa Pirelli Jacke mit vier markierten Prüfstellen" loading="lazy" />
+            <i class="blick" aria-hidden="true"></i>
+          </div>
+        </div>
+      </section>
+
+      <!-- Rang (Umbau 12.12.): drei Spalten wie die Auslage, weiß, das Wort riesig und blass, davor die Zahl der Käufe in Metall -->
+      <section class="stufen" id="rang" aria-labelledby="st-titel">
+        <div class="st-kopf">
+          <h2 class="st-titel" id="st-titel">Bronze, Silber, Gold</h2>
+          <p class="st-satz">Dein Rang steigt von selbst. Jede Bestellung zählt als ein Kauf, und was du erreichst, gilt in jedem Drop.</p>
+          <p class="st-stand" id="rang-stand" aria-live="polite"></p>
+          <a class="knopf klein rang-konto" id="rang-konto" href="/konto/" hidden>Anmelden, damit dein Rang zählt</a>
+          <div class="rang-entwurf" hidden>
+            <span>Entwurf: Käufe</span>
+            <button id="kauf-minus" aria-label="Ein Kauf weniger">−</button>
+            <b id="kauf-zahl">0</b>
+            <button id="kauf-plus" aria-label="Ein Kauf mehr">+</button>
+            <button id="kauf-null">Zurücksetzen</button>
+          </div>
+        </div>
+        <div class="st-reihe" id="rang-lauf">
+          <article class="st-stufe bronze" data-wort="Bronze" data-s="0">
+            <span class="st-nr">01<i>/</i>03</span>
+            <p class="st-zahl" aria-hidden="true"><b>0</b><span>Käufe</span></p>
+            <div class="st-text">
+              <p class="st-du">Dein Rang</p>
+              <h3>Bronze</h3>
+              <p class="st-ab">Ab dem ersten Besuch</p>
+              <ul class="st-liste">
+                <li>Zugang zu jedem Drop, freitags um 18&nbsp;Uhr</li>
+              </ul>
+            </div>
+            <i class="st-balken" aria-hidden="true"><i></i></i>
+          </article>
+          <article class="st-stufe silber" data-wort="Silber" data-s="1">
+            <span class="st-nr">02<i>/</i>03</span>
+            <p class="st-zahl" aria-hidden="true"><b data-regel="silberAb">2</b><span>Käufe</span></p>
+            <div class="st-text">
+              <p class="st-du">Dein Rang</p>
+              <h3>Silber</h3>
+              <p class="st-ab">Ab <span data-regel="silberAb">2</span> Käufen</p>
+              <ul class="st-liste">
+                <li><span data-regel="rabatt">10</span>&nbsp;% auf alles, in jedem Drop</li>
+              </ul>
+              <p class="st-beispiel"><img id="motiv-bild" src="/img/k/keepall-s.webp" width="520" height="449" alt="" loading="lazy" /><span id="motiv-name">Louis Vuitton Keepall</span><s id="motiv-alt">749 €</s><b id="motiv-neu">674,10 €</b></p>
+            </div>
+            <i class="st-balken" aria-hidden="true"><i></i></i>
+          </article>
+          <article class="st-stufe gold" data-wort="Gold" data-s="2">
+            <span class="st-nr">03<i>/</i>03</span>
+            <p class="st-zahl" aria-hidden="true"><b data-regel="goldAb">5</b><span>Käufe</span></p>
+            <div class="st-text">
+              <p class="st-du">Dein Rang</p>
+              <h3>Gold</h3>
+              <p class="st-ab">Ab <span data-regel="goldAb">5</span> Käufen</p>
+              <ul class="st-liste">
+                <li><span data-regel="frueherStunden">24</span>&nbsp;Stunden früher im Drop als alle anderen</li>
+                <li>1 Reservierung pro Drop</li>
+                <li><span data-regel="rabatt">10</span>&nbsp;% auf alles</li>
+              </ul>
+            </div>
+            <i class="st-balken" aria-hidden="true"><i></i></i>
+          </article>
+        </div>
+      </section>
+
+      <!-- Bildband ohne Worte wie am Ende von reviereclub (Platzhalter-Fotos, Unsplash, alle in Schwarzweiß) -->
+      <section class="bildband" aria-label="Bilder">
+        <figure><img src="/img/edel/lb1.webp" srcset="/img/edel/lb1-s.webp 560w, /img/edel/lb1.webp 1000w" sizes="(max-width: 760px) 62vw, 21vw" width="1000" height="1500" alt="" loading="lazy" decoding="async" /></figure>
+        <figure><img src="/img/edel/lb2.webp" srcset="/img/edel/lb2-s.webp 560w, /img/edel/lb2.webp 1000w" sizes="(max-width: 760px) 62vw, 21vw" width="1000" height="1503" alt="" loading="lazy" decoding="async" /></figure>
+        <figure><img src="/img/edel/lb3.webp" srcset="/img/edel/lb3-s.webp 560w, /img/edel/lb3.webp 1000w" sizes="(max-width: 760px) 62vw, 21vw" width="1000" height="1333" alt="" loading="lazy" decoding="async" /></figure>
+        <figure><img src="/img/edel/lb4.webp" srcset="/img/edel/lb4-s.webp 560w, /img/edel/lb4.webp 1000w" sizes="(max-width: 760px) 62vw, 21vw" width="1000" height="1500" alt="" loading="lazy" decoding="async" /></figure>
+        <figure><img src="/img/edel/lb5.webp" srcset="/img/edel/lb5-s.webp 560w, /img/edel/lb5.webp 1000w" sizes="(max-width: 760px) 62vw, 21vw" width="1000" height="1500" alt="" loading="lazy" decoding="async" /></figure>
+      </section>
+
+      <section class="alarm" id="alarm">
+        <div class="alarm-tafel">
+          <div class="schein satt" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="alarm-text">
+            <h2 id="alarm-h">Der nächste Drop startet in</h2>
+            <div class="uhr" id="uhr" role="timer">
+              <div><b>00</b><span>Tage</span></div>
+              <div><b>00</b><span>Std</span></div>
+              <div><b>00</b><span>Min</span></div>
+              <div><b>00</b><span>Sek</span></div>
+            </div>
+            <p class="alarm-wann" id="alarm-wann"></p>
+            <form class="alarm-form" id="alarm-form" novalidate>
+              <label class="unsichtbar" for="mail">E-Mail-Adresse</label>
+              <input id="mail" type="email" inputmode="email" autocomplete="email" placeholder="deine@mail.de" required />
+              <button class="knopf" type="submit">Erinnere mich</button>
+            </form>
+            <p class="alarm-hinweis" id="alarm-hinweis" aria-live="polite"></p>
+          </div>
+          <figure class="alarm-bild">
+            <img src="/img/k/stone-paar.webp" srcset="/img/k/stone-paar-s.webp 509w, /img/k/stone-paar.webp 978w" sizes="(max-width: 760px) 55vw, 34vw" width="978" height="1000" alt="Zwei Stone-Island-Jacken in Grau und Schwarz am Bügel" loading="lazy" />
+            <figcaption class="klein" id="alarm-vorschau"></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="fragen" id="fragen">
+        <h2>Fragen</h2>
+        <div class="fragen-liste" id="fragen-liste"></div>
+      </section>
+    </main>
+
+    <!-- baustein:fuss -->
+
+    <nav class="unterleiste" id="unterleiste" aria-label="Schnellzugriff">
+      <a href="#drop"><span data-dropname>Drop</span><b><span data-rest>0</span> Teile</b></a>
+      <a href="#rang" data-rang data-stufe="0"><span>Rang</span><b data-rangname>Bronze</b></a>
+      <a href="#alarm"><span data-naechster>Nächster Drop in</span><b id="leiste-uhr"></b></a>
+      <button id="leiste-tasche-auf"><span>Tasche</span><b id="leiste-tasche">Leer</b></button>
+    </nav>
+
+    <!-- baustein:ende -->
+
+  </body>
+</html>

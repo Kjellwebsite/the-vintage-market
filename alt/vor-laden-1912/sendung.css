@@ -1,0 +1,1502 @@
+/* ---------- Fassung „Sendung“, seit 19.12.2026 (nur Startseite) ----------
+   Kjell: „Bin noch nicht happy … umdesigne so viel wie möglich, sei kreativ“. Richtung: .impeccable/surfaces/index-html.md
+   Die Seite ist eine Sendung: Drop, Teile, Prüfschein und Countdown sind Thermo-Versandetiketten, Schwarz auf Weiß,
+   aufgeklebt auf Kjells Betonfotos und auf die Ware. Keine Akzentfarbe: „aktiv“ heißt invertiert.
+   Vorige Fassung: alt/vor-sendung-1912/. Lädt nach edel.css (über edel-start.css). */
+
+:root {
+  --druck: #0b0b0b;
+  --kachel: #efeeeb;
+  --leise: #5e5e5e;
+  --fuge: #d4d4d0;
+  --mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
+  --pad: 18px;
+  --gross: clamp(2.25rem, 4.2vw, 3.75rem);
+  --abstand: clamp(88px, 9vw, 148px);
+}
+
+/* Was der Browser selbst zeichnet, gehört auch zur Sendung */
+html {
+  scrollbar-color: var(--druck) #fff;
+}
+::selection {
+  background: var(--druck);
+  color: #fff;
+}
+input {
+  caret-color: var(--druck);
+}
+main :focus-visible,
+.kopf :focus-visible,
+.fuss :focus-visible {
+  outline: 2px solid var(--druck);
+  outline-offset: 3px;
+}
+
+main h1,
+main h2 {
+  font-family: var(--f);
+  font-stretch: 100%;
+  text-transform: none;
+}
+
+/* Ruht auf der Startseite */
+.kats,
+.zusagen {
+  display: none !important;
+}
+
+/* ---------- Das Etikett ---------- */
+.etikett {
+  position: relative;
+  z-index: 2;
+  background: #fff;
+  color: var(--druck);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.05),
+    0 1px 2px rgba(0, 0, 0, 0.2),
+    0 6px 14px -6px rgba(0, 0, 0, 0.32);
+}
+.et-kopf {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0;
+  padding: 13px var(--pad) 11px;
+  border-bottom: 2px solid var(--druck);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.et-kopf span + span {
+  font-weight: 500;
+  text-align: right;
+}
+.et-felder {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 0.8fr) minmax(0, 1.35fr);
+  margin: 0;
+  border-bottom: 2px solid var(--druck);
+}
+.et-felder > div {
+  min-width: 0;
+  padding: 10px var(--pad) 12px;
+  border-left: 1.5px solid var(--druck);
+}
+.et-felder > div:first-child {
+  border-left: 0;
+}
+.et-felder dt {
+  margin-bottom: 5px;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--leise);
+}
+.et-felder dd {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+.et-felder dd b {
+  font-weight: 800;
+}
+.et-code {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+  padding: 14px var(--pad) 13px;
+}
+.et-code:empty {
+  display: none;
+}
+.et-code .code-striche {
+  display: block;
+  width: 100%;
+  height: 44px;
+  fill: var(--druck);
+}
+.et-code span {
+  font: 500 0.75rem/1 var(--mono);
+  letter-spacing: 0.06em;
+}
+.et-knopf {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 56px;
+  padding: 0 var(--pad);
+  border: 0;
+  border-radius: 0;
+  background: var(--druck);
+  color: #fff;
+  font: 700 1rem/1 var(--f);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.et-knopf svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.et-knopf:hover {
+  background: #2a2a2a;
+}
+.et-knopf:hover svg {
+  transform: translateY(3px);
+}
+
+/* ---------- Kopf ---------- */
+.kopf.fest {
+  box-shadow: inset 0 -2px 0 var(--druck);
+}
+.kopf-nav a,
+.kopf-alarm {
+  font-weight: 600;
+}
+.taschenknopf span {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  background: var(--druck);
+  color: #fff;
+  font-size: 0.6875rem;
+  font-weight: 700;
+}
+@media (min-width: 901px) {
+  body:has(.sd-titel) .kopf:not(.fest) :is(.kopf-nav a, .kopf-alarm, .kontoknopf, .taschenknopf) {
+    color: #fff;
+    transition: color 0.3s ease;
+  }
+  body:has(.sd-titel) .kopf:not(.fest) .taschenknopf span {
+    background: #fff;
+    color: var(--druck);
+    transition:
+      background 0.3s ease,
+      color 0.3s ease;
+  }
+  /* Zeigt das Foto gerade ein Teil auf heller Fläche, wird der Kopf wieder schwarz */
+  body:has(.sd-foto.zeigt) .kopf:not(.fest) :is(.kopf-nav a, .kopf-alarm, .kontoknopf, .taschenknopf) {
+    color: var(--druck);
+  }
+  body:has(.sd-foto.zeigt) .kopf:not(.fest) .taschenknopf span {
+    background: var(--druck);
+    color: #fff;
+  }
+}
+@media (max-width: 900px) {
+  body:has(.sd-titel) .kopf:not(.fest) {
+    color: #fff;
+  }
+  body:has(.sd-titel) .kopf:not(.fest) .menueknopf i {
+    background: #fff;
+  }
+  body:has(.sd-titel) .kopf:not(.fest) .taschenknopf span {
+    background: #fff;
+    color: var(--druck);
+  }
+}
+
+/* ---------- Titel: Betonfoto randlos, darauf das Drop-Etikett und der Lieferschein ---------- */
+.sd-titel {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: max(100svh, 760px);
+  margin-top: calc(var(--kopf) * -1);
+  background: #79736a;
+}
+.sd-foto {
+  position: relative;
+  grid-area: 1 / 1;
+  overflow: hidden;
+  background: #79736a;
+}
+.sd-foto picture,
+.sd-foto picture img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.sd-foto picture img {
+  object-fit: cover;
+  object-position: 50% 62%;
+}
+/* oben ein Schatten, damit die Navigation auf dem Foto lesbar bleibt */
+.sd-foto::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  height: 170px;
+  background: linear-gradient(rgba(12, 11, 10, 0.46), rgba(12, 11, 10, 0));
+  pointer-events: none;
+}
+/* Mit der Maus über dem Lieferschein: das Teil der Zeile groß auf heller Fläche */
+.sd-vorschau {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--kopf) + 24px) 0 32px;
+  background: var(--kachel);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+.sd-foto.zeigt .sd-vorschau {
+  opacity: 1;
+}
+.sd-vorschau img {
+  display: block;
+  max-width: 46%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 22px 22px rgba(0, 0, 0, 0.16)) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.08));
+}
+.sd-etikett {
+  position: absolute;
+  left: clamp(24px, 3vw, 48px);
+  bottom: clamp(24px, 3vw, 44px);
+  width: min(440px, 34vw);
+}
+.sd-nr {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: end;
+  column-gap: 14px;
+  margin: 0;
+  padding: 14px var(--pad) 12px;
+  font-family: var(--f);
+  font-weight: 800;
+  text-transform: none;
+}
+.sd-nr-wort {
+  grid-column: 1 / -1;
+  margin-bottom: 4px;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.sd-nr b {
+  font-size: clamp(6.5rem, 8.6vw, 8.75rem);
+  font-weight: 800;
+  line-height: 0.76;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.sd-nr b:empty {
+  min-width: 1ch;
+  min-height: 0.76em;
+}
+.sd-nr-da {
+  padding-bottom: 0.12em;
+  font-size: clamp(1.25rem, 1.6vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1;
+}
+.sd-etikett .et-felder {
+  border-top: 2px solid var(--druck);
+}
+
+/* Der Lieferschein: zweites Etikett, rechts unten auf dem Foto */
+.sd-inhalt {
+  grid-area: 1 / 1;
+  align-self: end;
+  justify-self: end;
+  display: flex;
+  flex-direction: column;
+  width: min(560px, 42vw);
+  min-width: 0;
+  margin: 0 clamp(24px, 3vw, 48px) clamp(24px, 3vw, 44px) 0;
+}
+.sd-inhalt-h {
+  font-weight: 800;
+}
+[data-inhalt-stand] {
+  white-space: nowrap;
+}
+.sd-liste {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sd-liste:empty {
+  min-height: 378px;
+}
+.sd-liste li + li {
+  border-top: 1px solid var(--fuge);
+}
+/* Am Desktop passen sieben Zeilen auf das Etikett, der Rest steht im Laden darunter */
+@media (min-width: 901px) {
+  .sd-liste li:nth-child(n + 8) {
+    display: none;
+  }
+}
+.sd-liste a {
+  display: grid;
+  grid-template-columns: 2em 44px minmax(0, 1fr) 4.6em 5.6em;
+  align-items: center;
+  gap: 12px;
+  min-height: 54px;
+  padding: 5px var(--pad);
+  color: inherit;
+  text-decoration: none;
+  transition:
+    background 0.12s,
+    color 0.12s;
+}
+.sd-pos {
+  font: 500 0.75rem/1 var(--mono);
+  color: var(--leise);
+}
+.sd-mini {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: var(--kachel);
+}
+.sd-mini img {
+  max-width: 86%;
+  max-height: 86%;
+  object-fit: contain;
+}
+.sd-was {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.sd-was b {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.sd-was span {
+  overflow: hidden;
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  color: var(--leise);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.sd-gr {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.sd-preis {
+  text-align: right;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.sd-liste a:hover,
+.sd-liste a:focus-visible {
+  background: var(--druck);
+  color: #fff;
+  outline: 0;
+}
+.sd-liste a:hover .sd-pos,
+.sd-liste a:hover .sd-was span,
+.sd-liste a:focus-visible .sd-pos,
+.sd-liste a:focus-visible .sd-was span {
+  color: #bdbdbd;
+}
+.sd-liste li.weg .sd-was b,
+.sd-liste li.weg .sd-mini img {
+  opacity: 0.45;
+}
+.sd-liste li.weg .sd-preis {
+  font-weight: 500;
+  color: var(--leise);
+}
+.sd-alle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 0 var(--pad);
+  border-top: 2px solid var(--druck);
+  color: var(--druck);
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    background 0.12s,
+    color 0.12s;
+}
+.sd-alle b {
+  margin-left: auto;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.sd-alle svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.sd-alle:hover svg {
+  transform: translateY(3px);
+}
+.sd-alle:hover {
+  background: var(--druck);
+  color: #fff;
+}
+
+/* ---------- Im Laden ---------- */
+.katalog {
+  padding: var(--abstand) var(--rand);
+  border-top: 2px solid var(--druck);
+}
+.katalog .kt-titel {
+  margin: 0;
+  font-size: var(--gross);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+}
+.katalog .kt-stand {
+  margin-top: 14px;
+  max-width: 60ch;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--leise);
+}
+.katalog .kt-stand a {
+  color: var(--druck);
+  font-weight: 600;
+}
+.katalog .kt-filter {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 24px;
+  margin-top: 32px;
+  padding: 10px 0;
+  border-top: 2px solid var(--druck);
+  border-bottom: 1.5px solid var(--druck);
+}
+.katalog .kt-chips,
+.katalog .kt-zeile {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+.katalog .kt-chips button,
+.katalog .kt-mm {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 0;
+  background: none;
+  color: var(--druck);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background 0.12s,
+    color 0.12s;
+}
+.katalog .kt-groessen button {
+  min-width: 40px;
+  padding: 0 10px;
+  box-shadow: inset 0 0 0 1.5px var(--druck);
+}
+.katalog .kt-groessen button:first-child {
+  box-shadow: none;
+}
+.katalog .kt-chips button:hover,
+.katalog .kt-mm:hover {
+  background: var(--kachel);
+  color: var(--druck);
+}
+.katalog .kt-chips button[aria-pressed='true'],
+.katalog .kt-chips button[aria-pressed='true']:hover,
+.katalog .kt-mm[aria-expanded='true'] {
+  background: var(--druck);
+  color: #fff;
+  text-decoration: none;
+}
+.katalog .kt-mm {
+  margin-left: 12px;
+  box-shadow: inset 0 0 0 2px var(--druck);
+}
+.katalog .kt-raster {
+  gap: clamp(44px, 4.4vw, 64px) clamp(12px, 1.2vw, 18px);
+  margin-top: clamp(28px, 3vw, 44px);
+}
+
+/* Jedes Teil trägt sein Etikett */
+.katalog .ware {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  align-items: start;
+  text-align: left;
+}
+.katalog .w-bild {
+  background: var(--kachel);
+  perspective: none;
+}
+.katalog .w-teil img {
+  filter: drop-shadow(0 14px 14px rgba(0, 0, 0, 0.13)) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.07));
+}
+.katalog .w-etikett {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  margin: -24px 10px 0;
+  background: #fff;
+  color: var(--druck);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.05),
+    0 1px 2px rgba(0, 0, 0, 0.16),
+    0 5px 12px -6px rgba(0, 0, 0, 0.26);
+  transition:
+    background 0.12s,
+    color 0.12s;
+}
+.katalog .w-etikett > .w-name,
+.katalog .w-etikett > .w-preis {
+  margin: 0;
+  padding: 11px 12px 10px;
+  color: inherit;
+}
+.katalog .w-etikett > .w-name {
+  display: grid;
+  gap: 2px;
+  max-width: none;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-transform: none;
+  text-decoration: none;
+}
+.katalog .w-name b {
+  font-size: 0.9375rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.katalog .w-name span {
+  color: var(--leise);
+}
+.katalog .w-etikett > .w-preis {
+  font-size: 0.9375rem;
+  font-weight: 800;
+  line-height: 1.3;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.katalog .w-preis [data-preis] {
+  display: block;
+}
+.katalog .w-preis s {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--leise);
+}
+.katalog .w-preis em {
+  display: block;
+  font-style: normal;
+  font-size: 0.6875rem;
+  font-weight: 600;
+}
+.katalog .w-felder {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  margin: 0;
+  border-top: 2px solid var(--druck);
+}
+.katalog .w-felder > div {
+  min-width: 0;
+  padding: 7px 12px 8px;
+  border-left: 1.5px solid var(--druck);
+}
+.katalog .w-felder > div:first-child {
+  border-left: 0;
+}
+.katalog .w-felder dt {
+  margin-bottom: 3px;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--leise);
+}
+.katalog .w-felder dd {
+  margin: 0;
+  overflow: hidden;
+  font: 600 0.75rem/1.2 var(--mono);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.katalog .w-felder > div:first-child dd {
+  font: 800 0.875rem/1.1 var(--f);
+}
+/* Ein Wort statt einer Zahl steht in Archivo, Mono nur für Zentimeter */
+.katalog .w-felder dd.w-wort {
+  font: 600 0.75rem/1.2 var(--f);
+}
+.katalog .w-code {
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px 9px;
+  border-top: 1.5px solid var(--druck);
+}
+.katalog .w-code .code-striche {
+  height: 22px;
+}
+.katalog .w-code span {
+  font-size: 0.625rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+@media (hover: hover) {
+  .katalog .ware:hover .w-etikett {
+    background: var(--druck);
+    color: #fff;
+  }
+  .katalog .ware:hover .w-felder,
+  .katalog .ware:hover .w-felder > div,
+  .katalog .ware:hover .w-code {
+    border-color: #fff;
+  }
+  .katalog .ware:hover .w-name span,
+  .katalog .ware:hover .w-felder dt,
+  .katalog .ware:hover .w-preis s {
+    color: #bdbdbd;
+  }
+  .katalog .ware:hover .w-code .code-striche {
+    fill: #fff;
+  }
+  .katalog .ware:hover .w-teil {
+    transform: translateY(-2%) scale(1.03);
+  }
+  .kt-raster:has(.ware:hover) .ware:not(:hover) .w-teil {
+    opacity: 1;
+  }
+}
+.katalog .w-weg {
+  padding: 10px 14px 9px;
+  font: 800 0.8125rem/1 var(--f);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.katalog .ware .sitz,
+.katalog .ware .halt {
+  margin: 0;
+  padding: 8px 10px 0;
+  font-size: 0.75rem;
+}
+.katalog .ware .halte {
+  justify-self: start;
+  margin: 8px 10px 0;
+  border: 2px solid var(--druck);
+  border-radius: 0;
+  font: 700 0.75rem/1 var(--f);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Ende der Sendung: füllt die letzte Reihe des Rasters */
+.kt-ende {
+  align-self: center;
+  justify-self: start;
+  width: min(100%, 420px);
+}
+.kt-ende[hidden] {
+  display: none;
+}
+.kt-ende-h {
+  margin: 0;
+  padding: 18px var(--pad) 20px;
+  font-size: clamp(1.625rem, 2.2vw, 2.125rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.kt-ende .et-felder {
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+  border-top: 2px solid var(--druck);
+  border-bottom: 0;
+}
+.kt-ende .et-knopf:hover svg {
+  transform: translateX(3px);
+}
+
+/* ---------- Geprüft: der Prüfschein, jede Stelle mit Linie zum Teil ---------- */
+.sd-pruef {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 500px);
+  align-items: center;
+  column-gap: clamp(88px, 9vw, 160px);
+  padding: var(--abstand) var(--rand);
+  border-top: 2px solid var(--druck);
+  background: #fff;
+}
+.sd-pruef-bild {
+  display: grid;
+  place-items: center;
+  min-height: min(92svh, 880px);
+  padding: 7% 10%;
+  background: var(--kachel);
+}
+.sd-pruef-teil {
+  position: relative;
+  width: min(100%, 470px);
+}
+.sd-pruef-teil img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 26px 24px rgba(0, 0, 0, 0.17)) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.08));
+}
+.sd-punkt {
+  position: absolute;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  translate: -50% -50%;
+  background: var(--druck);
+  color: #fff;
+  box-shadow: 0 0 0 3px #fff;
+  font: 700 0.8125rem/1 var(--f);
+  font-style: normal;
+  transition:
+    background 0.12s,
+    color 0.12s,
+    box-shadow 0.12s;
+}
+.sd-punkt.an {
+  background: #fff;
+  color: var(--druck);
+  box-shadow: 0 0 0 2px var(--druck);
+}
+.sd-linien {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.sd-linien path {
+  fill: none;
+  stroke: var(--druck);
+  stroke-width: 1.5;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition:
+    stroke-dashoffset 1.2s cubic-bezier(0.25, 0.7, 0.1, 1),
+    stroke-width 0.12s;
+}
+.sd-pruef.geprueft .sd-linien path {
+  stroke-dashoffset: 0;
+}
+.sd-linien path:nth-child(2) {
+  transition-delay: 0.12s, 0s;
+}
+.sd-linien path:nth-child(3) {
+  transition-delay: 0.24s, 0s;
+}
+.sd-linien path:nth-child(4) {
+  transition-delay: 0.36s, 0s;
+}
+.sd-linien path.an {
+  stroke-width: 3;
+}
+.sd-schein h2 {
+  margin: 0;
+  padding: 22px var(--pad) 10px;
+  font-size: clamp(1.875rem, 2.6vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.sd-schein-satz {
+  margin: 0;
+  padding: 0 var(--pad) 22px;
+  max-width: 46ch;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--leise);
+}
+.sd-schein-liste {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 2px solid var(--druck);
+}
+.sd-schein-liste li {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) 20px;
+  align-items: start;
+  gap: 14px;
+  padding: 14px var(--pad);
+  border-bottom: 1.5px solid var(--druck);
+  transition:
+    background 0.12s,
+    color 0.12s;
+}
+.sd-schein-liste li:focus-visible {
+  outline-offset: -3px;
+}
+.sd-schein-liste i {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  background: var(--druck);
+  color: #fff;
+  font: 700 0.8125rem/1 var(--f);
+  font-style: normal;
+}
+.sd-schein-liste b {
+  display: block;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.sd-schein-liste div span {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--leise);
+}
+.sd-haken {
+  width: 20px;
+  height: 20px;
+  margin-top: 5px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: square;
+}
+.sd-schein-liste li.an {
+  background: var(--druck);
+  color: #fff;
+}
+.sd-schein-liste li.an i {
+  background: #fff;
+  color: var(--druck);
+}
+.sd-schein-liste li.an div span {
+  color: #bdbdbd;
+}
+.sd-schein .et-felder {
+  border-bottom: 0;
+}
+
+/* ---------- Im Detail ---------- */
+.sd-nah {
+  padding: var(--abstand) var(--rand);
+  border-top: 2px solid var(--druck);
+}
+.sd-nah-kopf,
+.sd-fragen-kopf {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
+  align-items: end;
+  gap: 16px 40px;
+  margin-bottom: clamp(28px, 3vw, 44px);
+}
+.sd-nah h2,
+.sd-fragen h2 {
+  margin: 0;
+  font-family: var(--f);
+  font-size: var(--gross);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  text-transform: none;
+}
+.sd-nah-kopf p,
+.sd-fragen-kopf p {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--leise);
+}
+.sd-nah-raster {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(8px, 0.9vw, 14px);
+}
+.sd-nah-raster a {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 1;
+  background: var(--kachel);
+  color: var(--druck);
+  text-decoration: none;
+}
+.sd-nah-raster a:nth-child(1) {
+  grid-column: span 2;
+  grid-row: span 2;
+  aspect-ratio: auto;
+}
+.sd-nah-raster a:nth-child(4) {
+  grid-column: span 2;
+  aspect-ratio: 2 / 1;
+}
+.sd-nah-raster img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+.sd-nah-raster a:hover img {
+  transform: scale(1.035);
+}
+.sd-zettel {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  display: grid;
+  gap: 1px;
+  padding: 9px 12px 9px;
+  background: #fff;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.12), 0 14px 28px -14px rgba(0, 0, 0, 0.5);
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  transition:
+    background 0.12s,
+    color 0.12s;
+}
+.sd-zettel b {
+  font-weight: 700;
+}
+.sd-zettel span {
+  color: var(--leise);
+}
+.sd-nah-raster a:hover .sd-zettel,
+.sd-nah-raster a:focus-visible .sd-zettel {
+  background: var(--druck);
+  color: #fff;
+}
+.sd-nah-raster a:hover .sd-zettel span,
+.sd-nah-raster a:focus-visible .sd-zettel span {
+  color: #bdbdbd;
+}
+
+/* ---------- Drop-Alarm: das Etikett der nächsten Sendung, man wird selbst Empfänger ---------- */
+.sd-alarm {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  min-height: max(100svh, 820px);
+  border-top: 2px solid var(--druck);
+  background: #fff;
+}
+.sd-alarm-foto {
+  position: relative;
+  grid-column: 1;
+  grid-row: 1;
+  align-self: stretch;
+  overflow: hidden;
+  background: #6f6a62;
+}
+.sd-alarm-foto img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 45%;
+}
+.sd-alarm-etikett {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: start;
+  width: min(540px, calc(100% - 2 * var(--rand)));
+  margin: var(--abstand) var(--rand) var(--abstand) clamp(24px, 9vw, 160px);
+}
+.sd-alarm-etikett #alarm-h {
+  margin: 0;
+  padding: 16px var(--pad) 12px;
+  font-family: var(--f);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+.sd-uhr {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 2px solid var(--druck);
+  border-bottom: 1.5px solid var(--druck);
+}
+.sd-uhr > div {
+  display: grid;
+  min-width: 0;
+  padding: 14px var(--pad) 12px;
+  border-left: 1.5px solid var(--druck);
+}
+.sd-uhr > div:first-child {
+  border-left: 0;
+}
+.sd-uhr b {
+  display: flex;
+  overflow: hidden;
+  font-size: clamp(2.75rem, 4.2vw, 4.25rem);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.sd-uhr .ziffer {
+  display: inline-block;
+}
+.sd-uhr .ziffer.rollt {
+  animation: sd-feed 0.32s steps(5) both;
+}
+@keyframes sd-feed {
+  from {
+    transform: translateY(-70%);
+    opacity: 0;
+  }
+}
+.sd-uhr > div > span {
+  margin-top: 8px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--leise);
+}
+.sd-wann {
+  margin: 0;
+  padding: 12px var(--pad);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.sd-empf {
+  margin: 0;
+  padding: 12px var(--pad) 16px;
+  border-top: 1.5px solid var(--druck);
+}
+.sd-empf label {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--leise);
+}
+.sd-empf div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  border: 2px solid var(--druck);
+}
+.sd-empf div:focus-within {
+  outline: 2px solid var(--druck);
+  outline-offset: 3px;
+}
+.sd-empf input {
+  min-width: 0;
+  min-height: 52px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 0;
+  background: #fff;
+  color: var(--druck);
+  font: 600 1rem/1 var(--f);
+  outline: 0;
+}
+.sd-empf input::placeholder {
+  color: #737373;
+}
+.sd-empf .et-knopf {
+  min-height: 52px;
+  font-size: 0.9375rem;
+}
+.sd-alarm-etikett #alarm-hinweis {
+  margin: 0;
+  padding: 0 var(--pad) 16px;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--leise);
+}
+.sd-alarm-etikett #alarm-hinweis.fehler,
+.sd-alarm-etikett #alarm-hinweis.ok {
+  color: var(--druck);
+  font-weight: 600;
+}
+.sd-alarm-etikett .et-code {
+  border-top: 2px solid var(--druck);
+}
+.sd-vorschau-satz {
+  margin: 0;
+  padding: 12px var(--pad);
+  border-top: 1.5px solid var(--druck);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* ---------- Fragen ---------- */
+.sd-fragen {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  align-items: start;
+  gap: 24px clamp(40px, 6vw, 96px);
+  padding: var(--abstand) var(--rand);
+  border-top: 2px solid var(--druck);
+}
+.sd-fragen-kopf {
+  display: grid;
+  grid-template-columns: 1fr;
+  margin: 0;
+}
+.sd-fragen-kopf p {
+  max-width: 30ch;
+}
+.sd-fragen .fragen-liste {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  border-top: 2px solid var(--druck);
+}
+.sd-fragen .frage {
+  border-bottom: 1.5px solid var(--druck);
+  border-radius: 0;
+  background: none;
+}
+.sd-fragen .frage button {
+  min-height: 64px;
+  padding: 18px 12px;
+  color: var(--druck);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  transition:
+    background 0.12s,
+    color 0.12s;
+}
+.sd-fragen .frage button:hover {
+  background: var(--druck);
+  color: #fff;
+}
+.sd-fragen .frage button svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+.sd-fragen .frage-antwort p {
+  max-width: 62ch;
+  padding: 0 12px 22px;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--leise);
+}
+
+/* ---------- Fuß ---------- */
+.fuss {
+  border-top: 2px solid var(--druck);
+}
+.fuss-links a {
+  font-weight: 500;
+}
+.fuss-links a:hover {
+  color: var(--druck);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+/* ---------- Mittlere Breiten und Handy ---------- */
+@media (max-width: 1180px) {
+  .sd-liste a {
+    grid-template-columns: 44px minmax(0, 1fr) 4.4em 5.4em;
+  }
+  .sd-pos {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  :root {
+    --pad: 14px;
+    --abstand: 72px;
+  }
+  .sd-titel {
+    display: flow-root;
+    min-height: 0;
+    padding-bottom: 14px;
+  }
+  .sd-foto {
+    position: static;
+    overflow: visible;
+    background: none;
+  }
+  .sd-foto picture {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+  .sd-foto picture img {
+    object-position: 50% 30%;
+  }
+  .sd-foto::before {
+    height: 140px;
+  }
+  .sd-etikett {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    width: auto;
+    margin: max(38svh, 300px) 14px 0;
+  }
+  .sd-vorschau {
+    display: none;
+  }
+  .sd-inhalt {
+    position: relative;
+    z-index: 2;
+    width: auto;
+    margin: 14px;
+  }
+  .sd-liste a {
+    grid-template-columns: 48px minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    column-gap: 14px;
+    row-gap: 2px;
+    padding: 8px var(--pad);
+  }
+  .sd-mini {
+    grid-row: 1 / 3;
+    width: 48px;
+    height: 48px;
+  }
+  .sd-liste:empty {
+    min-height: 640px;
+  }
+  .sd-was {
+    grid-row: 1 / 3;
+  }
+  .sd-preis {
+    align-self: end;
+  }
+  .sd-gr {
+    grid-column: 3;
+    grid-row: 2;
+    align-self: start;
+    text-align: right;
+    font-weight: 500;
+    color: var(--leise);
+  }
+  .sd-liste a:hover .sd-gr {
+    color: #bdbdbd;
+  }
+
+  .sd-pruef {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0;
+    padding-inline: 0;
+    padding-bottom: 0;
+  }
+  .sd-pruef-bild {
+    min-height: 0;
+    padding: 48px 14%;
+  }
+  .sd-schein {
+    margin: -40px 14px 0;
+  }
+  .sd-linien {
+    display: none;
+  }
+
+  .sd-nah-kopf {
+    grid-template-columns: 1fr;
+  }
+  .sd-nah-raster {
+    display: flex;
+    overflow-x: auto;
+    gap: 8px;
+    margin-inline: calc(var(--rand) * -1);
+    padding-inline: var(--rand);
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--rand);
+    scrollbar-width: none;
+  }
+  .sd-nah-raster::-webkit-scrollbar {
+    display: none;
+  }
+  .sd-nah-raster a,
+  .sd-nah-raster a:nth-child(1),
+  .sd-nah-raster a:nth-child(4) {
+    flex: 0 0 80vw;
+    aspect-ratio: 1;
+    scroll-snap-align: start;
+  }
+
+  .sd-alarm {
+    min-height: 0;
+  }
+  .sd-alarm-foto {
+    grid-row: 1;
+  }
+  .sd-alarm-etikett {
+    justify-self: stretch;
+    width: auto;
+    margin: max(34svh, 260px) 14px 14px;
+  }
+
+  .sd-fragen {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sd-fragen .frage button {
+    padding-inline: 0;
+  }
+  .sd-fragen .frage button:hover {
+    padding-inline: 10px;
+  }
+  .sd-fragen .frage-antwort p {
+    padding-inline: 0;
+  }
+}
+@media (max-width: 760px) {
+  .katalog {
+    padding: 64px 0;
+  }
+  .katalog > :not(.kt-raster) {
+    padding-inline: var(--rand);
+  }
+  .katalog .kt-filter {
+    display: grid;
+    margin-inline: var(--rand);
+    padding-inline: 0;
+    gap: 8px;
+  }
+  .katalog .kt-chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .katalog .kt-zeile {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .katalog .kt-groessen {
+    flex: 1 1 100%;
+  }
+  .katalog .kt-chips button,
+  .katalog .kt-mm {
+    flex: none;
+  }
+  .katalog .kt-mm {
+    margin-left: 0;
+  }
+  .katalog .kt-raster {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 36px 2px;
+  }
+  .katalog .w-etikett {
+    margin: -18px 6px 0;
+  }
+  .katalog .w-etikett > .w-name {
+    padding: 9px 4px 8px 9px;
+  }
+  .katalog .w-etikett > .w-preis {
+    padding: 9px 9px 8px 4px;
+  }
+  .katalog .w-name b,
+  .katalog .w-etikett > .w-preis {
+    font-size: 0.8125rem;
+  }
+  .katalog .w-name span {
+    font-size: 0.75rem;
+  }
+  .katalog .w-felder > div {
+    padding: 6px 7px 7px 9px;
+  }
+  .katalog .w-felder .w-stueck {
+    display: none;
+  }
+  .katalog .w-felder dd {
+    font-size: 0.6875rem;
+  }
+  .katalog .w-felder > div:first-child dd {
+    font-size: 0.8125rem;
+  }
+  .katalog .w-code {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+    padding: 7px 9px 8px;
+  }
+  .katalog .w-code .code-striche {
+    height: 18px;
+  }
+  .kt-ende {
+    width: 100%;
+  }
+  .kt-ende-h {
+    padding: 14px 10px 16px;
+    font-size: 1.25rem;
+  }
+  .kt-ende .et-kopf {
+    padding-inline: 10px;
+    font-size: 0.75rem;
+  }
+  .kt-ende .et-felder {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .kt-ende .et-felder > div {
+    padding-inline: 10px;
+    border-left: 0;
+  }
+  .kt-ende .et-felder > div + div {
+    border-top: 1.5px solid var(--druck);
+  }
+  .kt-ende .et-knopf {
+    min-height: 48px;
+    padding-inline: 10px;
+    font-size: 0.875rem;
+  }
+  .sd-nr b {
+    font-size: 7rem;
+  }
+  .et-felder dd {
+    font-size: 0.875rem;
+  }
+  .sd-uhr b {
+    font-size: 2.5rem;
+  }
+  .sd-uhr > div {
+    padding-inline: 10px;
+  }
+  .sd-empf div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

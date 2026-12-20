@@ -1,0 +1,5 @@
+/* Startseite: edel.css noch einmal nach katalog.css und auslage.css (seit 18.12.2026).
+   Im Bau legt Vite alles, was mehrere Seiten teilen (style, seiten, edel), in einen gemeinsamen Block, der VOR den
+   Blättern nur der Startseite (auslage, katalog) lädt. Dann gewinnen alte Katalog-Regeln gegen edel.css, z. B. die feste
+   Kachelhöhe der Kategorien, und die Seite steht am Desktop 141 px über. Die Kopie hier stellt die Reihenfolge wie im Dev-Server her. */
+@import './edel.css';

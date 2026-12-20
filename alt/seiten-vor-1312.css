@@ -1,0 +1,2523 @@
+/* The Vintage Market: Ergänzungen für alle Ladenseiten und die Unterseiten Teil, Kasse, Danke, Konto.
+   Gleiche Welt wie die Startseite: Rahmen hart (Schwarz auf Weiß, breite Versalien, knappe Rundung), Ware weich. */
+
+:root {
+  --fehler: #8f3a47; /* dunkles Rose aus dem Akzent, 7:1 auf Weiß */
+  --linie: #dadada; /* neutral, eine Trennlinie für alle Seiten und die Tasche */
+}
+
+/* Das Attribut hidden gilt immer, auch wenn eine Klasse display setzt */
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- Gemeinsam: Konto im Kopf, Meldung, Kacheln als Links ---------- */
+.kontoknopf {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 0 -12px;
+}
+.kontoknopf.an::after {
+  content: '';
+  position: absolute;
+  right: 9px;
+  top: 10px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--rose);
+}
+.kontoknopf:hover svg {
+  transform: translateY(-1px);
+}
+.kontoknopf svg {
+  transition: transform 0.3s var(--weich);
+}
+a.kachel {
+  color: inherit;
+}
+a.name {
+  display: block;
+}
+a.name:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--rose);
+  text-underline-offset: 3px;
+}
+.stueck.vergeben .teil img {
+  opacity: 0.5;
+}
+.ohnebild {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 14px;
+  background: var(--flaeche);
+  color: var(--grau);
+  font-family: var(--anzeige);
+  font-stretch: 125%;
+  font-weight: 800;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-align: center;
+}
+.rang-konto {
+  margin-top: 18px;
+}
+.rang-konto[hidden] {
+  display: none;
+}
+.meldung {
+  position: fixed;
+  z-index: 120;
+  left: 50%;
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  translate: -50% 24px;
+  width: max-content;
+  max-width: min(92vw, 520px);
+  padding: 14px 20px;
+  border-radius: var(--rk);
+  background: var(--tinte);
+  color: #fff;
+  font-weight: 600;
+  box-shadow: var(--schatten-2);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.3s,
+    translate 0.45s var(--weich);
+}
+.meldung.da {
+  opacity: 1;
+  translate: -50% 0;
+}
+.meldung.fehler {
+  background: #fff;
+  color: var(--tinte);
+  box-shadow:
+    inset 0 0 0 2px var(--tinte),
+    var(--schatten-2);
+}
+::selection {
+  background: var(--cream);
+  color: var(--tinte);
+}
+/* Fuß: das Etikett groß über die ganze Breite, schwarz auf Weiß (seit 12.12.; vorher das 3D-Schild auf dunkler Fläche) */
+.fuss-logo {
+  position: relative;
+  grid-column: 1 / -1;
+  display: block;
+  margin-top: clamp(28px, 5vw, 72px);
+  padding: 0 0 0 clamp(24px, 6vw, 96px);
+  color: var(--tinte);
+}
+.fuss-logo .etikett {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.fuss-logo .et-faden {
+  stroke-width: 0.9;
+}
+
+/* ---------- Unterseiten: Grundgerüst ---------- */
+.unterseite .kopf,
+.unterseite .kopf:not(.fest) {
+  background: #fff;
+  color: var(--tinte);
+  box-shadow: 0 1px 0 rgba(10, 10, 12, 0.07);
+}
+.unterseite .kopf:not(.fest) .menueknopf i {
+  background: var(--tinte);
+}
+.seite {
+  max-width: var(--breite);
+  min-height: 72svh;
+  margin: 0 auto;
+  padding: clamp(22px, 3.4vw, 44px) var(--rand) clamp(72px, 9vw, 130px);
+}
+.seite.schmal {
+  max-width: 980px;
+}
+.seite h1 {
+  font-size: clamp(1.75rem, 3.4vw, 2.9rem);
+  text-wrap: balance;
+}
+.seite h2 {
+  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+}
+.pfad {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: clamp(16px, 2.4vw, 30px);
+  color: var(--grau);
+}
+.pfad a:hover {
+  color: var(--tinte);
+}
+.text {
+  max-width: 38em;
+  color: var(--grau);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+.text b {
+  color: var(--tinte);
+}
+.link {
+  color: var(--tinte);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--rose);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.link:hover {
+  text-decoration-color: var(--tinte);
+}
+.leer-seite {
+  display: grid;
+  justify-items: start;
+  gap: 18px;
+  padding: clamp(32px, 8vw, 110px) 0;
+}
+.wartet {
+  color: var(--grau);
+}
+.flaeche {
+  border-radius: var(--rg);
+  background: var(--flaeche);
+  padding: clamp(20px, 2.6vw, 34px);
+}
+.nachtflaeche {
+  border-radius: var(--rg);
+  background: var(--nacht);
+  color: #fff;
+  padding: clamp(22px, 3vw, 44px);
+}
+.hinweisband {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: var(--rk);
+  background-color: var(--cream);
+  background-image: var(--verlauf);
+  color: var(--auf);
+  font-weight: 600;
+}
+.hinweisband[hidden] {
+  display: none;
+}
+.hinweisband.vorab {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-top: clamp(12px, 1.6vw, 20px);
+  margin-bottom: clamp(14px, 2vw, 24px);
+  font-weight: 500;
+}
+.hinweisband.vorab b {
+  font-weight: 800;
+}
+.mm-knopf {
+  min-height: 40px;
+  margin-left: 6px;
+}
+
+/* Felder */
+.feld {
+  display: grid;
+  gap: 7px;
+}
+.feld label {
+  color: var(--tinte);
+}
+.feld input,
+.feld select {
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--rk);
+  background: #fff;
+  box-shadow: inset 0 0 0 1.5px #bababa;
+  color: var(--tinte);
+  font: inherit;
+  font-size: 1rem;
+  transition: box-shadow 0.2s;
+}
+.feld select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%230a0a0c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 20px;
+}
+.feld input::placeholder {
+  color: #6c6c74;
+}
+.feld input:hover,
+.feld select:hover {
+  box-shadow: inset 0 0 0 1.5px var(--tinte);
+}
+.feld input:focus-visible,
+.feld select:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2.5px var(--tinte);
+}
+/* Gesperrt (angemeldete Adresse): getönt, der Rahmen bleibt */
+.feld input[readonly] {
+  background: var(--flaeche);
+  box-shadow: inset 0 0 0 1.5px #bababa;
+  color: var(--grau);
+}
+.fehlertext {
+  color: var(--fehler);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.falsch input,
+.falsch select {
+  box-shadow: inset 0 0 0 2.5px var(--fehler);
+}
+/* Etikett im Feld: steht wie ein Platzhalter da und rutscht klein nach oben, sobald etwas drinsteht */
+.feld.im {
+  position: relative;
+  display: block;
+}
+.feld.im input,
+.feld.im select {
+  padding-top: 17px;
+}
+.feld.im label {
+  position: absolute;
+  left: 14px;
+  top: 0;
+  display: flex;
+  align-items: center;
+  height: 48px;
+  color: var(--grau);
+  font-size: 1rem;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+  transform-origin: 0 0;
+  transition: transform 0.16s var(--weich);
+}
+.feld.im input:focus + label,
+.feld.im input:not(:placeholder-shown) + label,
+.feld.im input:-webkit-autofill + label,
+.feld.im select + label {
+  transform: translateY(-5px) scale(0.75);
+  font-weight: 600;
+}
+.felder {
+  display: grid;
+  gap: 12px;
+}
+/* Eine Zeile Felder; der Fehlertext steht unter der ganzen Zeile, kein Nachbarfeld verrutscht */
+.zeile {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px 12px;
+}
+.zeile.zwei {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.zeile.drei {
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.5fr) minmax(0, 1.3fr);
+}
+.zeile > .fehlertext {
+  grid-column: 1 / -1;
+}
+.knopf.laedt {
+  pointer-events: none;
+  opacity: 0.6;
+}
+.zeilenknopf {
+  min-height: 44px;
+  color: var(--tinte);
+  text-align: start; /* bricht er um, steht er bündig wie der Text daneben */
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--rose);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.zeilenknopf:hover {
+  text-decoration-color: var(--tinte);
+}
+
+/* Anmelden per Code */
+.anmelden {
+  display: grid;
+  gap: 14px;
+  max-width: 440px;
+}
+.anmelden .reihe {
+  display: flex;
+  gap: 10px;
+  align-items: end;
+}
+.anmelden .reihe .feld {
+  flex: 1;
+}
+.anmelden .code input {
+  font-weight: 800;
+  letter-spacing: 0.3em;
+}
+.anmelden .reihe {
+  align-items: start;
+}
+.anmelden .reihe .knopf {
+  height: 48px;
+}
+.anmelden .status {
+  min-height: 1.4em;
+  color: var(--grau);
+  font-size: 0.9375rem;
+}
+.anmelden .status.fehler {
+  color: var(--fehler);
+  font-weight: 600;
+}
+.anmelden .entwurf {
+  padding: 10px 14px;
+  border-radius: var(--rk);
+  background-color: var(--cream);
+  background-image: var(--verlauf);
+  color: var(--auf);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+/* ---------- Teil ---------- */
+/* Links die Fotos randlos über die halbe Fensterbreite, das erste füllt die erste Bildschirmhöhe.
+   Rechts schmal alles zum Kauf; die Spalte bleibt stehen, während die Fotos laufen. */
+.seite.teilseite {
+  max-width: none;
+  padding: 0 0 clamp(72px, 9vw, 130px);
+}
+.t-ansicht {
+  display: grid;
+  grid-template-columns: 50vw minmax(0, 1fr);
+  align-items: start;
+}
+.t-streifen {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px;
+}
+.t-streifen figure {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  background: var(--flaeche);
+}
+.t-haupt {
+  grid-column: 1 / -1;
+  display: grid;
+  /* feste Spuren: sonst rechnet ein breites Teil seine 84 % gegen die eigene Breite und ragt rechts hinaus,
+     und ein hohes Teil nimmt seine eigene Bildhöhe statt 82 % der Fläche und ragt unten hinaus */
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  place-items: center;
+  height: calc(100svh - 92px);
+  min-height: 460px;
+  max-height: 980px;
+}
+.t-haupt .teil {
+  width: auto;
+  height: 82%;
+  max-width: 84%;
+}
+.t-haupt .teil img {
+  filter: drop-shadow(0 30px 28px rgba(10, 10, 12, 0.18));
+}
+/* Ein Teil am Bügel wirft keinen Schatten auf den Boden */
+.t-haupt .teil::after {
+  display: none;
+}
+.t-haupt .marker {
+  position: absolute;
+  left: var(--rand);
+  top: 22px;
+}
+/* Auf der getönten Fotofläche ist die Marke weiß, wie die Unterschriften der Fotos */
+.t-haupt .marker:not(.farbe) {
+  background: #fff;
+}
+/* Länge: eigene Messlinie links neben dem Teil, Etikett am unteren Ende */
+.mv {
+  position: absolute;
+  left: -22px;
+  top: 2%;
+  bottom: 2%;
+  width: 2px;
+  background: var(--tinte);
+  transform-origin: 50% 0;
+  scale: 1 0;
+  transition: scale 0.7s var(--weich);
+}
+.mass.an .mv {
+  scale: 1 1;
+}
+.mv::before,
+.mv::after {
+  content: '';
+  position: absolute;
+  left: -6px;
+  width: 14px;
+  height: 2px;
+  background: var(--tinte);
+}
+.mv::before {
+  top: 0;
+}
+.mv::after {
+  bottom: 0;
+}
+.mv b {
+  position: absolute;
+  left: 10px;
+  top: 6px;
+  padding: 5px 9px;
+  border-radius: 6px;
+  background-color: var(--rose);
+  background-image: var(--verlauf);
+  color: var(--auf);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.t-haupt .massknopf {
+  box-shadow: inset 0 0 0 1px rgba(10, 10, 12, 0.14); /* aus: weiß mit Haarlinie, auch auf hellem Foto sichtbar */
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  height: 44px;
+  padding: 0 16px;
+  border-radius: var(--rk);
+  background: #fff;
+  color: var(--tinte);
+  font-weight: 800;
+  font-size: 0.75rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.t-haupt .massknopf[aria-pressed='true'] {
+  box-shadow: none;
+  background: var(--tinte);
+  color: #fff;
+}
+.t-haupt.verkauft .teil img {
+  opacity: 0.35;
+  filter: grayscale(1);
+}
+.t-foto {
+  aspect-ratio: 1;
+}
+/* Bei drei weiteren Fotos steht das unbearbeitete breit, die Nahaufnahmen darunter nebeneinander */
+.t-foto:nth-child(2):nth-last-child(3) {
+  grid-column: 1 / -1;
+  aspect-ratio: 5 / 4;
+}
+.t-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.t-foto figcaption {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  max-width: calc(100% - 24px);
+  padding: 6px 9px;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--tinte);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.t-daumen {
+  display: none;
+}
+.t-daten {
+  position: sticky;
+  top: 82px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* eine breite Tabelle schiebt die Seite nicht seitlich auf */
+  gap: 16px;
+  width: min(100%, 480px + clamp(24px, 4.4vw, 72px) + var(--rand));
+  padding: clamp(22px, 2.8vw, 40px) var(--rand) 0 clamp(24px, 4.4vw, 72px);
+}
+.t-daten .pfad {
+  margin-bottom: 0;
+}
+.t-daten h1 {
+  display: grid;
+  gap: 6px;
+  font-size: 1.125rem;
+  line-height: 1.1;
+}
+.t-daten h1 .t-name {
+  font-family: var(--f);
+  font-stretch: 100%;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--grau);
+}
+.t-preis {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 12px;
+  font-size: 1rem;
+  font-weight: 800;
+}
+.t-preis s {
+  color: var(--grau);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+.t-preis em {
+  padding: 5px 9px;
+  border-radius: 6px;
+  background-color: var(--cream);
+  background-image: var(--verlauf);
+  color: var(--auf);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.t-rang {
+  color: var(--grau);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+.t-rang:empty {
+  display: none;
+}
+.t-rang b {
+  color: var(--tinte);
+}
+.t-eins {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+.t-eins i {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--tinte);
+}
+.t-kauf {
+  display: grid;
+  gap: 8px;
+}
+.t-kauf .knopf {
+  height: 50px;
+}
+.t-kauf .knopf.rahmen {
+  background: #fff;
+  color: var(--tinte);
+  box-shadow: inset 0 0 0 2px var(--tinte);
+}
+.t-kauf .knopf.rahmen:hover {
+  background: var(--flaeche);
+}
+.t-kauf .knopf.rahmen[aria-pressed='true'] {
+  background: var(--flaeche);
+  box-shadow: inset 0 0 0 2px var(--tinte);
+}
+/* Der Weg zum Kunden steht als Plan da: drei Punkte, eine Linie */
+.t-weg {
+  padding-top: 2px;
+}
+.t-weg li {
+  min-width: 0;
+  padding-right: 10px;
+}
+.t-weg b {
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.t-lage {
+  min-height: 1.4em;
+  color: var(--grau);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+.t-zusage {
+  display: grid;
+  gap: 7px;
+  padding: 14px 0;
+  border-block: 1px solid var(--linie);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+.t-zusage li {
+  display: flex;
+  gap: 10px;
+  color: var(--grau);
+}
+.t-zusage b {
+  color: var(--tinte);
+}
+.t-zusage svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  color: var(--tinte);
+}
+.t-masse {
+  display: grid;
+  gap: 12px;
+}
+.t-masse h2,
+.t-klappen summary {
+  font-family: var(--f);
+  font-stretch: 100%;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.t-masse dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  margin: 0;
+  border-radius: var(--rk);
+  background: var(--linie);
+  overflow: hidden;
+}
+.t-masse dl div {
+  display: grid;
+  gap: 2px;
+  padding: 10px 12px;
+  background: var(--flaeche);
+}
+.t-masse dl div:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+.t-masse dt {
+  color: var(--grau);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.t-masse dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  margin: 0;
+}
+.t-masse dd b {
+  font-size: 1rem;
+  font-weight: 800;
+}
+.t-masse dd span {
+  color: var(--grau);
+  font-size: 0.75rem;
+}
+.t-ohne {
+  padding: 14px 16px;
+  border-radius: var(--rk);
+  background: var(--flaeche);
+  color: var(--grau);
+  font-size: 0.875rem;
+}
+/* ---------- Passform: Formular mit Zeichnung, Vergleich je Maß, deine Linien im Foto ---------- */
+.t-masse-kopf {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 26px;
+}
+.t-masse-kopf .sitz {
+  margin: 0;
+  text-wrap: balance;
+  text-align: right;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.sitz[hidden] {
+  display: none;
+}
+.pf {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 18px 28px;
+  align-items: start;
+  padding: 22px 24px;
+  border-radius: var(--rg);
+  background: var(--flaeche);
+}
+.pf[hidden] {
+  display: none;
+}
+.pf-bild {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.pf-jacke {
+  fill: #fff;
+  stroke: var(--tinte);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+.pf-naht {
+  fill: none;
+  stroke: #bababa;
+  stroke-width: 1;
+}
+.pf-linie path {
+  fill: none;
+  stroke: var(--tinte);
+  stroke-width: 2;
+}
+.pf-linie circle {
+  fill: var(--tinte);
+}
+.pf-linie text {
+  fill: #fff;
+  font-family: var(--f);
+  font-size: 13px;
+  font-weight: 800;
+  text-anchor: middle;
+}
+.pf-satz {
+  max-width: 44em;
+  color: var(--grau);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.pf-felder {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 190px));
+  gap: 14px 10px;
+  margin-top: 16px;
+}
+/* Nummer wie in der Skizze, fest im Feld: Sie schrumpft nicht mit dem Etikett, wenn es nach oben rutscht */
+.feld.im.pf-feld input {
+  padding-left: 40px;
+}
+.feld.im.pf-feld label {
+  left: 40px;
+}
+.pf-feld .pf-nr {
+  position: absolute;
+  left: 14px;
+  top: 15px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+  border-radius: 50%;
+  background: var(--tinte);
+  color: #fff;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 800;
+}
+.pf-feld input {
+  -moz-appearance: textfield;
+}
+.pf-feld input::-webkit-inner-spin-button,
+.pf-feld input::-webkit-outer-spin-button {
+  margin: 0;
+  -webkit-appearance: none;
+}
+.pf-wie {
+  display: block;
+  margin-top: 5px;
+  color: var(--grau);
+  font-size: 0.75rem;
+}
+.pf-fehler {
+  margin-top: 12px;
+}
+.pf-fehler[hidden] {
+  display: none;
+}
+.pf-knoepfe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+  margin-top: 18px;
+}
+/* In der schmalen Kaufspalte: Zeichnung klein neben dem Satz, Felder darunter zu zweit */
+.t-masse .pf {
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 14px 18px;
+  padding: 18px;
+}
+.t-masse .pf-rechts {
+  display: contents;
+}
+.t-masse .pf-satz {
+  align-self: center;
+}
+.t-masse .pf-felder,
+.t-masse .pf-fehler,
+.t-masse .pf-knoepfe {
+  grid-column: 1 / -1;
+  margin-top: 0;
+}
+.t-masse .pf-felder {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+#pf-auf {
+  justify-self: start;
+}
+/* Vergleich je Maß: dieses Teil, deins, Unterschied mit Skala (die getönte Mitte ist „wie deins“, ±2 cm) */
+.pf-tab {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: var(--rk);
+  background: var(--flaeche);
+  overflow: hidden;
+  font-size: 0.875rem;
+}
+.pf-tab th,
+.pf-tab td {
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: middle;
+}
+.pf-tab thead th {
+  padding-bottom: 2px;
+  color: var(--grau);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.pf-tab tbody tr > * {
+  box-shadow: inset 0 1px 0 #fff;
+}
+.pf-tab tbody th {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.pf-tab tbody th span {
+  display: block;
+  margin-top: 3px;
+  color: var(--grau);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.pf-tab td b {
+  font-size: 1rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.pf-tab.mit tbody th span {
+  max-width: 13em;
+}
+.pf-leer {
+  color: var(--grau);
+}
+/* Die Skala zeichnet die Legende: hohle Spur („zu“), darauf „passt“ im Verlauf und „sitzt lockerer“ grau; der Zeiger
+   steht als Dreieck über der Spur und verdeckt keine Zone */
+/* Grenzen als Liste: je Stufe eine Zeile, die Farbmarke vorn (ohne Marke eine leere Fuge, damit alles bündig steht) */
+.pf-grenzen {
+  display: grid;
+  gap: 3px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--grau);
+  font-size: 0.75rem;
+}
+.pf-grenzen li {
+  padding-left: 19px;
+  text-indent: -19px;
+}
+.pf-grenzen .pf-z {
+  margin-left: 0;
+}
+/* „zu“: leere Marke mit Rand, wie die Folge „zu …“ in der Tabelle */
+.pf-z.zu {
+  background: #fff;
+  box-shadow: inset 0 0 0 1px #b9b9b2;
+}
+
+/* Farbmarken im Grenzen-Satz: dieselben Flächen wie die Folge in der Tabelle und der Chip oben */
+.pf-z {
+  display: inline-block;
+  width: 14px;
+  height: 6px;
+  margin-right: 5px;
+  border-radius: 3px;
+  vertical-align: 0.12em;
+}
+.pf-z.spiel {
+  background-color: var(--rose);
+  background-image: var(--verlauf);
+}
+.pf-z.noch {
+  background: #c8c8c1;
+}
+.pf-d > span {
+  display: block;
+  color: var(--grau);
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+.pf-d > span b {
+  margin-right: 8px;
+  color: var(--tinte);
+  font-size: 0.875rem;
+}
+/* Die Folge trägt die Fläche ihrer Stufe, wie der Chip oben und in der Tasche: Verlauf (passt), Grau (sitzt
+   lockerer), hohl (zu). Schrift schwarz, damit sie auf jeder Fläche lesbar ist. */
+.pf-folge {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 6px;
+  color: var(--tinte);
+  font-style: normal;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.pf-folge.gut {
+  background-color: var(--rose);
+  background-image: var(--verlauf);
+}
+.pf-folge.nah {
+  background: #c8c8c1;
+}
+.pf-folge.fern {
+  background: #fff;
+  box-shadow: inset 0 0 0 1px #b9b9b2;
+}
+/* Deine Maße im Foto: gestrichelt neben den Linien des Teils, im selben Maßstab */
+.mb.deins {
+  background: repeating-linear-gradient(90deg, var(--tinte) 0 7px, transparent 7px 11px);
+  translate: 0 -10px; /* dicht über der Linie des Teils, auf derselben Höhe am Körper */
+}
+/* zwei Linien: das Etikett des Teils über seiner Linie, deins unter deiner (Abstand aus der Neigung, src/teil.ts) */
+/* Beide Brust-Etiketten unter den Linien, an entgegengesetzten Enden (deins links, das des Teils rechts): Über der
+   Achsellinie sitzt der Druck auf der Brust, darunter ist bis zu den Taschen Stoff frei */
+/* bündig an den Enden, 12 px eingerückt: so steht kein Etikett unter einem Endstrich (der reicht 8 px unter die Linie);
+   beide 12 px unter der Linie des Teils (deine liegt 10 px höher) */
+.mass.zwei .mb:not(.deins) b {
+  top: calc(var(--ab, 10px) + 2px);
+  bottom: auto;
+  left: auto;
+  right: calc(var(--innen, 0%) + 12px); /* hinter dem Endstrich deiner Linie, wenn sie kürzer ist (src/teil.ts) */
+  translate: none;
+}
+.mass.zwei .mb.deins b {
+  top: calc(var(--ab, 10px) + 12px);
+  bottom: auto;
+  left: calc(var(--aussen, 0%) + 12px);
+  translate: none;
+}
+/* Länge: beide Etiketten über dem Anfang des Lineals, im freien Grund neben Kragen und Kapuze, bündig links; deins oben
+   mit 17 px Luft */
+.mass.zwei .mv:not(.deins) b {
+  top: auto;
+  bottom: calc(100% + 10px);
+  left: -2px;
+}
+.mass.zwei .mv.deins b {
+  top: auto;
+  bottom: calc(100% + 54px);
+  left: -12px; /* die gestrichelte Linie steht 4 px weiter rechts (2 px Luft zum Endstrich): Etiketten bleiben bündig */
+}
+/* Im Vergleich: Das Teil trägt ein schwarzes Schild (der Verlauf heißt in der Passform „passt“), deins ein weißes */
+.mass.zwei .mb:not(.deins) b,
+.mass.zwei .mv:not(.deins) b {
+  background-color: var(--tinte);
+  background-image: none;
+  color: #fff;
+}
+/* Jedes Etikett zeigt die Art seiner Linie: durchgezogen das Teil, gestrichelt deins */
+.mass.zwei .mb b::before,
+.mass.zwei .mv b::before {
+  content: '';
+  display: inline-block;
+  width: 12px;
+  height: 2px;
+  margin: 0 5px 0 0;
+  vertical-align: 0.3em;
+  background: currentColor;
+}
+.mass.zwei .mb.deins b::before,
+.mass.zwei .mv.deins b::before {
+  background: repeating-linear-gradient(90deg, currentColor 0 4px, transparent 4px 8px);
+}
+/* Ist das Foto zu schmal für zwei Brust-Etiketten nebeneinander (mit 16 px Fuge), stehen sie untereinander, links
+   bündig hinter dem Anfang der kürzeren Linie, deins oben (in der Reihenfolge der Linien) */
+.mass {
+  container-type: inline-size;
+}
+@container (max-width: 484px) {
+  .mass.zwei .mb:not(.deins) b {
+    top: calc(var(--ab, 10px) + 2px + 44px); /* 16 px Fuge unter deinem Etikett */
+    left: calc(var(--innen, 0%) + 12px);
+    right: auto;
+  }
+}
+/* Dasselbe, wenn die Messung im Browser zeigt, dass die Linie für beide nebeneinander nicht reicht */
+.mass.zwei.eng .mb:not(.deins) b {
+  top: calc(var(--ab, 10px) + 2px + 44px);
+  left: calc(var(--innen, 0%) + 12px);
+  right: auto;
+}
+/* Am Handy (Foto schmaler als 360 px) ist links neben der Kapuze kein Platz für eine Zeile: Alle vier Etiketten
+   werden Schilder mit dem Wort klein über der Zahl (37 px hoch), untereinander mit 16 px Fuge */
+@container (max-width: 360px) {
+  .mass.zwei .mb b,
+  .mass.zwei .mv b {
+    padding: 4px 8px 5px;
+    font-size: 0.8125rem;
+    letter-spacing: 0.04em;
+    line-height: 1.2;
+  }
+  .mass.zwei .mb b::before,
+  .mass.zwei .mv b::before {
+    display: none;
+  }
+  .mass.zwei .mb b span,
+  .mass.zwei .mv b span {
+    display: block;
+    font-size: 0.625rem;
+    letter-spacing: 0.06em;
+  }
+  .mass.zwei .mb b span::before,
+  .mass.zwei .mv b span::before {
+    content: '';
+    display: inline-block;
+    width: 12px;
+    height: 2px;
+    margin-right: 5px;
+    vertical-align: 0.3em;
+    background: currentColor;
+  }
+  .mass.zwei .deins b span::before {
+    background: repeating-linear-gradient(90deg, currentColor 0 4px, transparent 4px 7px);
+  }
+  .mass.zwei .mv.deins b {
+    bottom: calc(100% + 63px);
+  }
+  .mass.zwei .mb:not(.deins) b {
+    top: calc(var(--ab, 10px) + 55px);
+  }
+}
+/* deine Brustlinie liegt ein gutes Stück unter der des Teils (unter dem Druck auf der Brust), ihr Etikett mit Abstand
+   darunter, damit es auch bei schräger Linie nicht auf ihr liegt. Das Etikett des Teils bleibt unter seiner Linie. */
+.mb.deins b {
+  top: var(--ab, 10px);
+  bottom: auto;
+  background: #fff;
+  color: var(--tinte);
+  box-shadow: inset 0 0 0 1px rgba(10, 10, 12, 0.18);
+}
+/* deine Länge gleich rechts neben der des Teils: Am Handy bleibt sie im Bild */
+.mv.deins {
+  left: -12px; /* 2 px Abstand vom Endstrich der Teil-Linie (der reicht bis −14 px) */
+  background: repeating-linear-gradient(180deg, var(--tinte) 0 7px, transparent 7px 11px);
+}
+.mv.deins b {
+  top: calc(100% + 10px);
+  bottom: auto;
+  left: -8px;
+  background: #fff;
+  color: var(--tinte);
+  box-shadow: inset 0 0 0 1px rgba(10, 10, 12, 0.18);
+}
+.mb.deins[hidden],
+.mv.deins[hidden] {
+  display: none;
+}
+@media (max-width: 760px) {
+  /* am Handy die Skizze groß über dem Satz: Die Ziffern bleiben lesbar */
+  .pf,
+  .t-masse .pf {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px 16px;
+    padding: 18px;
+    border-radius: 22px;
+  }
+  .pf-bild {
+    width: min(100%, 220px);
+    justify-self: center;
+  }
+  .t-foto figcaption {
+    left: auto;
+    right: 12px;
+  }
+  .pf-rechts {
+    display: contents;
+  }
+  .pf-satz {
+    align-self: center;
+  }
+  .pf-felder,
+  .pf-fehler,
+  .pf-knoepfe {
+    grid-column: 1 / -1;
+    margin-top: 0;
+  }
+  .pf-felder {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pf-tab th,
+  .pf-tab td {
+    padding: 9px 7px; /* bei 8 px wäre die Tabelle 0,6 px breiter als die Satzbreite (354 px) */
+  }
+  .pf-tab thead th {
+    white-space: nowrap;
+    letter-spacing: 0.04em;
+  }
+  /* die Messstelle steht auch am Handy unter dem Maß, in der schmalen Spalte auf zwei Zeilen */
+  .pf-tab tbody th span {
+    white-space: nowrap;
+    font-size: 0.6875rem;
+  }
+  /* Unterschied in zwei Zeilen: Betrag über der Folge, damit die Spalte schmal bleibt */
+  .pf-d > span {
+    white-space: normal;
+  }
+  .pf-d > span b {
+    display: block;
+    margin: 0 0 2px;
+  }
+  /* Die Folge steht unter dem Betrag: Alle Zahlen einer Zeile stehen auf der Grundlinie der ersten Zeile */
+  .pf-tab tbody th,
+  .pf-tab tbody td {
+    vertical-align: baseline;
+  }
+  .t-masse-kopf .sitz {
+    min-width: 0;
+  }
+}
+.t-klappen {
+  border-top: 1px solid var(--linie);
+}
+.t-klappen details {
+  border-bottom: 1px solid var(--linie);
+}
+.t-klappen summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 48px;
+  cursor: pointer;
+  list-style: none;
+}
+.t-klappen summary::-webkit-details-marker {
+  display: none;
+}
+.t-klappen summary::after {
+  content: '';
+  width: 12px;
+  height: 12px;
+  background:
+    linear-gradient(var(--tinte), var(--tinte)) center / 12px 2px no-repeat,
+    linear-gradient(var(--tinte), var(--tinte)) center / 2px 12px no-repeat;
+  transition: rotate 0.3s var(--weich);
+}
+.t-klappen details[open] summary::after {
+  background: linear-gradient(var(--tinte), var(--tinte)) center / 12px 2px no-repeat;
+}
+.t-klappen p,
+.t-klappen ul {
+  display: grid;
+  gap: 6px;
+  padding: 0 0 16px;
+  color: var(--grau);
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+.t-klappen li b {
+  color: var(--tinte);
+}
+.t-mehr {
+  max-width: var(--breite);
+  margin: clamp(56px, 7vw, 110px) auto 0;
+  padding: 0 var(--rand);
+}
+.t-mehr .kopfzeile {
+  margin-bottom: clamp(20px, 3vw, 40px);
+}
+/* Danke: „Noch im Drop“ unter den drei Flächen, im Raster der Seite (die hat ihren Rand schon), „Zum Drop“ rechts */
+.t-mehr.dk-mehr .raster {
+  column-gap: clamp(16px, 2vw, 28px); /* stärker als `.t-mehr .raster` weiter unten: ein Spaltenabstand für Danke */
+}
+.t-mehr.dk-mehr {
+  max-width: none;
+  margin-top: clamp(28px, 4vw, 56px); /* derselbe Abstand wie zwischen Bild und Flächen */
+  padding: 0;
+}
+/* Preise der Kacheln auf einer Höhe, auch wenn ein Name zwei Zeilen braucht */
+.t-mehr .stueck {
+  display: flex;
+  flex-direction: column;
+}
+.t-mehr .info {
+  flex: 1;
+  grid-template-rows: auto auto 1fr;
+}
+.t-mehr .info .name {
+  text-wrap: balance;
+}
+.t-mehr .info .preis {
+  align-self: end;
+}
+.dk-mehr .kopfzeile {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+.t-mehr .raster {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 44px) clamp(10px, 1.6vw, 26px);
+}
+@media (max-width: 900px) {
+  .t-ansicht {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* Am Handy liegen die Fotos nebeneinander und rasten beim Wischen ein */
+  .t-streifen {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  .t-streifen::-webkit-scrollbar {
+    display: none;
+  }
+  .t-streifen {
+    gap: 2px;
+  }
+  .t-streifen figure,
+  .t-foto:nth-child(2):nth-last-child(3) {
+    flex: none;
+    width: calc(100% - 34px);
+    height: min(118vw, 74svh);
+    min-height: 0;
+    aspect-ratio: auto;
+    scroll-snap-align: start;
+  }
+  .t-haupt .marker {
+    top: 14px;
+  }
+  .t-daumen {
+    display: flex;
+    gap: 6px;
+    padding: 8px var(--rand) 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .t-daumen button {
+    flex: none;
+    width: 52px;
+    height: 52px;
+    border-radius: 6px;
+    background: var(--flaeche);
+    overflow: hidden;
+    box-shadow: inset 0 0 0 1.5px transparent;
+  }
+  .t-daumen button[aria-pressed='true'] {
+    box-shadow: inset 0 0 0 2px var(--tinte);
+  }
+  .t-daumen img {
+    width: 100%;
+    height: 100%;
+    padding: 3px;
+    object-fit: cover;
+    border-radius: 6px;
+  }
+  .t-daten {
+    position: static;
+    width: 100%;
+    padding: 18px var(--rand) 0;
+  }
+  .t-mehr .raster {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Kasse ---------- */
+.k-raster {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+  gap: clamp(26px, 5vw, 80px);
+  align-items: start;
+  margin-top: clamp(20px, 3vw, 40px);
+}
+.k-form {
+  display: grid;
+  gap: clamp(22px, 2.4vw, 30px);
+}
+.k-form fieldset {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.k-form legend {
+  margin-bottom: 12px;
+  padding: 0;
+  font-family: var(--anzeige);
+  font-stretch: 125%;
+  font-weight: 800;
+  font-size: 1.05rem;
+  text-transform: uppercase;
+}
+.k-konto {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px 20px;
+  color: var(--grau);
+  font-size: 0.9375rem;
+}
+.zettel {
+  position: sticky;
+  top: 82px;
+  display: grid;
+  gap: 18px;
+}
+/* Zahlung: derselbe Abstand unter dem Titel wie an der Kasse (dort trägt ihn die Klappe) */
+.zettel > h2 {
+  margin-bottom: 18px;
+}
+.zettel h2 {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  white-space: nowrap;
+}
+.zettel h2 span {
+  font-family: var(--f);
+  font-stretch: 100%;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  color: var(--grau);
+}
+.zettel-liste {
+  display: grid;
+  gap: 14px;
+}
+.zettel-liste li {
+  display: grid;
+  grid-template-columns: 68px minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+}
+.zettel-liste .bildchen {
+  /* auch als <span>: sonst gilt "display: block" der Textzeilen und das Bild rutscht nach oben */
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 78px;
+  background: #fff;
+  overflow: hidden;
+}
+.zettel-liste b {
+  display: block;
+  font-family: var(--anzeige);
+  font-stretch: 125%;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.zettel-liste span {
+  display: block;
+  color: var(--grau);
+  font-size: 0.875rem;
+}
+.zettel-liste .p {
+  color: var(--tinte);
+  font-weight: 800;
+  font-size: 0.9375rem;
+}
+.zettel-liste .p s {
+  margin-left: 4px; /* in einer Zeile mit dem Preis, wie in der Tasche */
+  color: var(--grau);
+  font-weight: 500;
+  font-size: 0.8125rem;
+}
+.rechnung {
+  display: grid;
+  gap: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--linie);
+}
+.rechnung div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--grau);
+}
+.rechnung div b {
+  color: var(--tinte);
+  font-weight: 700;
+}
+.rechnung .summe {
+  margin-top: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--linie);
+  color: var(--tinte);
+  font-weight: 800;
+  font-size: 1.2rem;
+}
+.rechnung .summe b {
+  font-weight: 800;
+}
+.zettel .klein-text {
+  color: var(--grau);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.k-abschluss {
+  display: grid;
+  gap: 12px;
+}
+.k-abschluss .knopf {
+  height: 50px;
+}
+.k-abschluss .klein-text {
+  color: var(--grau);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.k-zahlarten {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.k-zahlarten span {
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: var(--flaeche);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.z-klappe {
+  display: grid;
+  gap: 18px;
+}
+.z-klappe summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 14px;
+  list-style: none;
+  cursor: default;
+}
+.z-klappe summary::-webkit-details-marker {
+  display: none;
+}
+.z-klappe summary b {
+  display: none;
+  font-size: 1.05rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.z-auf {
+  display: none;
+}
+.z-klappe[open] summary {
+  margin-bottom: 18px;
+}
+.z-klappe #z-liste {
+  margin-bottom: 18px;
+}
+.z-frist {
+  color: var(--grau);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+.z-frist:empty {
+  display: none;
+}
+/* Die Kasse ohne den Laden drum herum: nur das Zeichen, ein Weg zurück, das Formular und die Bestellung */
+.kasse-seite .band,
+.kasse-seite .kopf nav,
+.kasse-seite .kopf .rangmarke,
+.kasse-seite #kopf-rang,
+.kasse-seite .kopf-alarm,
+.kasse-seite #kopf-konto,
+.kasse-seite #tasche-auf,
+.kasse-seite .menueknopf,
+.kasse-seite .fuss {
+  display: none !important;
+}
+.kasse-leiste {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 14px var(--rand) 0;
+  color: var(--grau);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.kasse-leiste a {
+  color: var(--tinte);
+  text-decoration: underline;
+  text-decoration-color: var(--rose);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.kasse-leiste a:hover {
+  text-decoration-color: var(--tinte);
+}
+.kasse-leiste span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.kasse-leiste svg {
+  width: 14px;
+  height: 14px;
+}
+.kasse-seite .seite {
+  max-width: 1180px;
+  min-height: 0;
+  padding-top: clamp(14px, 2vw, 26px);
+}
+.kasse-seite .seite h1 {
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+}
+.kasse-seite .hinweisband {
+  margin-top: 14px;
+}
+.kasse-seite .k-abschluss .hinweisband {
+  margin-top: 0;
+}
+.k-zahlen {
+  display: grid;
+  gap: 22px;
+  align-content: start;
+}
+.k-zahlen .hinweisband {
+  margin-top: 0;
+}
+.k-zahlen .knoepfe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  align-items: center;
+}
+
+/* ---------- Danke: der Kauf-Moment ---------- */
+.dk {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(16px, 2vw, 28px); /* derselbe Spaltenabstand wie zwischen den Flächen und den Kacheln darunter */
+  align-items: start;
+}
+/* Links das Teil groß auf der hellen Fläche, wie auf der Teil-Seite; mehrere stehen nebeneinander */
+.dk-ware {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  height: min(60vh, 560px); /* die Bestellung darunter beginnt noch in der ersten Bildschirmhöhe */
+  margin: 0;
+  border-radius: var(--rg);
+  background: var(--flaeche);
+  overflow: hidden;
+}
+.dk-ware .marker {
+  top: 18px;
+  left: 18px;
+  background: #fff;
+}
+.dk-teil {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  padding: 9% 10% 11%;
+}
+.dk-ware.mehr .dk-teil {
+  padding: 12% 6%;
+}
+.dk-teil img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 26px 24px rgba(10, 10, 12, 0.2));
+}
+:root:not(.ruhe) .dk-teil img {
+  animation: dk-auf 1.1s var(--weich) both;
+}
+:root:not(.ruhe) .dk-teil:nth-child(3) img {
+  animation-delay: 0.12s;
+}
+@keyframes dk-auf {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.96);
+  }
+}
+/* höchstens so hoch wie das Bild daneben (min(60vh, 560px)) */
+.dk-text {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  padding-top: 0;
+}
+.dk-nr,
+.dk-text .hinweisband {
+  text-wrap: balance;
+}
+.dk-text .text {
+  text-wrap: pretty;
+}
+.dk-summe {
+  font-size: 0.9375rem;
+}
+.dk-summe b {
+  font-weight: 800;
+}
+/* die drei Flächen unten: gleiche Titel, einzeilig, Inhalt beginnt auf einer Höhe */
+.d-raster.dk-unten h2 + *,
+.d-raster.dk-unten .zettel-liste {
+  margin-top: 0;
+}
+.dk-unten .zettel-liste li {
+  align-items: start;
+}
+.dk-bestaetigung {
+  margin-top: -8px;
+  color: var(--grau);
+  font-size: 0.875rem;
+}
+/* der Abstand unter dem Titel ist überall 18 px; die Bestellfläche hat ihn schon als Lücke ihres Rasters */
+.d-raster.dk-unten .zettel > h2 {
+  margin-bottom: 0;
+}
+.d-raster.dk-unten h2 {
+  min-height: 1.2em;
+  margin: 0 0 18px;
+  font-size: 0.9375rem;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.dk-stand::before {
+  content: '·';
+  margin: 0 0.45em;
+}
+@media (max-width: 760px) {
+  .dk-nr span {
+    display: block;
+  }
+  .dk-stand::before {
+    content: none;
+  }
+}
+.dk-drop h2,
+.dk-drop .text {
+  grid-column: 1 / -1;
+}
+.dk-drop .zeilenknopf {
+  grid-column: 1 / -1;
+  grid-row: 4;
+  align-self: end;
+  justify-self: start;
+  margin-top: 8px;
+}
+.hinweisband.dk-summe {
+  display: block;
+  text-wrap: pretty;
+}
+.dk-nr {
+  color: var(--grau);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.dk-weg {
+  margin: 4px 0 2px;
+}
+.dk-rang .reif {
+  transition: --p 1.2s var(--weich);
+}
+.dk-rang .reif.silber {
+  transition-delay: 0.12s;
+}
+.dk-rang .reif.gold {
+  transition-delay: 0.24s;
+}
+.dk-knoepfe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 22px;
+  margin-top: 4px;
+}
+.dk-knoepfe .zeilenknopf {
+  display: inline-flex;
+  align-items: center;
+}
+.dk-mail {
+  white-space: nowrap;
+}
+/* doppelte Klasse: die allgemeinen Regeln der Rangtafel stehen weiter unten im Stylesheet */
+.rangtafel.dk-rang {
+  padding: 18px 24px;
+}
+.rangtafel.dk-rang .gross {
+  font-size: clamp(1.05rem, 1.4vw, 1.3rem);
+}
+.rangtafel.dk-rang .ringe {
+  --S: 96px;
+}
+.summe small {
+  margin-left: 6px;
+  color: var(--grau);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.d-raster.dk-unten {
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  margin-top: clamp(28px, 4vw, 56px);
+}
+.dk-unten .zettel {
+  position: static;
+  grid-template-rows: auto auto 1fr;
+}
+/* „Bezahlt mit“ unten auf der Linie von „Ändern oder zurückgeben“ und „Per Mail erinnern“, auch ohne Nachlasszeile */
+.dk-unten .zettel .rechnung {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.dk-unten .zettel .rechnung > div:last-child {
+  margin-top: auto;
+}
+/* gleich hoch wie die höchste Fläche; was frei bleibt, steht in der Mitte: „Ändern oder zurückgeben“ unten auf
+   der Linie von „Bezahlt mit“ und „Per Mail erinnern“ */
+.dk-an-flaeche {
+  display: flex;
+  flex-direction: column;
+}
+.dk-an-flaeche .dk-klappen {
+  margin-top: auto;
+}
+.dk-info {
+  display: grid;
+  gap: 4px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+  color: var(--grau);
+  font-size: 0.875rem;
+  text-wrap: pretty;
+}
+/* die letzte Zeile jeder Fläche 48 px hoch, Text mittig: „Bezahlt mit“, „Ändern oder zurückgeben“, „Per Mail
+   erinnern“ stehen auf einer Linie */
+.dk-unten .rechnung > div:last-child {
+  min-height: 48px;
+  align-items: center;
+}
+.dk-drop .zeilenknopf {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+}
+.dk-adresse {
+  margin: 0 0 16px;
+  line-height: 1.6;
+}
+.dk-gross {
+  margin-top: 0;
+  font-family: var(--anzeige);
+  font-size: clamp(1.2rem, 1.7vw, 1.5rem);
+  font-stretch: 150%;
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.dk-drop {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto 1fr auto;
+  column-gap: 16px;
+  align-items: start;
+}
+.dk-drop .text,
+.dk-drop .zeilenknopf {
+  text-wrap: pretty;
+}
+.dk-drop .text {
+  margin: 0 0 6px;
+}
+/* Datum des nächsten Drops als Kachel, bündig unten rechts in der Fläche. Kein Foto: Die Teile des nächsten Drops sind
+   noch nicht fotografiert, und ein Foto aus dem laufenden Drop wäre eine falsche Vorschau. */
+.dk-datum {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  align-self: stretch;
+  justify-self: stretch;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 4px;
+  min-height: 120px; /* als Kalenderblatt so hoch wie der Platz unter dem Satz, mindestens 120 px */
+  margin: 0;
+  border-radius: 14px;
+  background: #fff;
+}
+.dk-datum span {
+  color: var(--grau);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.dk-datum b {
+  font-family: var(--anzeige);
+  font-size: min(2.5rem, clamp(1.6rem, 3.1vw, 2.6rem)); /* nie größer als „Danke, …“, auch am Handy */
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.dk-klappen {
+  margin-top: 4px;
+}
+.dk-klappen summary {
+  font-size: 0.875rem;
+}
+.dk-drop .text b {
+  color: var(--tinte);
+}
+@media (max-width: 900px) {
+  .dk {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* niedriger als am Desktop: „Danke, …“ steht so noch in der ersten Bildschirmhöhe */
+  .dk-ware {
+    height: min(32vh, 270px);
+    border-radius: 22px;
+  }
+  /* die Marke steht über dem Teil, nicht auf dem Kragen */
+  .dk-teil {
+    padding-top: 64px;
+  }
+  .dk-text {
+    padding-top: 0;
+  }
+}
+
+/* ---------- Danke und Konto ---------- */
+.d-kopf {
+  display: grid;
+  gap: 14px;
+  margin-bottom: clamp(26px, 4vw, 52px);
+}
+.d-raster {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(16px, 2vw, 28px);
+  align-items: stretch;
+}
+.d-raster > .flaeche {
+  align-content: start;
+}
+.rangtafel {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 3vw, 44px);
+}
+.rangtafel .ringe {
+  --S: clamp(132px, 15vw, 196px);
+  flex: none;
+}
+.rangtafel .ring-mitte b {
+  font-size: calc(var(--S) * 0.2);
+}
+.rangtafel .ring-mitte span {
+  display: none;
+}
+.rangtafel .gross {
+  color: #fff;
+  font-size: clamp(1.3rem, 2.2vw, 2rem);
+  font-stretch: 150%;
+}
+.rangtafel p {
+  margin-top: 10px;
+  color: #c9c9d2;
+  line-height: 1.5;
+}
+.rangtafel .knopf {
+  margin-top: 18px;
+}
+.rangtafel ul {
+  display: grid;
+  gap: 6px;
+  margin-top: 14px;
+}
+.rangtafel li {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  color: #fff;
+  font-weight: 600;
+}
+.rangtafel li svg {
+  width: 18px;
+  height: 18px;
+  color: var(--cream);
+}
+.stufenliste {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 1.6vw, 22px);
+  margin-top: clamp(16px, 2vw, 28px);
+}
+.stufenliste article {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: clamp(18px, 2.2vw, 28px);
+  border-radius: var(--rg);
+  background: var(--flaeche);
+}
+.stufenliste article.dein {
+  background: var(--nacht);
+  color: #fff;
+}
+.stufenliste article.dein .ab,
+.stufenliste article.dein li {
+  color: #c9c9d2;
+}
+.stufenliste h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.05rem;
+}
+.stufenliste .ab {
+  color: var(--grau);
+}
+.stufenliste li {
+  color: var(--grau);
+  line-height: 1.45;
+}
+.stufenliste .erreicht li {
+  color: var(--tinte);
+}
+/* Auf Danke und Konto steht die Szene still: Auch der noch leere Teil jedes Rings trägt sein Metall, gedämpft */
+.rangtafel .reif .spur {
+  box-shadow: inset 0 0 0 var(--w) color-mix(in srgb, var(--m1) 30%, transparent);
+}
+.rangtafel .reif.leer .spur {
+  box-shadow: inset 0 0 0 var(--w) color-mix(in srgb, var(--m1) 30%, transparent);
+}
+/* Weg der Bestellung */
+.b-weg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+}
+.b-weg li {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 96px;
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  padding-top: 18px;
+  color: var(--grau);
+  font-size: 0.875rem;
+}
+.b-weg li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 4px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: inset 0 0 0 2px #bababa;
+}
+.b-weg li::after {
+  content: '';
+  position: absolute;
+  left: 13px;
+  right: 4px;
+  top: 8px;
+  height: 1.5px;
+  background: #d0d0d0;
+}
+.b-weg li:last-child::after {
+  display: none;
+}
+.b-weg li.war {
+  color: var(--tinte);
+}
+.b-weg li.war::before {
+  background: var(--tinte);
+  box-shadow: none;
+}
+.b-weg li.bis::after {
+  background: var(--tinte);
+}
+.b-weg b {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.b-zurueck {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+}
+.b-zurueck-form {
+  flex-basis: 100%;
+  display: grid;
+  gap: 12px;
+  max-width: 440px;
+  margin-top: 8px;
+}
+.b-knoepfe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+}
+.b-karte .hinweisband {
+  justify-self: start;
+}
+.b-liste {
+  display: grid;
+  gap: clamp(12px, 1.6vw, 20px);
+}
+/* Reservierungen stehen nebeneinander, eine je Drop */
+.b-liste.paar {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+.b-karte {
+  display: grid;
+  gap: 16px;
+}
+.b-karte header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px 18px;
+}
+.b-karte header b {
+  font-family: var(--anzeige);
+  font-stretch: 125%;
+  font-weight: 800;
+  font-size: 1rem;
+  text-transform: uppercase;
+}
+.b-karte header span {
+  color: var(--grau);
+  font-size: 0.9375rem;
+}
+.b-regel {
+  margin-top: 14px;
+}
+.b-test {
+  margin-bottom: 16px;
+}
+.konto-teil > h2 + .b-regel {
+  margin: 0 0 16px;
+}
+.b-karte header .b-stand,
+.b-stand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--tinte);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.b-stand::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--grau);
+}
+/* Rose: läuft noch oder braucht einen Schritt. Schwarz: angekommen. Grau: abgeschlossen ohne Kauf. */
+.b-stand.bezahlt::before,
+.b-stand.versendet::before,
+.b-stand.rueckgabe::before {
+  background: var(--rose);
+}
+.b-stand.zugestellt::before {
+  background: var(--tinte);
+}
+.b-stand.storniert,
+.b-stand.erstattet {
+  color: var(--grau);
+}
+.konto-kopf {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 14px 30px;
+  margin-bottom: clamp(22px, 3vw, 40px);
+}
+.konto-kopf p {
+  margin-top: 10px;
+  color: var(--grau);
+}
+.konto-teil {
+  margin-top: clamp(40px, 6vw, 80px);
+}
+.konto-teil > h2 {
+  margin-bottom: clamp(14px, 2vw, 22px);
+}
+.anmelde-raster {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(26px, 6vw, 100px);
+  align-items: start;
+  margin-top: clamp(22px, 3vw, 44px);
+}
+.rechtstext {
+  display: grid;
+  gap: clamp(30px, 4vw, 54px);
+  margin-top: clamp(22px, 3vw, 40px);
+}
+.rechtstext section {
+  display: grid;
+  gap: 12px;
+  scroll-margin-top: 90px;
+}
+
+@media (max-width: 900px) {
+  .k-raster,
+  .d-raster,
+  .anmelde-raster {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .zettel {
+    position: static;
+  }
+  .stufenliste {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .k-raster .zettel {
+    order: -1;
+  }
+  /* Bestellung zum Aufklappen, die Summe steht in der Zeile */
+  .z-klappe summary {
+    cursor: pointer;
+  }
+  .z-klappe summary b {
+    display: block;
+  }
+  .z-klappe summary {
+    align-items: center;
+  }
+  .z-klappe summary h2 {
+    font-size: 0.8125rem;
+    white-space: nowrap;
+  }
+  .b-liste.paar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .z-auf {
+    display: block;
+    margin-right: auto;
+    color: var(--tinte);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    text-decoration: underline;
+    text-decoration-color: var(--rose);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+  .z-auf::before {
+    content: 'ansehen';
+  }
+  .z-klappe[open] .z-auf::before {
+    content: 'schließen';
+  }
+  .k-raster .zettel {
+    gap: 10px;
+  }
+  .z-klappe:not([open]) {
+    gap: 0;
+  }
+  /* Bei der Zahlung steht der Knopf vor der Zusammenfassung */
+  .k-raster.zahlung .zettel {
+    order: 0;
+  }
+}
+@media (max-width: 560px) {
+  .zeile.drei {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+  .zeile.drei > .feld:nth-child(3) {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 760px) {
+  .kontoknopf {
+    display: none;
+  }
+  .meldung {
+    bottom: calc(86px + env(safe-area-inset-bottom));
+  }
+  .unterseite .meldung {
+    bottom: calc(20px + env(safe-area-inset-bottom));
+  }
+  .rangtafel {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .anmelden .reihe {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .anmelden .reihe .knopf {
+    height: 50px; /* steht hier unter dem Feld, nicht daneben: volle Knopfhöhe */
+  }
+  .feld input,
+  .feld select {
+    font-size: 1rem; /* 16 px, sonst zoomt iOS beim Tippen */
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .meldung {
+    transition: opacity 0.2s;
+  }
+}
+
+/* Knöpfe tragen keinen Schatten */
+.konto-kopf .knopf.hell {
+  box-shadow: inset 0 0 0 1.5px var(--tinte);
+}
+
+/* Große Flächen sind am Handy knapper gerundet */
+@media (max-width: 760px) {
+  :root {
+    --rg: 22px;
+  }
+}
+
+/* ---------- Lupe (Umbau 10.12.) ---------- */
+/* Knopf am Hauptbild: oben rechts, gleiche Bauart wie „cm am Bild“ */
+.t-haupt .teil img,
+.t-foto img {
+  cursor: zoom-in;
+}
+.lupenknopf {
+  position: absolute;
+  right: var(--rand);
+  top: 18px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 12px 0 10px;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--linie);
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.lupenknopf svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+.lupenknopf:hover {
+  box-shadow: inset 0 0 0 1px var(--tinte);
+}
+
+/* Die Lupe selbst: weiß, randlos, harte Leisten oben und unten */
+html.lupe-offen,
+html.lupe-offen body {
+  overflow: hidden;
+}
+.lupe {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  background: #fff;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.lupe.da {
+  opacity: 1;
+}
+.lupe[hidden] {
+  display: none;
+}
+.lu-kopf,
+.lu-fuss {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+  padding: 14px var(--rand);
+}
+.lu-kopf {
+  border-bottom: 1px solid var(--linie);
+}
+.lu-fuss {
+  border-top: 1px solid var(--linie);
+}
+.lu-zahl {
+  font-family: var(--anzeige);
+  font-stretch: 150%;
+  font-weight: 800;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.lu-text {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-align: center;
+}
+.lu-zu {
+  justify-self: end;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 8px;
+  background: var(--tinte);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.lu-feld {
+  /* flex statt grid: nur so löst max-height: 100 % am Bild gegen die Feldhöhe auf */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  overflow: hidden;
+  padding: 2svh var(--rand);
+  cursor: zoom-out;
+}
+.lu-bild {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  cursor: zoom-in;
+  touch-action: none;
+  user-select: none;
+  transition: transform 0.35s var(--weich);
+}
+.lupe.vergroessert .lu-bild {
+  cursor: zoom-out;
+  transition:
+    transform 0.35s var(--weich),
+    transform-origin 0.08s linear;
+}
+.lu-tipp {
+  color: var(--grau);
+  font-size: 0.8125rem;
+  text-align: center;
+}
+.lu-pfeil {
+  width: 44px;
+  height: 38px;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px var(--linie);
+  font-size: 1.1rem;
+}
+.lu-pfeil:last-child {
+  justify-self: end;
+}
+.lu-pfeil:hover {
+  box-shadow: inset 0 0 0 1px var(--tinte);
+}
+@media (max-width: 760px) {
+  .lupenknopf {
+    top: 12px;
+    right: 12px;
+  }
+  .lu-kopf {
+    grid-template-columns: auto 1fr auto;
+  }
+  .lu-text {
+    font-size: 0.8125rem;
+    text-align: left;
+  }
+  .lu-feld {
+    padding: 0;
+  }
+}
